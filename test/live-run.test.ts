@@ -126,6 +126,9 @@ describe("the memory across two live runs", () => {
       angles_after: 1,
     });
     expect(read(join(first.dir, "state", "memory.json")).length).toBe(1);
+    const details = read(join(first.dir, "state", "latest-details.json"));
+    expect(details.started_at).toBe(first.result().run.started_at);
+    expect(details.ads.map((a: { id: string }) => a.id).sort()).toEqual([CR(1), CR(2)]);
 
     const second = await live("twice", "live-2.json", "2026-11-27T13:00:00Z");
     expect(second.code).toBe(0);

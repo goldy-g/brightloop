@@ -20,6 +20,7 @@ import {
 } from "./recording.ts";
 import {
   failedLogLine,
+  LATEST_DETAILS_FILE,
   LATEST_RESULT_FILE,
   loadMemory,
   logLine,
@@ -83,6 +84,7 @@ export async function liveRun(args: Args, io: Io): Promise<number> {
       writeJson(file, recording, io.err) &&
       writeJson(join(state, MEMORY_FILE), run.memory, io.err) &&
       save(join(state, LATEST_RESULT_FILE), serializeResult(run.result)) &&
+      writeJson(join(state, LATEST_DETAILS_FILE), run.details, io.err) &&
       save(join(state, RUN_LOG_FILE), logLine(run.result, facts, file, output), "append");
     if (!saved) return 2;
 

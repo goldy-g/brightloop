@@ -9,6 +9,8 @@ import { readText } from "./files.ts";
 export const MEMORY_FILE = "memory.json";
 export const RUN_LOG_FILE = "run-log.jsonl";
 export const LATEST_RESULT_FILE = "latest-result.json";
+/** Beside the latest result: what the pages need to name each left-out ad. See docs/live-run.md. */
+export const LATEST_DETAILS_FILE = "latest-details.json";
 
 /** How a run was started and where its result goes, as the caller stated it. */
 export interface RunFacts {

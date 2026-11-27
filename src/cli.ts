@@ -122,7 +122,7 @@ function fileRun(args: Args, io: Io): number {
   }
   const startedAt = io.now();
   const read = readText(input, "input: the file");
-  // Without --memory nothing is handed to the engine, and every angle past the bar is reported.
+  // Without --memory nothing is handed to the engine, so every competitor is checked for the first time.
   const before = memoryPath ? loadMemory(memoryPath) : { memory: [], problem: null };
   const { result, memory, summary, inputRead } = runEngine(read.text, {
     now: startedAt,

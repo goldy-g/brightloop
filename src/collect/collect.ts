@@ -4,6 +4,7 @@
 
 import { DateTime } from "luxon";
 import { MIN_DAYS_RUNNING } from "../core/decide.ts";
+import type { ResultDetails } from "../core/details.ts";
 import { runEngine } from "../core/engine.ts";
 import type { MemorySummary } from "../core/memory.ts";
 import { toUtcIso } from "../core/time.ts";
@@ -77,6 +78,8 @@ export interface CollectionRun {
   result: CollectedResult;
   /** The memory after this run. A live run stores it for the next run. */
   memory: RememberedAngle[];
+  /** What the pages need to show each left-out ad to a person. A live run stores it beside the result. */
+  details: ResultDetails;
 }
 
 interface CollectOptions {
@@ -122,13 +125,14 @@ export async function collectAndRun(options: CollectOptions): Promise<Collection
     model,
     signals: enriched.signals,
   };
-  const { result, memory, summary } = runEngine(JSON.stringify(cases), {
+  const { result, memory, summary, details } = runEngine(JSON.stringify(cases), {
     now: options.now,
     memory: options.memory,
   });
   return {
     cases,
     memory,
+    details,
     result: {
       ...result,
       run: {
