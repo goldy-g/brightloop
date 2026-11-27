@@ -17,7 +17,7 @@ describe("the result page", () => {
   it("shows each angle with its facts, reason, next step, link and image", () => {
     for (const piece of [
       "1 new angle",
-      "Lovable google",
+      "Lovable Google",
       "Build an app without code.",
       "Running 78 days over 11 weeks",
       "First seen 2 Aug 2026",
@@ -33,7 +33,11 @@ describe("the result page", () => {
     expect(html).toContain(
       'href="https://adstransparency.google.com/advertiser/AR1/creative/CR1?region=anywhere"',
     );
-    expect(html).toContain('<img src="https://tpc.googlesyndication.com/archive/simgad/123"');
+    // The ad is a thumbnail that opens, with one click or key, to the same image at full size.
+    expect(html).toContain(
+      '<details class="shot"><summary><img src="https://tpc.googlesyndication.com/archive/simgad/123"',
+    );
+    expect(html.match(/<img /g)?.length).toBe(1);
   });
 
   it("keeps every long text closed under a short label", () => {
@@ -44,7 +48,7 @@ describe("the result page", () => {
   it("offers the rationale to copy, with a button that appears only when the script runs", () => {
     expect(html).toContain('<p id="why-1">Lovable has run this angle for 78 days.</p>');
     expect(html).toContain(
-      '<button type="button" class="btn" data-copy="why-1" aria-live="polite" hidden>Copy the rationale</button>',
+      '<button type="button" class="btn main" data-copy="why-1" aria-live="polite" hidden>Copy the rationale</button>',
     );
   });
 

@@ -60,7 +60,7 @@ export function renderLogPage(log: PageLogLine[], ctx: PageContext): string {
       : `
 <div class="card">
   <table>
-    <thead><tr><th>Started</th><th>How</th><th>Outcome</th><th>Angles</th><th>Model cost</th><th>Run</th></tr></thead>
+    <thead><tr><th>Started</th><th>How</th><th>Outcome</th><th class="num">Angles</th><th class="num">Model cost</th><th>Run</th></tr></thead>
     <tbody>${rows}</tbody>
   </table>
 </div>`;
@@ -182,6 +182,11 @@ export function whenShort(iso: string): string {
 export function when(iso: string): string {
   const t = DateTime.fromISO(iso, { zone: "utc" }).setZone(TIMEZONE);
   return t.isValid ? `${t.toFormat("cccc d LLLL yyyy, HH:mm")} Israel time` : iso;
+}
+
+/** A value from the data with its first letter in capitals, for the page only: "google" reads "Google". */
+export function capital(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
 /** A calendar day from the data, as "10 Sep 2026". Anything else is shown as it is. */

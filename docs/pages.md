@@ -23,7 +23,7 @@ The controlled examples are not real runs, and each says so at the top. Each is 
 
 Each card says once, in a small "Read by AI" tag that opens to the full note, which words an AI model wrote or read. The Copy button appears only when scripts run; if the clipboard is refused it opens and selects the rationale instead.
 
-The colours follow the system setting: a dark theme (near-black ground, warm off-white text, one soft gold accent) and a warm light counterpart. Status colours (orange, red, blue, violet, green) are kept apart from the gold.
+The colours follow the system setting: a dark theme (warm black, warm off-white text, faint gold hairlines) and a cream light counterpart. Gold is kept for small labels, lines and the one filled button; status colours (emerald, amber, red, mauve, rose) are muted and kept apart from it. Headings use a system serif; no font is downloaded. The ad image is a framed, slightly dimmed thumbnail that opens, by click or key, to the image as the source shows it.
 
 ## What the pages cannot do
 

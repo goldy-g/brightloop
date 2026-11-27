@@ -2,7 +2,7 @@
 
 import { AD_IMAGE_HOST } from "../sources.ts";
 import { esc, hostOf, httpsLink, plural } from "./html.ts";
-import { day, notice, type PageContext, page, when, whenShort } from "./pages.ts";
+import { capital, day, notice, type PageContext, page, when, whenShort } from "./pages.ts";
 import type { PageItem, PageLogLine, PageResult } from "./view.ts";
 
 /** A live result older than this is called out of date. A run is expected once a day. */
@@ -117,7 +117,7 @@ function itemCard(item: PageItem, index: number): string {
 <article class="card angle">
   <div class="chips">
     <span class="chip">${esc(item.competitor)}</span>
-    ${item.channel ? `<span class="chip">${esc(item.channel)}</span>` : ""}
+    ${item.channel ? `<span class="chip">${esc(capital(item.channel))}</span>` : ""}
     ${aiNote ? `<details class="ai"><summary>Read by AI · check the ad</summary><p>${aiNote} Open the ad to check before you use it.</p></details>` : ""}
   </div>
   <h2>${item.angle ? esc(item.angle) : "Angle not named"}</h2>
@@ -129,13 +129,13 @@ function itemCard(item: PageItem, index: number): string {
     <div><dt class="label">Ads</dt><dd>${esc(item.ads_in_angle)}</dd></div>
   </dl>
 
-  ${image ? `<figure><img src="${esc(image)}" alt="The ad, as the source shows it" loading="lazy" referrerpolicy="no-referrer"></figure>` : ""}
+  ${image ? `<details class="shot"><summary><img src="${esc(image)}" alt="The ad, as the source shows it" loading="lazy" referrerpolicy="no-referrer"><span class="small"><span class="when-closed">View the ad full size</span><span class="when-open">Show smaller</span></span></summary></details>` : ""}
 
   <div class="next">
     <p class="label">Next step</p>
     <p>${esc(item.action)}</p>
     <div class="actions">
-      <button type="button" class="btn" data-copy="${whyId}" aria-live="polite" hidden>Copy the rationale</button>
+      <button type="button" class="btn main" data-copy="${whyId}" aria-live="polite" hidden>Copy the rationale</button>
       ${adLink ? `<a class="btn" href="${esc(adLink)}" rel="noopener noreferrer nofollow">Open the ad at its source · ${esc(hostOf(adLink))}</a>` : '<p class="small">The input gave no link to this ad.</p>'}
     </div>
   </div>
@@ -248,7 +248,7 @@ function coverageFold(result: PageResult): string {
   return fold(
     "What this run checked",
     `<table>
-    <thead><tr><th>Competitor</th><th>Ads to</th><th>Collected</th><th>Source has</th><th>Placed by another company</th><th>Note</th></tr></thead>
+    <thead><tr><th>Competitor</th><th>Ads to</th><th class="num">Collected</th><th class="num">Source has</th><th class="num">Placed by another company</th><th>Note</th></tr></thead>
     <tbody>${rows}</tbody>
   </table>`,
     esc(plural(asked.length, "address", "addresses")),
@@ -279,7 +279,7 @@ function skippedFold(result: PageResult): string {
           .sort((a, b) => b[1].length - a[1].length)
           .map(
             ([rest, list]) =>
-              `<li>${rest ? `<p class="small">${esc(rest.charAt(0).toUpperCase() + rest.slice(1))}</p>` : ""}${ids(list)}</li>`,
+              `<li>${rest ? `<p class="small">${esc(capital(rest))}</p>` : ""}${ids(list)}</li>`,
           )
           .join("")}</ul>`,
         esc(size(group)),
