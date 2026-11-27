@@ -56,7 +56,7 @@ describe("the sample run", () => {
         confidence: 0.48,
         action:
           "Write the brief for this angle and use the reason given here as its rationale. Add the expected CPA yourself: this tool has no cost data and does not estimate one.",
-        why: "Lovable's ad on meta was first seen on 2026-08-02 and last seen on 2026-10-19: 78 days, which is more than 11 weeks. That meets the eight-week bar (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do.",
+        why: "Lovable's ad on meta has run for 78 days, more than 11 weeks: from 2 August to 19 October 2026. A case needs eight weeks (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do.",
         angle_id: "lovable-1546af83",
         competitor: "Lovable",
         channel: "meta",
@@ -69,6 +69,7 @@ describe("the sample run", () => {
         first_seen: "2026-08-02",
         last_seen: "2026-10-19",
         days_running: 78,
+        ads: [{ id: "ad-117", words: "Build an app in a weekend. No code.", url: null }],
         expected_cpa: null,
       },
     ]);
@@ -85,7 +86,7 @@ describe("the sample run", () => {
 
   it("skips the newer ad because it is new, not because of its model score", () => {
     expect(skippedReason(result, "ad-118")).toBe(
-      "Too new to make a case: this ad was seen for 2 days (first seen 2026-10-17, last seen 2026-10-19). The bar is eight weeks (56 days) of staying power.",
+      "Too new to make a case: this ad has run 2 days, 17 to 19 October 2026. A case needs eight weeks (56 days).",
     );
   });
 

@@ -129,6 +129,8 @@ export interface ItemFacts {
   first_seen: string;
   last_seen: string;
   days_running: number;
+  /** Every ad of the angle, named for a person: its id, its first words and its link at the source. */
+  ads: { id: InputId; words: string; url: string | null }[];
   /** Never supplied: there is no cost data to base one on. */
   expected_cpa: null;
 }
@@ -146,11 +148,47 @@ export interface ItemDraft {
   facts: ItemFacts;
 }
 
-export type Decision = { kind: "item"; draft: ItemDraft } | { kind: "skip"; ids: InputId[]; reason: string };
+/** Why a signal was left out, as a stable code. The pages read it; the result carries the sentence. */
+export type SkipCode =
+  | "outside_problem"
+  | "unknown_type"
+  | "malformed"
+  | "conflicting_id"
+  | "over_limit"
+  | "placed_by_other"
+  | "no_image"
+  | "not_readable"
+  | "model_refused"
+  | "model_failed"
+  | "model_unavailable"
+  | "no_recording"
+  | "addressed_to_ai"
+  | "no_readable_text"
+  | "error_page"
+  | "hidden_text"
+  | "not_running"
+  | "not_started"
+  | "too_new"
+  | "already_reported"
+  | "known"
+  | "left_for_later"
+  | "output_check"
+  | "unaccounted";
+
+export type Decision =
+  | { kind: "item"; draft: ItemDraft }
+  | {
+      kind: "skip";
+      ids: InputId[];
+      reason: string;
+      code: SkipCode;
+      /** For "already_reported" and "known": the date the angle was reported, or first checked. */
+      on?: string;
+    };
 
 /**
  * One entry of the memory. "reported": an earlier run sent this angle as an item. "known":
- * it was already past the bar when its competitor was first collected, and was never sent.
+ * it had already run eight weeks when its competitor was first checked, and was never sent.
  */
 export interface RememberedAngle {
   angle_id: string;
@@ -174,6 +212,8 @@ export interface AngleSighting {
 
 export interface DecideContext {
   week: WeekWindow | null;
+  /** The input's time zone. Dates in the memory are read in it. */
+  zone: string;
   memory: RememberedAngle[];
 }
 
@@ -184,7 +224,7 @@ export interface DecideOutput {
   seenAgain: (AngleSighting & { kind: RememberedAngle["kind"] })[];
   /** Angles of a competitor seen for the first time that are listed as known, not sent. */
   known: AngleSighting[];
-  /** Angles past the bar that the per-competitor limit left for a later run. */
+  /** Angles that reached eight weeks but that the per-competitor limit left for a later run. */
   leftForLater: number;
 }
 

@@ -43,10 +43,10 @@ describe("grouping ads into angles", () => {
       ad_text: "Text of 1001",
     });
     expect(result.items[0]?.why).toBe(
-      "Lovable has run this angle on google in 2 ads. The earliest was first seen on 2026-08-02 and the latest was last seen on 2026-10-19: 78 days, which is more than 11 weeks. That meets the eight-week bar (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ads convert: no performance data for them is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do. The ad text was read from the ad's image by an AI model and can contain mistakes: open the ad link to check it. The ads were grouped into one angle by an AI model, which can be wrong.",
+      "Lovable has run this angle on google in 2 ads for 78 days, more than 11 weeks: from 2 August to 19 October 2026. A case needs eight weeks (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ads convert: no performance data for them is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do. The ad text was read from the ad's image by an AI model and can contain mistakes: open the ad link to check it. The ads were grouped into one angle by an AI model, which can be wrong.",
     );
     expect(reasonOf(result, "other")).toBe(
-      "Too new to make a case: this ad was seen for 9 days (first seen 2026-10-10, last seen 2026-10-19). The bar is eight weeks (56 days) of staying power.",
+      "Too new to make a case: this ad has run 9 days, 10 to 19 October 2026. A case needs eight weeks (56 days).",
     );
     expect(misplaced(["early", "late", "other"], result)).toEqual([]);
   });
@@ -236,9 +236,7 @@ describe("the model returns text and groupings only", () => {
     const { result, signals } = await pipeline(tooNew, model);
     // 18 days is 18 days, whatever the model returned.
     expect(result.items).toEqual([]);
-    expect(reasonOf(result, "a")).toMatch(
-      /^Too new to make a case: this angle \(2 ads\) was seen for 18 days/,
-    );
+    expect(reasonOf(result, "a")).toMatch(/^Too new to make a case: this angle \(2 ads\) has run 18 days/);
     for (const signal of signals) {
       expect(signal.first_seen).not.toBe("2020-01-01");
       expect("confidence" in signal || "is_item" in signal || "expected_cpa" in signal).toBe(false);

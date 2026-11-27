@@ -2,7 +2,8 @@
 // item that fails a check is not repaired: its signals go to `skipped` and the failure is reported.
 
 import { idKey } from "./ids.ts";
-import type { Decision, ItemDraft, ResultItem, SkippedEntry, Unit } from "./types.ts";
+import type { Decision, ItemDraft, ResultItem, SkipCode, SkippedEntry, Unit } from "./types.ts";
+import { isObject } from "./util.ts";
 import { bannedPatterns, usesBanned } from "./wording.ts";
 
 /** Removed fragments shorter than this are too generic to search for. */
@@ -13,16 +14,16 @@ export function buildOutput(
   unitOf: Map<string, Unit>,
   removedFragments: string[],
   bannedWords: string[],
-): { items: ResultItem[]; skipped: SkippedEntry[]; errors: string[] } {
+): { items: ResultItem[]; skipped: (SkippedEntry & { code: SkipCode })[]; errors: string[] } {
   const items: ResultItem[] = [];
-  const skipped: SkippedEntry[] = [];
+  const skipped: (SkippedEntry & { code: SkipCode })[] = [];
   const errors: string[] = [];
   const needles = fragmentNeedles(removedFragments);
   const banned = bannedPatterns(bannedWords);
 
   for (const decision of decisions) {
     if (decision.kind === "skip") {
-      for (const id of decision.ids) skipped.push({ id, reason: decision.reason });
+      for (const id of decision.ids) skipped.push({ id, reason: decision.reason, code: decision.code });
       continue;
     }
     const { draft } = decision;
@@ -33,6 +34,7 @@ export function buildOutput(
         skipped.push({
           id,
           reason: `Internal error: an item built from this signal failed the output check (${problem}).`,
+          code: "output_check",
         });
       }
       continue;
@@ -71,9 +73,16 @@ function draftProblem(
     if (draft[name].trim().length === 0) return `${name} is empty`;
     if (usesBanned(draft[name], banned)) return `${name} uses a word the brand bans`;
   }
-  const texts = [draft.action, draft.why, ...Object.values(draft.facts).filter((v) => typeof v === "string")];
+  const texts = [draft.action, draft.why, ...stringsIn(draft.facts)];
   if (texts.some((text) => leaks(text, needles))) return "it repeats text that was removed from a signal";
   return null;
+}
+
+/** Every string inside a value, at any depth. */
+function stringsIn(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(stringsIn);
+  return isObject(value) ? Object.values(value).flatMap(stringsIn) : [];
 }
 
 function fragmentNeedles(fragments: string[]): string[] {

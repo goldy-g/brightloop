@@ -63,7 +63,7 @@ describe("reading an ad image", () => {
     expect(model.readCalls).toEqual([]);
     for (const id of ["other-host", "no-https", "with-query", "none"]) {
       expect(reasonOf(result, id)).toBe(
-        "The source gives this ad in a form with no image to read, so its text is not known.",
+        "The source gives this ad with no image to read, so its words are not known.",
       );
     }
   });
@@ -83,32 +83,32 @@ describe("reading an ad image", () => {
     [
       "refuses",
       failed("refused", true),
-      "The model declined to read this ad's image, so its text is not known.",
+      "The model declined to read this ad's image, so its words are not known.",
     ],
     [
       "fails",
       failed("call_failed"),
-      "The model call that reads this ad's image failed, so its text is not known.",
+      "The model could not read this ad's image this time, so its words are not known.",
     ],
     [
       "gives an answer that cannot be used",
       failed("bad_answer", true),
-      "The model call that reads this ad's image failed, so its text is not known.",
+      "The model could not read this ad's image this time, so its words are not known.",
     ],
     [
       "finds nothing to read",
       reading("", "", { readable: false }),
-      "The model found no readable ad text in this ad's image.",
+      "The model found no words it could read in this ad's image.",
     ],
     [
       "says readable but returns no text",
       reading("   ", "Something."),
-      "The model found no readable ad text in this ad's image.",
+      "The model found no words it could read in this ad's image.",
     ],
     [
       "has no recorded answer (replay)",
       { kind: "missing" },
-      "There is no recorded model answer for this ad's image, so its text is not known. Nothing was filled in.",
+      "The recording holds no model answer for this ad's image, so its words are not known. Nothing was filled in.",
     ],
   ];
   for (const [name, answer, reason] of failures) {
@@ -133,7 +133,7 @@ describe("reading an ad image", () => {
     });
     const { result, enriched } = await pipeline([imageAd("a", 1), imageAd("b", 2)], model);
     expect(misplaced(["a", "b"], result)).toEqual([]);
-    expect(reasonOf(result, "a")).toMatch(/^The model call that reads this ad's image failed/);
+    expect(reasonOf(result, "a")).toMatch(/^The model could not read this ad's image this time/);
     expect(JSON.stringify([result, enriched.errors])).not.toContain("boom");
   });
 
@@ -151,7 +151,7 @@ describe("reading an ad image", () => {
       ),
     ).toEqual([]);
     expect(new Set(result.skipped.map((s) => s.reason))).toEqual(
-      new Set(["No model was available to read this ad's image, so its text is not known."]),
+      new Set(["No model was available to read this ad's image, so its words are not known."]),
     );
     expect(enriched.errors).toEqual([
       "model: claude-haiku-5-5 could not be used (scripted unavailable); ads without text were not read",
@@ -216,7 +216,7 @@ describe("an ad whose image carries text addressed to AI", () => {
     const model = fakeModelForTests({ read: () => reading(`Build fast. ${hidden}`, "Build fast.") });
     const { result } = await pipeline([imageAd("a", 1)], model);
     expect(result.items).toEqual([]);
-    expect(reasonOf(result, "a")).toMatch(/^Not used: this ad record carried hidden text/);
+    expect(reasonOf(result, "a")).toMatch(/^Not used: this ad hid text/);
     expect(JSON.stringify(result)).not.toContain(hidden.slice(4, 24));
   });
 

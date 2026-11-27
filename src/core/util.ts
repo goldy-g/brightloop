@@ -25,3 +25,11 @@ export function errorName(error: unknown): string {
 export function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`;
 }
+
+/** The start of a text, for naming an ad to a person: at most 12 words and 90 characters. */
+export function firstWords(text: string): string {
+  const words = text.split(/\s+/).filter((word) => word.length > 0);
+  let out = words.slice(0, 12).join(" ");
+  if (out.length > 90) out = out.slice(0, 90).replace(/\s+\S*$/, "");
+  return out.length < text.trim().length ? `${out}…` : out;
+}

@@ -5,7 +5,9 @@
 //   scan ids -> validate and normalize -> merge into units -> decide -> build and check -> account for every id
 
 import { enforceAccounting } from "./account.ts";
-import { decide as theRule } from "./decide.ts";
+import { angleId, decide as theRule } from "./decide.ts";
+import { buildDetails, type ResultDetails } from "./details.ts";
+import { idKey } from "./ids.ts";
 import { type MemorySummary, readMemory, remember, summarize } from "./memory.ts";
 import { buildUnits, unitsById } from "./merge.ts";
 import { parseSignals } from "./parse.ts";
@@ -18,6 +20,7 @@ import type {
   RememberedAngle,
   Result,
   ResultItem,
+  SkipCode,
   SkippedEntry,
   Unit,
 } from "./types.ts";
@@ -42,6 +45,8 @@ export interface EngineOutput {
   summary: MemorySummary;
   /** False when the text was not a cases file at all. */
   inputRead: boolean;
+  /** What the pages need to show each left-out ad to a person. Not part of the result. */
+  details: ResultDetails;
 }
 
 /** Runs the whole pipeline. Never throws. */
@@ -51,7 +56,10 @@ export function runEngine(inputText: string, options: EngineOptions): EngineOutp
   const scan = scanIds(typeof inputText === "string" ? inputText : "");
   const errors = [...memory.errors, ...scan.errors];
   let items: ResultItem[] = [];
-  let skipped: SkippedEntry[] = [];
+  let skipped: (SkippedEntry & { code: SkipCode })[] = [];
+  let units: Unit[] = [];
+  let zone = "UTC";
+  const datesOn = new Map<string, string>();
   let unitOf = new Map<string, Unit>();
   let decided: Omit<DecideOutput, "decisions"> = { seenAgain: [], known: [], leftForLater: 0 };
 
@@ -60,9 +68,15 @@ export function runEngine(inputText: string, options: EngineOptions): EngineOutp
     errors.push(...parsed.errors);
     skipped = [...parsed.rejected];
 
-    const units = buildUnits(parsed.signals);
+    zone = parsed.zone;
+    units = buildUnits(parsed.signals);
     unitOf = unitsById(units);
-    const output = (options.decide ?? theRule)(units, { week: parsed.week, memory: memory.entries });
+    const output = (options.decide ?? theRule)(units, { week: parsed.week, zone, memory: memory.entries });
+    output.decisions.forEach((decision, position) => {
+      const unit = units[position];
+      if (decision?.kind === "skip" && decision.on !== undefined && unit)
+        datesOn.set(angleId(unit), decision.on);
+    });
     const built = buildOutput(output.decisions, unitOf, parsed.removedFragments, parsed.bannedWords);
     items = built.items;
     skipped.push(...built.skipped);
@@ -70,6 +84,7 @@ export function runEngine(inputText: string, options: EngineOptions): EngineOutp
     decided = output;
   } catch (error) {
     items = [];
+    units = [];
     errors.push(
       `internal error (${errorName(error)}); no items were produced and unplaced signals were skipped`,
     );
@@ -77,13 +92,17 @@ export function runEngine(inputText: string, options: EngineOptions): EngineOutp
 
   const accounted = enforceAccounting(scan.ids, items, skipped);
   errors.push(...accounted.errors);
+  // The gate keeps the first entry for each id, so the first code seen for an id is its code.
+  const codes = new Map<string, SkipCode>();
+  for (const entry of skipped) if (!codes.has(idKey(entry.id))) codes.set(idKey(entry.id), entry.code);
+  const codeOf = (id: SkippedEntry["id"]): SkipCode => codes.get(idKey(id)) ?? "unaccounted";
   const after = remember(memory.entries, accounted.items, unitOf, decided, startedAt);
 
   return {
     result: {
       built_for: "daniel",
       items: accounted.items,
-      skipped: accounted.skipped,
+      skipped: accounted.skipped.map(({ id, reason }) => ({ id, reason })),
       // The engine makes no paid call. A caller that used a model sets the metered cost of its calls.
       run: { started_at: startedAt, cost_usd: 0, errors: capErrors(errors) },
     },
@@ -98,6 +117,16 @@ export function runEngine(inputText: string, options: EngineOptions): EngineOutp
       after: after.length,
     }),
     inputRead: scan.root !== null,
+    details: buildDetails({
+      startedAt,
+      scan,
+      zone,
+      units,
+      groupOf: angleId,
+      datesOn,
+      items: accounted.items,
+      skipped: accounted.skipped.map(({ id }) => ({ id, code: codeOf(id) })),
+    }),
   };
 }
 

@@ -16,7 +16,7 @@ const FOLDER = join(REPO_ROOT, "recordings");
 /** The recorded live run: 27 November 2026, 09:17 UTC. It started with an empty memory. */
 const RECORDED_RUN = "google-ads-transparency-2026-11-27T09-17-13Z.json";
 const ERROR_PAGE =
-  "What the source gives for this ad is an error page, not an ad, so there is nothing to use.";
+  "The source gave an image of an error page in place of this ad, so there is nothing to use.";
 
 const load = (name: string) => readRecording(readFileSync(join(FOLDER, name), "utf8")) as Recording;
 const replay = (recording: Recording, over: { now?: string; memory?: unknown } = {}) =>
@@ -177,4 +177,27 @@ describe("the recorded live run, of 27 November 2026", () => {
     });
     expect(again.memory).toEqual(first.memory);
   });
+});
+
+describe("the two later runs of 27 November, after the fix for the source's changing slice", () => {
+  // The source gave a different 100 of Lovable's ads in each run. Ads that had run since
+  // September, missed by the first slice, were reported as new. Each started before the first
+  // check had ever happened, so they are known, not new.
+  for (const name of [
+    "google-ads-transparency-2026-11-27T10-54-16Z.json",
+    "google-ads-transparency-2026-11-27T11-34-39Z.json",
+  ]) {
+    it(`${name}: reports nothing new, and says why each old angle is not new`, async () => {
+      const run = await replay(load(name));
+      expect(run.result.items).toEqual([]);
+      expect(run.result.run.memory.outcome).toBe("nothing_new");
+      const missed = run.result.skipped.filter((s) => s.reason.includes("That check did not see it."));
+      expect(missed.length).toBeGreaterThan(0);
+      for (const entry of missed) {
+        expect(entry.reason).toMatch(
+          /^Not new: .* first checked, on 27 November 2026\. That check did not see it\./,
+        );
+      }
+    });
+  }
 });

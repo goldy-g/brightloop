@@ -259,7 +259,7 @@ describe("which ads count as the competitor's own", () => {
     expect(model.readCalls).toEqual([adImage(1), adImage(2)]);
     expect(run.result.run.collection.asked[0]).toMatchObject({ ads: 3, placed_by_other_advertisers: 1 });
     expect(run.result.skipped.find((s) => s.id === "CR00000000000000000003")?.reason).toBe(
-      "Placed by another advertiser, not by the competitor's own company, so it does not show what the competitor runs.",
+      "Placed by another company, not the competitor's own, so it does not show what the competitor runs.",
     );
     expect(run.result.items[0]?.source_ids).toEqual(["CR00000000000000000001", "CR00000000000000000002"]);
     expect(

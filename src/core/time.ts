@@ -164,3 +164,33 @@ function ok(
 function fail(reason: string): TimeResult {
   return { ok: false, reason };
 }
+
+/** The calendar date of an ISO 8601 instant, in `zone`. */
+export function dateInZone(iso: string, zone: string): string {
+  return DateTime.fromISO(iso, { zone: "utc" }).setZone(zone).toISODate() ?? iso.slice(0, 10);
+}
+
+/** A calendar date `days` after another. */
+export function addDays(date: string, days: number): string {
+  return DateTime.fromISO(date, { zone: "utc" }).plus({ days }).toISODate() ?? date;
+}
+
+// The locale is fixed, so the words do not depend on the machine the run is on.
+const plain = (date: string) => DateTime.fromISO(date, { zone: "utc" }).setLocale("en-GB");
+
+/** A calendar date as a person writes it: "2 August 2026". */
+export function plainDate(date: string): string {
+  const d = plain(date);
+  return d.isValid ? d.toFormat("d LLLL yyyy") : date;
+}
+
+/** Two calendar dates as a person writes them: "17 to 19 October 2026", "2 August to 19 October 2026". */
+export function plainRange(from: string, to: string): string {
+  const a = plain(from);
+  const b = plain(to);
+  if (!a.isValid || !b.isValid) return `${from} to ${to}`;
+  if (from === to) return plainDate(from);
+  if (a.year !== b.year) return `${plainDate(from)} to ${plainDate(to)}`;
+  if (a.month !== b.month) return `${a.toFormat("d LLLL")} to ${plainDate(to)}`;
+  return `${a.toFormat("d")} to ${plainDate(to)}`;
+}

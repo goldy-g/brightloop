@@ -4,7 +4,7 @@
 
 import { describeId, idKey, shortHash } from "./ids.ts";
 import { textKey } from "./merge.ts";
-import { dateRangeTouchesWeek, daysBetween } from "./time.ts";
+import { addDays, dateInZone, dateRangeTouchesWeek, daysBetween, plainDate, plainRange } from "./time.ts";
 import type {
   AdSignal,
   AngleSighting,
@@ -13,10 +13,11 @@ import type {
   Decision,
   InputId,
   RememberedAngle,
+  SkipCode,
   TrustTier,
   Unit,
 } from "./types.ts";
-import { plural } from "./util.ts";
+import { firstWords, plural } from "./util.ts";
 
 /** Eight weeks. */
 export const MIN_DAYS_RUNNING = 56;
@@ -60,7 +61,7 @@ interface Angle {
   lastSeen: string;
   days: number;
   grouped: boolean;
-  /** "this ad" or "this angle (3 ads)". */
+  /** "This ad" or "This angle (3 ads)", to start a sentence. */
   what: string;
   /** A sentence for an ad the input lists several times, or nothing. */
   listed: string;
@@ -71,6 +72,7 @@ export function decide(units: Unit[], ctx: DecideContext): DecideOutput {
   const candidates: Angle[] = [];
   const seenAgain: DecideOutput["seenAgain"] = [];
   const known: AngleSighting[] = [];
+  const firstChecked = firstCheckDates(ctx);
 
   units.forEach((unit, position) => {
     if (unit.type !== "ad") {
@@ -83,16 +85,39 @@ export function decide(units: Unit[], ctx: DecideContext): DecideOutput {
       decisions[position] = failed;
       return;
     }
+    const ran = `It has now run ${plural(angle.days, "day")}.`;
     const entry = findRemembered(ctx.memory, angle);
     if (entry !== null) {
-      const seen = `It has now been seen for ${plural(angle.days, "day")}.`;
+      const on = dateInZone(entry.since, ctx.zone);
+      decisions[position] =
+        entry.kind === "reported"
+          ? skip(
+              angle.ids,
+              "already_reported",
+              `Already reported on ${plainDate(on)}: ${lower(angle.what)} is not repeated. ${ran}`,
+              on,
+            )
+          : skip(
+              angle.ids,
+              "known",
+              `${notNew(angle, firstChecked.get(angle.unit.competitorKey) ?? on)} ${ran}`,
+              on,
+            );
+      seenAgain.push({ ...sighting(angle), angle_id: entry.angle_id, kind: entry.kind });
+      return;
+    }
+    // An angle the memory does not hold, of a competitor that was checked before. If it had
+    // already run eight weeks on the day of that first check, it was there all along and the
+    // check did not see it: the source gives only part of a competitor's ads each time.
+    const checked = firstChecked.get(angle.unit.competitorKey);
+    if (checked !== undefined && addDays(angle.firstSeen, MIN_DAYS_RUNNING) <= checked) {
+      known.push(sighting(angle));
       decisions[position] = skip(
         angle.ids,
-        entry.kind === "reported"
-          ? `Already reported: ${angle.what} was reported in the run of ${entry.since} and is not repeated. ${seen}`
-          : `Listed as known: ${angle.what} was already past eight weeks when this competitor was first collected, in the run of ${entry.since}. It is not reported as new. ${seen}`,
+        "known",
+        `${notNew(angle, checked)} That check did not see it. ${ran}`,
+        checked,
       );
-      seenAgain.push({ ...sighting(angle), angle_id: entry.angle_id, kind: entry.kind });
       return;
     }
     candidates.push(angle);
@@ -105,35 +130,53 @@ export function decide(units: Unit[], ctx: DecideContext): DecideOutput {
     if (list) list.push(angle);
     else byCompetitor.set(angle.unit.competitorKey, [angle]);
   }
-  // A competitor with nothing in the memory is seen for the first time. Its three
-  // longest-running angles are sent. The rest were past the bar before anyone looked, so they
-  // are listed as known and never queued. Later, an angle beyond the limit waits for the next run.
-  const remembered = new Set(ctx.memory.map((entry) => entry.competitor));
+  // On a competitor's first check, its three longest-running angles are sent. The rest had run
+  // eight weeks before anyone looked, so they are listed as known and never queued. Later, an
+  // angle that newly reaches eight weeks and is beyond the limit waits for the next run.
   let leftForLater = 0;
   for (const [competitor, list] of byCompetitor) {
     list.sort((a, b) => b.days - a.days || a.position - b.position);
-    const firstTime = !remembered.has(competitor);
-    const beyond = list.slice(MAX_ITEMS_PER_COMPETITOR);
+    const firstTime = !firstChecked.has(competitor);
     for (const angle of list.slice(0, MAX_ITEMS_PER_COMPETITOR)) decisions[angle.position] = item(angle);
-    for (const angle of beyond) {
-      const seen = `${angle.what} was seen for ${plural(angle.days, "day")}`;
+    for (const angle of list.slice(MAX_ITEMS_PER_COMPETITOR)) {
+      const ran = `It has run ${plural(angle.days, "day")}.`;
       if (firstTime) {
         known.push(sighting(angle));
         decisions[angle.position] = skip(
           angle.ids,
-          `Already past eight weeks when this competitor was first collected: ${seen}. It is listed as known, not reported as new. A first run reports the ${MAX_ITEMS_PER_COMPETITOR} longest-running angles of a competitor.`,
+          "known",
+          `Not new: ${lower(angle.what)} had already run eight weeks when its competitor was first checked, in this run. A first check shows only a competitor's ${MAX_ITEMS_PER_COMPETITOR} longest-running angles. ${ran}`,
         );
       } else {
         leftForLater++;
         decisions[angle.position] = skip(
           angle.ids,
-          `Past the bar, but left for a later run: ${seen}. A run reports at most ${MAX_ITEMS_PER_COMPETITOR} angles per competitor, the longest-running first. ${beyond.length === 1 ? "1 angle of this competitor was" : `${beyond.length} angles of this competitor were`} left.`,
+          "left_for_later",
+          `Shown next run: ${lower(angle.what)} reached eight weeks since the last check, but its competitor already has ${MAX_ITEMS_PER_COMPETITOR} new angles in this run. ${ran}`,
         );
       }
     }
   }
 
   return { decisions, seenAgain, known, leftForLater };
+}
+
+/**
+ * The day each competitor was first checked: the earliest entry the memory holds for it. A
+ * first check writes an entry for every angle that had run eight weeks, so this is that day.
+ */
+function firstCheckDates(ctx: DecideContext): Map<string, string> {
+  const dates = new Map<string, string>();
+  for (const entry of ctx.memory) {
+    const day = dateInZone(entry.since, ctx.zone);
+    const known = dates.get(entry.competitor);
+    if (known === undefined || day < known) dates.set(entry.competitor, day);
+  }
+  return dates;
+}
+
+function notNew(angle: Angle, checked: string): string {
+  return `Not new: ${lower(angle.what)} had already run eight weeks when its competitor was first checked, on ${plainDate(checked)}.`;
 }
 
 function sighting(angle: Angle): AngleSighting {
@@ -190,7 +233,7 @@ function angleOf(unit: Unit, position: number): Angle {
     lastSeen,
     days: daysBetween(firstSeen, lastSeen),
     grouped,
-    what: grouped ? `this angle (${ads.length} ads)` : "this ad",
+    what: grouped ? `This angle (${ads.length} ads)` : "This ad",
     listed:
       !grouped && ads.length > 1 ? ` The input lists this ad ${ads.length} times (${idList(ids)}).` : "",
   };
@@ -201,22 +244,30 @@ function failsTheRule(angle: Angle, ctx: DecideContext): Decision | null {
   if (angle.unit.tampered) {
     return skip(
       ids,
-      `Not used: this ad record carried hidden text or text addressed to AI systems. It was removed and not followed. A record that does this is not a basis for a brief.${listed}`,
+      "hidden_text",
+      `Not used: this ad hid text or spoke to AI systems. That text was removed and not followed, and an ad that does this is no basis for a brief.${listed}`,
     );
   }
   // "Has been running" means it still is: the angle must have been seen in the input week.
   if (ctx.week !== null && !dateRangeTouchesWeek(firstSeen, lastSeen, ctx.week)) {
-    const week = `${ctx.week.startDate} to ${ctx.week.endDate}`;
-    const reason =
-      lastSeen < ctx.week.startDate
-        ? `Not running any more: ${what} was last seen on ${lastSeen}, before the input week (${week}). It was seen for ${plural(days, "day")}.`
-        : `Not seen in the input week (${week}): ${what} was first seen on ${firstSeen}, after the week ended.`;
-    return skip(ids, reason + listed);
+    const week = `the week of ${plainRange(ctx.week.startDate, ctx.week.endDate)}`;
+    return lastSeen < ctx.week.startDate
+      ? skip(
+          ids,
+          "not_running",
+          `No longer shown: ${lower(what)} was last seen on ${plainDate(lastSeen)}, before ${week}. It ran ${plural(days, "day")}.${listed}`,
+        )
+      : skip(
+          ids,
+          "not_started",
+          `Not yet shown in ${week}: ${lower(what)} was first seen on ${plainDate(firstSeen)}.${listed}`,
+        );
   }
   if (days < MIN_DAYS_RUNNING) {
     return skip(
       ids,
-      `Too new to make a case: ${what} was seen for ${plural(days, "day")} (first seen ${firstSeen}, last seen ${lastSeen}). The bar is eight weeks (${MIN_DAYS_RUNNING} days) of staying power.${listed}`,
+      "too_new",
+      `Too new to make a case: ${lower(what)} has run ${plural(days, "day")}, ${plainRange(firstSeen, lastSeen)}. A case needs eight weeks (${MIN_DAYS_RUNNING} days).${listed}`,
     );
   }
   return null;
@@ -228,14 +279,15 @@ function item(angle: Angle): Decision {
   // The ad shown with the item: the one that ran longest on its own. Ties go to the first in the input.
   const shown = ads.reduce((best, a) => (a.spanDays > best.spanDays ? a : best), first);
   const channels = [...new Set(ads.map((a) => a.channel))].join(", ");
+  const whole = Math.floor(days / 7);
+  const length = `${plural(days, "day")}, ${days % 7 === 0 ? `exactly ${whole} weeks` : `more than ${whole} weeks`}`;
   const opening = grouped
-    ? `${first.competitor} has run this angle on ${channels} in ${ads.length} ads. The earliest was first seen on ${firstSeen} and the latest was last seen on ${lastSeen}: `
-    : `${first.competitor}'s ad on ${channels} was first seen on ${firstSeen} and last seen on ${lastSeen}: `;
+    ? `${first.competitor} has run this angle on ${channels} in ${ads.length} ads for ${length}: from ${plainRange(firstSeen, lastSeen)}.`
+    : `${first.competitor}'s ad on ${channels} has run for ${length}: from ${plainRange(firstSeen, lastSeen)}.`;
   const caveats =
     (shown.textSource === "machine_read"
       ? " The ad text was read from the ad's image by an AI model and can contain mistakes: open the ad link to check it."
       : "") + (grouped ? " The ads were grouped into one angle by an AI model, which can be wrong." : "");
-  const whole = Math.floor(days / 7);
 
   return {
     kind: "item",
@@ -244,7 +296,7 @@ function item(angle: Angle): Decision {
       strength: LONGEVITY_STRENGTH,
       action: ACTION,
       why:
-        `${opening}${plural(days, "day")}, which is ${days % 7 === 0 ? `exactly ${whole} weeks` : `more than ${whole} weeks`}. That meets the eight-week bar (${MIN_DAYS_RUNNING} days). ` +
+        `${opening} A case needs eight weeks (${MIN_DAYS_RUNNING} days). ` +
         "Staying power this long is a useful signal that the angle is worth a brief. " +
         `It is not proof that the ${grouped ? "ads convert" : "ad converts"}: no performance data for ${grouped ? "them" : "it"} is available here. ` +
         `${CONFIDENCE_NOTE}${caveats}${listed}`,
@@ -261,6 +313,7 @@ function item(angle: Angle): Decision {
         first_seen: firstSeen,
         last_seen: lastSeen,
         days_running: days,
+        ads: ads.map((ad) => ({ id: ad.id, words: firstWords(ad.text.text), url: ad.url })),
         expected_cpa: null,
       },
     },
@@ -279,11 +332,15 @@ function outOfScope(unit: Unit): Decision {
   if (unit.tampered) {
     parts.push("Hidden text or text addressed to AI systems was removed and not followed.");
   }
-  return skip(ids, parts.join(" "));
+  return skip(ids, "outside_problem", parts.join(" "));
 }
 
-function skip(ids: InputId[], reason: string): Decision {
-  return { kind: "skip", ids, reason };
+function skip(ids: InputId[], code: SkipCode, reason: string, on?: string): Decision {
+  return on === undefined ? { kind: "skip", ids, reason, code } : { kind: "skip", ids, reason, code, on };
+}
+
+function lower(what: string): string {
+  return what.charAt(0).toLowerCase() + what.slice(1);
 }
 
 function idList(ids: InputId[]): string {

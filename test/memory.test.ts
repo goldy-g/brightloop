@@ -73,13 +73,13 @@ describe("a second run over the same data, with memory", () => {
       left_for_later: 0,
       angles_before: 1,
       angles_after: 1,
-      text: "Nothing new in this run: no angle crossed the eight-week bar since it was last reported. 1 angle past the bar was already reported by an earlier run and is not repeated.",
+      text: "Nothing new in this run: no angle reached eight weeks since the last check. 1 angle was reported before and is not repeated.",
     });
   });
 
   it("lists the angle as already reported, with the run that reported it", () => {
     expect(reasonOf(second.result, "ad-117")).toBe(
-      "Already reported: this ad was reported in the run of 2026-10-26T06:00:00Z and is not repeated. It has now been seen for 78 days.",
+      "Already reported on 26 October 2026: this ad is not repeated. It has now run 78 days.",
     );
   });
 
@@ -109,11 +109,9 @@ describe("an angle that crosses the bar between two runs", () => {
   it("appears exactly once: not before it crosses, once when it does, never again", () => {
     const before = go(week(43, "2026-10-19"), new Date("2026-10-19T06:00:00Z"), []);
     expect(before.result.items).toEqual([]);
-    expect(reasonOf(before.result, "a")).toMatch(/^Too new to make a case: this ad was seen for 50 days/);
+    expect(reasonOf(before.result, "a")).toMatch(/^Too new to make a case: this ad has run 50 days/);
     expect(before.memory).toEqual([]);
-    expect(before.summary.text).toBe(
-      "No item in this run: no angle passed the eight-week rule and the checks before it. Each skip reason says why.",
-    );
+    expect(before.summary.text).toBe("No angle in this run has run eight weeks. Each left-out ad says why.");
 
     const crossing = go(week(44, "2026-10-26"), new Date("2026-10-26T06:00:00Z"), before.memory);
     expect(crossing.result.items.map((i) => [i.source_ids, i.days_running])).toEqual([[["a"], 57]]);
@@ -122,7 +120,7 @@ describe("an angle that crosses the bar between two runs", () => {
     const after = go(week(45, "2026-11-02"), new Date("2026-11-02T06:00:00Z"), crossing.memory);
     expect(after.result.items).toEqual([]);
     expect(reasonOf(after.result, "a")).toBe(
-      "Already reported: this ad was reported in the run of 2026-10-26T06:00:00Z and is not repeated. It has now been seen for 64 days.",
+      "Already reported on 26 October 2026: this ad is not repeated. It has now run 64 days.",
     );
     for (const run of [before, crossing, after]) expect(placed(run.result)).toEqual(["a"]);
   });
@@ -179,7 +177,7 @@ describe("recognizing an angle again", () => {
     expect(third.memory[0]?.ad_ids).toEqual(["a", "b", "c", "d"]);
     expect(third.memory[0]?.since).toBe("2026-10-26T06:00:00Z");
     expect(reasonOf(third.result, "d")).toMatch(
-      /^Already reported: this angle \(2 ads\) was reported in the run of 2026-10-26T06:00:00Z/,
+      /^Already reported on 26 October 2026: this angle \(2 ads\) is not repeated\./,
     );
   });
 
@@ -190,10 +188,30 @@ describe("recognizing an angle again", () => {
     expect(split.summary.already_reported).toBe(2);
   });
 
-  it("reports an angle of a known competitor that shares no ad and no text with what was reported", () => {
+  it("lists an angle it never saw before as known, when it had already run eight weeks at the first check", () => {
+    // The source gives a different slice of a competitor's ads each time. z was running on the
+    // day of the first check; that check just did not get it.
     const first = go(cases(model(["a", "b"])), RUN_1);
     const other = go(
       cases([...model(["a", "b"]), adRunning("z", 60, { text: "A new promise entirely." })]),
+      RUN_2,
+      first.memory,
+    );
+    expect(other.result.items).toEqual([]);
+    expect(reasonOf(other.result, "z")).toBe(
+      "Not new: this ad had already run eight weeks when its competitor was first checked, on 26 October 2026. That check did not see it. It has now run 60 days.",
+    );
+    expect(other.summary).toMatchObject({ outcome: "nothing_new", already_reported: 1, listed_as_known: 1 });
+    expect(other.memory.find((e) => e.ad_ids.includes("z"))?.kind).toBe("known");
+  });
+
+  it("reports an angle of a known competitor that reaches eight weeks after the first check", () => {
+    const first = go(cases(model(["a", "b"])), RUN_1);
+    const other = go(
+      cases([
+        ...model(["a", "b"]),
+        ad("z", { first_seen: "2026-09-01", last_seen: "2026-10-27", text: "A new promise." }),
+      ]),
       RUN_2,
       first.memory,
     );
@@ -205,7 +223,7 @@ describe("recognizing an angle again", () => {
       angles_after: 2,
     });
     expect(other.summary.text).toBe(
-      "1 new item in this run. 1 angle past the bar was already reported by an earlier run and is not repeated.",
+      "1 new angle in this run. 1 angle was reported before and is not repeated.",
     );
   });
 });
@@ -303,7 +321,7 @@ describe("the first time a competitor is seen", () => {
     expect(itemIds(result)).toEqual(["l-120", "l-80", "l-90", "r-100", "r-65"]);
     for (const id of ["l-60", "l-70"]) {
       expect(reasonOf(result, id)).toBe(
-        `Already past eight weeks when this competitor was first collected: this ad was seen for ${id.slice(2)} days. It is listed as known, not reported as new. A first run reports the 3 longest-running angles of a competitor.`,
+        `Not new: this ad had already run eight weeks when its competitor was first checked, in this run. A first check shows only a competitor's 3 longest-running angles. It has run ${id.slice(2)} days.`,
       );
     }
     expect(reasonOf(result, "l-new")).toMatch(/^Too new to make a case/);
@@ -315,7 +333,7 @@ describe("the first time a competitor is seen", () => {
       left_for_later: 0,
     });
     expect(summary.text).toBe(
-      "5 new items in this run. 2 angles past the bar were already there when the competitor was first collected: listed as known, not reported as new (a first run reports the 3 longest-running per competitor).",
+      "5 new angles in this run. 2 angles had already run eight weeks when their competitor was first checked, so they are listed as known, not new.",
     );
     expect(memory.map((entry) => entry.kind).sort()).toEqual([
       ...Array(2).fill("known"),
@@ -333,10 +351,10 @@ describe("the first time a competitor is seen", () => {
     expect(second.result.items).toEqual([]);
     expect(second.summary).toMatchObject({ outcome: "nothing_new", already_reported: 5, already_known: 2 });
     expect(second.summary.text).toBe(
-      "Nothing new in this run: no angle crossed the eight-week bar since it was last reported. 5 angles past the bar were already reported by an earlier run and are not repeated. 2 angles past the bar were listed as known by an earlier run and are not reported as new.",
+      "Nothing new in this run: no angle reached eight weeks since the last check. 5 angles were reported before and are not repeated. 2 angles were already known and are not new.",
     );
     expect(reasonOf(second.result, "l-60")).toBe(
-      "Listed as known: this ad was already past eight weeks when this competitor was first collected, in the run of 2026-10-26T06:00:00Z. It is not reported as new. It has now been seen for 60 days.",
+      "Not new: this ad had already run eight weeks when its competitor was first checked, on 26 October 2026. It has now run 60 days.",
     );
     expect(placed(second.result)).toEqual(ALL);
     expect(second.memory).toEqual(first.memory);
@@ -347,7 +365,7 @@ describe("the first time a competitor is seen", () => {
     const second = go(cases([...(input.signals as unknown[]), ...bolt]), RUN_2, first.memory);
     expect(itemIds(second.result)).toEqual(["b-100", "b-80", "b-90"]);
     expect(reasonOf(second.result, "b-70")).toMatch(
-      /^Already past eight weeks when this competitor was first collected/,
+      /^Not new: this ad had already run eight weeks when its competitor was first checked, in this run\./,
     );
     expect(second.summary).toMatchObject({
       new_items: 3,
@@ -360,18 +378,28 @@ describe("the first time a competitor is seen", () => {
 });
 
 describe("after a competitor's first run", () => {
-  // Lovable is known from the first run. Later, four of its angles cross the bar at once.
-  const crossing = (days: number[]) =>
-    cases([adRunning("old", 120), ...days.map((d, i) => adRunning(`n${i + 1}`, d))]);
-  const first = go(crossing([50, 51, 52, 53]), RUN_1);
-  const second = go(crossing([60, 61, 62, 63]), RUN_2, first.memory);
+  // Lovable is first checked on 26 October. Four of its angles started in early September, so
+  // they reach eight weeks just after that check: on 27 to 30 October.
+  const lov = (id: string, first: string, last: string) =>
+    ad(id, { first_seen: first, last_seen: last, text: `Ad ${id}` });
+  const starts = ["2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04"];
+  const atFirstCheck = cases([
+    lov("old", "2026-06-21", "2026-10-19"),
+    ...starts.map((d, i) => lov(`n${i + 1}`, d, "2026-10-19")),
+  ]);
+  const aWeekLater = cases(
+    [lov("old", "2026-06-21", "2026-11-02"), ...starts.map((d, i) => lov(`n${i + 1}`, d, "2026-11-02"))],
+    { week: "2026-W45" },
+  );
+  const first = go(atFirstCheck, RUN_1);
+  const second = go(aWeekLater, new Date("2026-11-02T06:00:00Z"), first.memory);
   const ALL = ["n1", "n2", "n3", "n4", "old"];
 
   it("reports an angle that newly reaches eight weeks, at most three per competitor in one run", () => {
     expect(first.result.items.map((i) => i.source_ids[0])).toEqual(["old"]);
-    expect(second.result.items.map((i) => i.source_ids[0])).toEqual(["n2", "n3", "n4"]);
-    expect(reasonOf(second.result, "n1")).toBe(
-      "Past the bar, but left for a later run: this ad was seen for 60 days. A run reports at most 3 angles per competitor, the longest-running first. 1 angle of this competitor was left.",
+    expect(second.result.items.map((i) => i.source_ids[0])).toEqual(["n1", "n2", "n3"]);
+    expect(reasonOf(second.result, "n4")).toBe(
+      "Shown next run: this ad reached eight weeks since the last check, but its competitor already has 3 new angles in this run. It has run 59 days.",
     );
     expect(second.summary).toMatchObject({
       new_items: 3,
@@ -380,20 +408,54 @@ describe("after a competitor's first run", () => {
       left_for_later: 1,
     });
     expect(second.summary.text).toBe(
-      "3 new items in this run. 1 angle past the bar was already reported by an earlier run and is not repeated. 1 angle past the bar was left for a later run (at most 3 per competitor in one run).",
+      "3 new angles in this run. 1 angle was reported before and is not repeated. 1 angle will be shown next run (at most 3 new angles per competitor in one run).",
     );
     expect(placed(second.result)).toEqual(ALL);
   });
 
   it("reports the one that waited in the next run, then goes quiet", () => {
-    const third = go(crossing([60, 61, 62, 63]), RUN_3, second.memory);
-    expect(third.result.items.map((i) => i.source_ids[0])).toEqual(["n1"]);
-    const fourth = go(crossing([60, 61, 62, 63]), new Date("2026-10-29T06:00:00Z"), third.memory);
+    const third = go(aWeekLater, new Date("2026-11-03T06:00:00Z"), second.memory);
+    expect(third.result.items.map((i) => i.source_ids[0])).toEqual(["n4"]);
+    const fourth = go(aWeekLater, new Date("2026-11-04T06:00:00Z"), third.memory);
     expect(fourth.result.items).toEqual([]);
     expect(fourth.summary).toMatchObject({ outcome: "nothing_new", already_reported: 5 });
     expect(placed(fourth.result)).toEqual(ALL);
-    // Every angle was an item exactly once across the four runs.
+    // Every angle was sent exactly once across the four runs.
     const sent = [first, second, third, fourth].flatMap((r) => r.result.items.map((i) => i.source_ids[0]));
     expect([...sent].sort()).toEqual(ALL);
+  });
+});
+
+describe("the source gives a different slice of a competitor's ads each run", () => {
+  // Today's two live runs, in miniature. The first check sees a1 to a4. The second gets another
+  // slice: a1 again, b1 that was running all along, and b2 that reaches eight weeks after the first check.
+  const b2 = (last: string) => ad("b2", { first_seen: "2026-09-01", last_seen: last, text: "Ad text b2" });
+  const first = go(
+    cases([adRunning("a1", 120), adRunning("a2", 100), adRunning("a3", 90), adRunning("a4", 80)]),
+    RUN_1,
+  );
+  const second = go(
+    cases([adRunning("a1", 120), adRunning("b1", 110), b2("2026-10-27")]),
+    RUN_2,
+    first.memory,
+  );
+
+  it("does not call an old angle new because an earlier slice missed it", () => {
+    expect(first.result.items.map((i) => i.source_ids[0])).toEqual(["a1", "a2", "a3"]);
+    expect(reasonOf(second.result, "b1")).toBe(
+      "Not new: this ad had already run eight weeks when its competitor was first checked, on 26 October 2026. That check did not see it. It has now run 110 days.",
+    );
+  });
+
+  it("still reports, once, an angle that reaches eight weeks after the first check", () => {
+    expect(second.result.items.map((i) => i.source_ids[0])).toEqual(["b2"]);
+    const third = go(
+      cases([adRunning("a1", 120), adRunning("b1", 110), b2("2026-10-28")]),
+      RUN_3,
+      second.memory,
+    );
+    expect(third.result.items).toEqual([]);
+    expect(third.summary).toMatchObject({ outcome: "nothing_new", already_reported: 2, already_known: 1 });
+    expect(placed(third.result)).toEqual(["a1", "b1", "b2"]);
   });
 });

@@ -20,6 +20,7 @@ const FACTS: ItemFacts = {
   first_seen: "2026-08-02",
   last_seen: "2026-10-19",
   days_running: 78,
+  ads: [],
   expected_cpa: null,
 };
 const idsOf = (unit: Unit) => unit.members.map((m) => m.id);
@@ -150,7 +151,10 @@ describe("the id rule holds against a faulty rule", () => {
     ["uses an id twice", rule((units) => [itemFor(first(units)), itemFor(first(units))])],
     [
       "both uses and skips an id",
-      rule((units) => [itemFor(first(units)), { kind: "skip", ids: ["a"], reason: "Skipped as well." }]),
+      rule((units) => [
+        itemFor(first(units)),
+        { kind: "skip", ids: ["a"], reason: "Skipped as well.", code: "outside_problem" },
+      ]),
     ],
     [
       "cites an id that is not in the input",
@@ -158,7 +162,7 @@ describe("the id rule holds against a faulty rule", () => {
     ],
     [
       "skips an id that is not in the input",
-      rule(() => [{ kind: "skip", ids: ["ghost"], reason: "No such thing." }]),
+      rule(() => [{ kind: "skip", ids: ["ghost"], reason: "No such thing.", code: "outside_problem" }]),
     ],
     ["cites nothing", rule((units) => [itemFor(first(units), { sourceIds: [] })])],
   ];

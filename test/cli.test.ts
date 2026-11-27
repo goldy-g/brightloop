@@ -146,7 +146,7 @@ describe("the file run with --memory", () => {
         io(first, RUN_1),
       ),
     ).toBe(0);
-    expect(first[0]).toBe("1 new item in this run.");
+    expect(first[0]).toBe("1 new angle in this run.");
     const one = read(join(dir, "one.json"));
     expect(one.items.map((i: { source_ids: string[] }) => i.source_ids)).toEqual([["ad-117"]]);
     expect(one.run.memory).toMatchObject({ outcome: "new_items", angles_before: 0, angles_after: 1 });
@@ -160,7 +160,7 @@ describe("the file run with --memory", () => {
       ),
     ).toBe(0);
     expect(second[0]).toBe(
-      "Nothing new in this run: no angle crossed the eight-week bar since it was last reported. 1 angle past the bar was already reported by an earlier run and is not repeated.",
+      "Nothing new in this run: no angle reached eight weeks since the last check. 1 angle was reported before and is not repeated.",
     );
     const two = read(join(dir, "two.json"));
     expect(two.items).toEqual([]);

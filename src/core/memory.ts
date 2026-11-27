@@ -10,13 +10,13 @@ import { isObject, plural } from "./util.ts";
 export interface MemorySummary {
   outcome: "new_items" | "nothing_new";
   new_items: number;
-  /** Angles past the bar that an earlier run already reported, and that were not repeated. */
+  /** Angles that an earlier run already reported, and that were not repeated. */
   already_reported: number;
   /** Angles that an earlier run listed as known, seen again. */
   already_known: number;
-  /** Angles listed as known by this run: already past the bar when their competitor was first collected. */
+  /** Angles listed as known by this run: they had run eight weeks when their competitor was first checked. */
   listed_as_known: number;
-  /** Angles past the bar that were left for a later run by the per-competitor limit. */
+  /** Angles that reached eight weeks but were left for a later run by the per-competitor limit. */
   left_for_later: number;
   /** How many angles the memory held before this run, and after it. */
   angles_before: number;
@@ -126,38 +126,34 @@ export function summarize(counts: {
   after: number;
 }): MemorySummary {
   const { newItems, alreadyReported, alreadyKnown, listedAsKnown, leftForLater } = counts;
-  const angles = (n: number, were: string) =>
-    `${plural(n, "angle")} past the bar ${n === 1 ? "was" : "were"} ${were}`;
+  const angles = (n: number) => plural(n, "angle");
+  const were = (n: number) => (n === 1 ? "was" : "were");
   const parts: string[] = [];
   if (newItems > 0) {
-    parts.push(`${plural(newItems, "new item")} in this run.`);
+    parts.push(`${plural(newItems, "new angle")} in this run.`);
   } else if (alreadyReported + alreadyKnown > 0) {
-    parts.push("Nothing new in this run: no angle crossed the eight-week bar since it was last reported.");
+    parts.push("Nothing new in this run: no angle reached eight weeks since the last check.");
   } else {
-    parts.push(
-      "No item in this run: no angle passed the eight-week rule and the checks before it. Each skip reason says why.",
-    );
+    parts.push("No angle in this run has run eight weeks. Each left-out ad says why.");
   }
   if (alreadyReported > 0) {
     parts.push(
-      alreadyReported === 1
-        ? "1 angle past the bar was already reported by an earlier run and is not repeated."
-        : `${alreadyReported} angles past the bar were already reported by an earlier run and are not repeated.`,
+      `${angles(alreadyReported)} ${were(alreadyReported)} reported before and ${alreadyReported === 1 ? "is" : "are"} not repeated.`,
     );
   }
   if (alreadyKnown > 0) {
     parts.push(
-      `${angles(alreadyKnown, "listed as known by an earlier run")} and ${alreadyKnown === 1 ? "is" : "are"} not reported as new.`,
+      `${angles(alreadyKnown)} ${were(alreadyKnown)} already known and ${alreadyKnown === 1 ? "is" : "are"} not new.`,
     );
   }
   if (listedAsKnown > 0) {
     parts.push(
-      `${angles(listedAsKnown, "already there when the competitor was first collected")}: listed as known, not reported as new (a first run reports the ${MAX_ITEMS_PER_COMPETITOR} longest-running per competitor).`,
+      `${angles(listedAsKnown)} had already run eight weeks when ${listedAsKnown === 1 ? "its" : "their"} competitor was first checked, so ${listedAsKnown === 1 ? "it is" : "they are"} listed as known, not new.`,
     );
   }
   if (leftForLater > 0) {
     parts.push(
-      `${angles(leftForLater, "left for a later run")} (at most ${MAX_ITEMS_PER_COMPETITOR} per competitor in one run).`,
+      `${angles(leftForLater)} will be shown next run (at most ${MAX_ITEMS_PER_COMPETITOR} new angles per competitor in one run).`,
     );
   }
   return {

@@ -198,7 +198,7 @@ describe("recording and replaying model answers", () => {
     );
     expect(replay.result.run.model.missing).toBeGreaterThanOrEqual(1);
     expect(reasonOf(replay.result, "CR00000000000000000002")).toBe(
-      "There is no recorded model answer for this ad's image, so its text is not known. Nothing was filled in.",
+      "The recording holds no model answer for this ad's image, so its words are not known. Nothing was filled in.",
     );
     expect(
       misplaced(
@@ -229,7 +229,7 @@ describe("recording and replaying model answers", () => {
     const again = await enrichSignals([imageAd("a", 1)], replayModel(MODEL_ID, calls));
     const result = runResult(JSON.stringify(cases(again.signals)), { now: NOW });
     expect(reasonOf(result, "a")).toBe(
-      "The model declined to read this ad's image, so its text is not known.",
+      "The model declined to read this ad's image, so its words are not known.",
     );
     expect(again.stats).toMatchObject({ failed: 1, missing: 0, cost_usd: 0.0001 });
   });

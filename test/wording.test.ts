@@ -92,6 +92,16 @@ async function everyKindOfResult(): Promise<{ texts: string[]; items: Result["it
   return { texts, items };
 }
 
+describe("plain words", () => {
+  it("never says 'bar' and writes no raw timestamp in a reason or a summary", async () => {
+    const { texts } = await everyKindOfResult();
+    for (const text of texts) {
+      expect(/\bbar\b/i.test(text), text).toBe(false);
+      expect(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(text), text).toBe(false);
+    }
+  });
+});
+
 describe("no predicted figure of any kind", () => {
   it("uses no word of prediction in anything the app writes", async () => {
     const { texts } = await everyKindOfResult();

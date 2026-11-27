@@ -73,7 +73,7 @@ export const logLine = (over: Partial<PageLogLine> = {}): PageLogLine => ({
   started_at: "2026-11-26T12:34:08Z",
   trigger: "schedule",
   outcome: "new_items",
-  summary: "1 new item in this run.",
+  summary: "1 new angle in this run.",
   items: 1,
   cost_usd: 0.0211,
   problems: [],

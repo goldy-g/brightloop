@@ -119,7 +119,7 @@ describe("the memory across two live runs", () => {
   it("reports the angle once, remembers it, and says nothing is new on the next run", async () => {
     const first = await live("twice", "live-1.json", "2026-11-26T13:00:00Z");
     expect(first.code).toBe(0);
-    expect(first.lines[3]).toBe("1 new item in this run.");
+    expect(first.lines[3]).toBe("1 new angle in this run.");
     expect(first.result().run.memory).toMatchObject({
       outcome: "new_items",
       angles_before: 0,
@@ -136,7 +136,7 @@ describe("the memory across two live runs", () => {
       angles_after: 1,
     });
     expect(second.result().skipped.find((s: { id: string }) => s.id === CR(1)).reason).toBe(
-      "Already reported: this angle (2 ads) was reported in the run of 2026-11-26T13:00:00Z and is not repeated. It has now been seen for 116 days.",
+      "Already reported on 26 November 2026: this angle (2 ads) is not repeated. It has now run 116 days.",
     );
 
     // The run log has one line per live run, with the outcome and where the result went.
@@ -205,7 +205,7 @@ describe("what a live run leaves for the pages", () => {
       run_url: "https://example.test/runs/41",
       available_at: "https://example.test/site/",
       outcome: "new_items",
-      summary: "1 new item in this run.",
+      summary: "1 new angle in this run.",
       problems: [],
       items: 1,
     });

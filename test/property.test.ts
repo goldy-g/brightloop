@@ -192,6 +192,7 @@ const FACTS: ItemFacts = {
   first_seen: "2026-08-02",
   last_seen: "2026-10-19",
   days_running: 78,
+  ads: [],
   expected_cpa: null,
 };
 
@@ -213,7 +214,7 @@ function faultyRule(choices: number[]): DecideFn {
         facts: FACTS,
       };
       const item: Decision = { kind: "item", draft };
-      const skip: Decision = { kind: "skip", ids, reason: "Not relevant." };
+      const skip: Decision = { kind: "skip", ids, reason: "Not relevant.", code: "outside_problem" };
       switch (next() % 9) {
         case 0:
           decisions.push(skip);
@@ -236,7 +237,10 @@ function faultyRule(choices: number[]): DecideFn {
           decisions.push(item, skip);
           break;
         case 7:
-          decisions.push({ kind: "skip", ids: ["ghost"], reason: "No such thing." }, skip);
+          decisions.push(
+            { kind: "skip", ids: ["ghost"], reason: "No such thing.", code: "outside_problem" },
+            skip,
+          );
           break;
         case 8:
           throw new Error(quoted);

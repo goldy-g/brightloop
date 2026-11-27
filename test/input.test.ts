@@ -251,7 +251,7 @@ describe("an error page is not an ad", () => {
     const result = run(cases([adRunning("a", 78, { text: "500. That's an error." })]));
     expect(result.items).toEqual([]);
     expect(skippedReason(result, "a")).toBe(
-      "What the source gives for this ad is an error page, not an ad, so there is nothing to use.",
+      "The source gave an image of an error page in place of this ad, so there is nothing to use.",
     );
   });
 });

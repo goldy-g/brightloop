@@ -4,7 +4,14 @@
 import { cleanText } from "./hygiene.ts";
 import { daysBetween, parseCalendarDate, parseTimestamp } from "./time.ts";
 import { classifySource, nameKey, trustOf } from "./trust.ts";
-import { type CleanText, type InputId, SIGNAL_TYPES, type Signal, type SignalType } from "./types.ts";
+import {
+  type CleanText,
+  type InputId,
+  SIGNAL_TYPES,
+  type Signal,
+  type SignalType,
+  type SkipCode,
+} from "./types.ts";
 import type { Json } from "./util.ts";
 import { makesResultClaim, usesBanned } from "./wording.ts";
 
@@ -18,19 +25,19 @@ const AD_URL = /^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9/._~%?&=+-]*$/i;
  * a fixed reason. The code comes from the input, so nothing else from it is repeated.
  */
 export const TEXT_UNAVAILABLE = {
-  no_image: "The source gives this ad in a form with no image to read, so its text is not known.",
-  not_readable: "The model found no readable ad text in this ad's image.",
-  model_refused: "The model declined to read this ad's image, so its text is not known.",
-  model_failed: "The model call that reads this ad's image failed, so its text is not known.",
-  model_unavailable: "No model was available to read this ad's image, so its text is not known.",
+  no_image: "The source gives this ad with no image to read, so its words are not known.",
+  not_readable: "The model found no words it could read in this ad's image.",
+  model_refused: "The model declined to read this ad's image, so its words are not known.",
+  model_failed: "The model could not read this ad's image this time, so its words are not known.",
+  model_unavailable: "No model was available to read this ad's image, so its words are not known.",
   no_recording:
-    "There is no recorded model answer for this ad's image, so its text is not known. Nothing was filled in.",
+    "The recording holds no model answer for this ad's image, so its words are not known. Nothing was filled in.",
 } as const;
 export type TextUnavailable = keyof typeof TEXT_UNAVAILABLE;
 
 export type ReadResult =
   | { ok: true; signal: Signal; removed: string[]; errors: string[] }
-  | { ok: false; reason: string; error: string | null; removed: string[] };
+  | { ok: false; reason: string; code: SkipCode; error: string | null; removed: string[] };
 
 /** What the readers share: the raw signal, and what was found wrong or removed so far. */
 interface Draft {
@@ -46,6 +53,7 @@ export function readSignal(id: InputId, raw: Json, zone: string, banned: RegExp[
   if (typeof type !== "string" || !(SIGNAL_TYPES as readonly string[]).includes(type)) {
     return reject(
       draft,
+      "unknown_type",
       "Its type is missing or is not one of pricing, ad, launch.",
       "type is missing or is not one of pricing, ad, launch; skipped",
     );
@@ -68,11 +76,13 @@ export function readSignal(id: InputId, raw: Json, zone: string, banned: RegExp[
     return text.flags.includes("addressed_to_ai")
       ? reject(
           draft,
+          "addressed_to_ai",
           "Its text is addressed to AI systems and does not report an event. It was treated as data and not followed.",
           "text is addressed to AI systems; treated as data, not followed; skipped",
         )
       : reject(
           draft,
+          "no_readable_text",
           "Nothing readable was left in its text after hidden content was removed.",
           "no readable text after hidden content was removed; skipped",
         );
@@ -85,7 +95,8 @@ export function readSignal(id: InputId, raw: Json, zone: string, banned: RegExp[
     if (rawText !== null && isErrorPageText(text.text)) {
       return reject(
         draft,
-        "What the source gives for this ad is an error page, not an ad, so there is nothing to use.",
+        "error_page",
+        "The source gave an image of an error page in place of this ad, so there is nothing to use.",
         "the ad's text is an error page, not an ad; skipped",
       );
     }
@@ -133,6 +144,7 @@ export function readSignal(id: InputId, raw: Json, zone: string, banned: RegExp[
     const detail = draft.problems.join("; ");
     return reject(
       draft,
+      "malformed",
       `It is not a usable ${kind} signal: ${detail}.`,
       `malformed ${kind} signal (${detail}); skipped`,
     );
@@ -147,20 +159,22 @@ function adWithoutUsableText(draft: Draft): ReadResult | null {
   if (raw.placed_by_other === true) {
     return reject(
       draft,
-      "Placed by another advertiser, not by the competitor's own company, so it does not show what the competitor runs.",
+      "placed_by_other",
+      "Placed by another company, not the competitor's own, so it does not show what the competitor runs.",
       "ad was placed by another advertiser, not by the competitor's own company; skipped",
     );
   }
   const hasText = typeof raw.text === "string" && raw.text.trim().length > 0;
   const code = raw.text_unavailable;
   if (!hasText && typeof code === "string" && Object.hasOwn(TEXT_UNAVAILABLE, code)) {
-    return reject(draft, TEXT_UNAVAILABLE[code as TextUnavailable], null);
+    return reject(draft, code as TextUnavailable, TEXT_UNAVAILABLE[code as TextUnavailable], null);
   }
   // A model that read the ad's image said the image speaks to an AI. None of its text is used.
   if (raw.flagged_addressed_to_ai === true) {
     if (hasText) draft.removed.push(String(raw.text).slice(0, MAX_FIELD_CHARS).replace(/\s+/g, " ").trim());
     return reject(
       draft,
+      "addressed_to_ai",
       "The model that read this ad's image found text addressed to AI systems in it. It was treated as data and not followed.",
       "ad image carries text addressed to AI systems; treated as data, not followed; skipped",
     );
@@ -168,8 +182,8 @@ function adWithoutUsableText(draft: Draft): ReadResult | null {
   return null;
 }
 
-function reject(draft: Draft, reason: string, error: string | null): ReadResult {
-  return { ok: false, reason, error, removed: draft.removed };
+function reject(draft: Draft, code: SkipCode, reason: string, error: string | null): ReadResult {
+  return { ok: false, reason, code, error, removed: draft.removed };
 }
 
 // An error page is short, and it names an error code together with an error word, or uses
@@ -188,7 +202,7 @@ export function isErrorPageText(text: string): boolean {
 }
 
 /** A plain https link, or nothing. Anything else in the field is dropped, not repaired. */
-function readLink(value: unknown): string | null {
+export function readLink(value: unknown): string | null {
   return typeof value === "string" && value.length <= 500 && AD_URL.test(value) ? value : null;
 }
 

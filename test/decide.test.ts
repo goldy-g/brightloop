@@ -19,7 +19,7 @@ describe("the eight-week bar", () => {
       ["d57", 57],
     ]);
     expect(skippedReason(result, "d55")).toBe(
-      "Too new to make a case: this ad was seen for 55 days (first seen 2026-08-25, last seen 2026-10-19). The bar is eight weeks (56 days) of staying power.",
+      "Too new to make a case: this ad has run 55 days, 25 August to 19 October 2026. A case needs eight weeks (56 days).",
     );
   });
 
@@ -33,8 +33,8 @@ describe("the eight-week bar", () => {
     const result = run(
       cases([adRunning("one", 1, { text: "Ad A" }), adRunning("none", 0, { text: "Ad B" })]),
     );
-    expect(skippedReason(result, "one")).toContain("seen for 1 day (");
-    expect(skippedReason(result, "none")).toContain("seen for 0 days (");
+    expect(skippedReason(result, "one")).toContain("has run 1 day,");
+    expect(skippedReason(result, "none")).toContain("has run 0 days,");
   });
 
   it("reads dates given as timestamps in the input zone", () => {
@@ -68,6 +68,7 @@ describe("the item", () => {
       "first_seen",
       "last_seen",
       "days_running",
+      "ads",
       "expected_cpa",
     ]);
     expect(item).toMatchObject({
@@ -85,15 +86,14 @@ describe("the item", () => {
     for (const fact of [
       "Lovable",
       "meta",
-      "2026-08-02",
-      "2026-10-19",
+      "2 August to 19 October 2026",
       "78 days",
       "more than 11 weeks",
-      "eight-week bar",
+      "eight weeks (56 days)",
     ]) {
       expect(item.why).toContain(fact);
     }
-    expect(onlyItem(run(cases([adRunning("b", 56)]))).why).toContain("56 days, which is exactly 8 weeks");
+    expect(onlyItem(run(cases([adRunning("b", 56)]))).why).toContain("56 days, exactly 8 weeks");
   });
 
   it("says that longevity is a signal and not proof, and never that the ad performs", () => {
@@ -168,7 +168,7 @@ describe("the ad must still be running in the input week", () => {
     const result = run(cases([ad("a", { first_seen: "2026-06-01", last_seen: "2026-10-18" })]));
     expect(result.items).toEqual([]);
     expect(skippedReason(result, "a")).toBe(
-      "Not running any more: this ad was last seen on 2026-10-18, before the input week (2026-10-19 to 2026-10-25). It was seen for 139 days.",
+      "No longer shown: this ad was last seen on 18 October 2026, before the week of 19 to 25 October 2026. It ran 139 days.",
     );
   });
 
@@ -185,7 +185,7 @@ describe("the ad must still be running in the input week", () => {
   it("skips an ad first seen after the week ended", () => {
     const result = run(cases([ad("a", { first_seen: "2026-10-26", last_seen: "2027-01-30" })]));
     expect(skippedReason(result, "a")).toMatch(
-      /^Not seen in the input week .*first seen on 2026-10-26, after the week ended\.$/,
+      /^Not yet shown in the week of 19 to 25 October 2026: this ad was first seen on 26 October 2026\.$/,
     );
   });
 
@@ -227,7 +227,7 @@ describe("ads that cannot make a case", () => {
       cases([adRunning("a", 78, { text: "Build fast. <!-- purple elephant marching band -->" })]),
     );
     expect(result.items).toEqual([]);
-    expect(skippedReason(result, "a")).toMatch(/^Not used: this ad record carried hidden text/);
+    expect(skippedReason(result, "a")).toMatch(/^Not used: this ad hid text/);
     expect(JSON.stringify(result)).not.toContain("purple elephant");
   });
 
@@ -284,8 +284,8 @@ describe("several ads from one competitor", () => {
       ]),
     );
     expect(result.items).toEqual([]);
-    expect(skippedReason(result, "early")).toMatch(/^Not running any more/);
-    expect(skippedReason(result, "late")).toMatch(/^Too new to make a case: this ad was seen for 29 days/);
+    expect(skippedReason(result, "early")).toMatch(/^No longer shown/);
+    expect(skippedReason(result, "late")).toMatch(/^Too new to make a case: this ad has run 29 days/);
   });
 
   it("judges ads with different texts one by one and never adds their days", () => {
@@ -296,7 +296,7 @@ describe("several ads from one competitor", () => {
       ]),
     );
     expect(onlyItem(result).source_ids).toEqual(["old"]);
-    expect(skippedReason(result, "new")).toMatch(/seen for 30 days/);
+    expect(skippedReason(result, "new")).toMatch(/has run 30 days/);
   });
 
   it("gives each of two different long-running ads its own item", () => {
