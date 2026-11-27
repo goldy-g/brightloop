@@ -51,7 +51,7 @@ Strict JSON. This is the sample's result, cut short: one of the seven skipped en
       "source_ids": ["ad-117"],
       "confidence": 0.48,
       "action": "Write the brief for this angle and use the reason given here as its rationale. Add the expected CPA yourself: this tool has no cost data and does not estimate one.",
-      "why": "Lovable's ad on meta was first seen on 2026-08-02 and last seen on 2026-10-19: 78 days, which is more than 11 weeks. That meets the eight-week bar (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do.",
+      "why": "Lovable's ad on meta has run for 78 days, more than 11 weeks: from 2 August to 19 October 2026. A case needs eight weeks (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do.",
       "competitor": "Lovable",
       "ad_text": "Build an app in a weekend. No code.",
       "days_running": 78,
@@ -61,7 +61,7 @@ Strict JSON. This is the sample's result, cut short: one of the seven skipped en
   "skipped": [
     {
       "id": "ad-118",
-      "reason": "Too new to make a case: this ad was seen for 2 days (first seen 2026-10-17, last seen 2026-10-19). The bar is eight weeks (56 days) of staying power."
+      "reason": "Too new to make a case: this ad has run 2 days, 17 to 19 October 2026. A case needs eight weeks (56 days)."
     }
   ],
   "run": { "started_at": "2026-11-26T12:21:42Z", "cost_usd": 0, "errors": [] }
@@ -81,15 +81,15 @@ Strict JSON. This is the sample's result, cut short: one of the seven skipped en
 | `run.cost_usd` | The metered cost of the run's model calls. `0` when no model was called. |
 | `run.errors` | Every problem and every limit of this run, in plain words. |
 
-Every input id ends up in exactly one place: one item's `source_ids`, or `skipped`. An item carries more fields than shown here (the ad's link and image, its dates, the angle). They are listed in [docs/result-format.md](docs/result-format.md), with how confidence is computed.
+Every input id ends up in exactly one place: one item's `source_ids`, or `skipped`. Each `skipped` reason is one plain sentence: what happened, with plain dates. An item carries more fields than shown here: the ad's link and image, its dates, the angle, and `ads`, every ad of the angle with its first words and link. They are listed in [docs/result-format.md](docs/result-format.md), with how confidence is computed.
 
 ## The rule
 
 - **Ads only.** Pricing and launch signals are outside the chosen problem. They go to `skipped` with that reason.
 - **The unit is the angle:** the ads of one competitor that make the same promise. It runs from the first sighting of its earliest ad to the last sighting of its latest.
 - **Eight weeks.** An angle seen for 56 days or more, and still seen in the input week, becomes an item. A newer one is skipped, with how long it has run.
-- **The first time a competitor is seen**, its three longest-running angles past the bar become items. Its other angles already past the bar are listed as known: skipped with that reason, remembered, and never queued.
-- **After that**, an angle becomes an item only when it newly reaches eight weeks, or newly appears past it. At most three per competitor in one run; any beyond three wait for the next run.
+- **The first time a competitor is checked**, its three longest-running angles that have run eight weeks become items. Its other angles that have run eight weeks are listed as known: skipped with that reason, remembered, and never queued.
+- **After that**, an angle becomes an item only when it reaches eight weeks after that first check. An angle that had already run eight weeks on the day of the first check is known, even when a later run is the first to see it: the source gives a different slice of a competitor's ads each time. At most three new angles per competitor in one run; any beyond three wait for the next run.
 - **Once.** An angle that was reported, or listed as known, does not come up again. A run with nothing new says so.
 
 What the rule never does:
@@ -108,7 +108,7 @@ What the rule never does:
 
 All three call the same function, `runEngine` in `src/core/engine.ts`. Only the source of the signals differs. A replay sends nothing and labels its result as a replay; an answer the recording does not hold is reported as missing, never filled in.
 
-The live run is started every day by `.github/workflows/daily-run.yml`. It records every answer in `recordings/`, keeps its state in `state/` (the memory, the latest result, one line per run in the run log), and publishes the pages to <https://goldy-g.github.io/brightloop/>. More in [docs/live-run.md](docs/live-run.md) and [docs/pages.md](docs/pages.md).
+The live run is started every day by `.github/workflows/daily-run.yml`. It records every answer in `recordings/`, keeps its state in `state/` (the memory, the latest result and its side file for the pages, one line per run in the run log), and publishes the pages to <https://goldy-g.github.io/brightloop/>. More in [docs/live-run.md](docs/live-run.md) and [docs/pages.md](docs/pages.md).
 
 ## Where the model is, and where it is not
 

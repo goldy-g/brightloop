@@ -14,7 +14,7 @@ Each can be changed in one place.
 
 1. **The angle must be seen in the input week.** "Has been running" means it still is. When the input has no usable week, the check cannot be applied, and `run.errors` says so.
 2. **Strength is fixed at 0.6**, so confidence is 0.48 for every item. See [result-format.md](result-format.md#confidence).
-3. **The first run and the backlog.** The first time a competitor is seen, its three longest-running angles past the bar become items (`MAX_ITEMS_PER_COMPETITOR` in `src/core/decide.ts`). Its other angles already past the bar are listed as known and never queued. After that, an angle becomes an item only when it is not in the memory, at most three per competitor in one run; any beyond three wait for the next run. A competitor counts as seen for the first time while nothing of it is remembered.
+3. **The first check and the backlog.** The first time a competitor is checked, its three longest-running angles that have run eight weeks become items (`MAX_ITEMS_PER_COMPETITOR` in `src/core/decide.ts`). Its other angles that have run eight weeks are listed as known and never queued. After that, an angle becomes an item only when it reaches eight weeks after the day of that first check, at most three per competitor in one run; any beyond three wait for the next run. An angle that had run eight weeks by that day is known, even when a later run is the first to see it. A competitor counts as checked for the first time while nothing of it is remembered.
 4. **An angle is recognized again by its ads**, not by the model's wording.
 5. **Only what left as an item is remembered as reported.** An angle listed as known is remembered as known.
 6. **An ad record that hides text, or addresses an AI, is skipped.** A stray invisible character alone does not count.
@@ -39,8 +39,8 @@ Each can be changed in one place.
 - **The source can give something that is not an ad.** Error-page images are caught by a text check. Another kind of non-ad would get through until it is noticed.
 - **The grouping is not stable by itself.** The model groups from scratch in every run. A regrouping can move an ad into an angle that then looks new, when it shares no ad and no text with anything reported.
 - **An angle can be reported again when all its ads have been replaced** by ads with new ids and new texts.
-- **A first run sends three angles per competitor and no more.** The other angles already past the bar never come up as new. They are in `skipped` with that reason, and the result page lists them.
-- **One page per landing domain.** An angle's earliest ad can be outside the 100 ads collected, which would make the angle look younger than it is.
+- **A first run sends three angles per competitor and no more.** Its other angles that had already run eight weeks never come up as new. They are in `skipped` with that reason, and the result page lists them.
+- **One page per landing domain.** The source gives 100 of a competitor's ads per run, and a different 100 each time when it has more. An angle's earliest ad can be outside them, which makes the angle look younger than it is. And an angle that reaches eight weeks can be missed by every slice for a while; it is reported the first time a slice includes it.
 - **The meaning of the source's fields is our reading of real answers.** The source documents no API. If its format changes, a run reports that the answer could not be read and collects nothing.
 - **`first_seen` and `last_seen` are taken as given.** They do not prove an ad ran on every day in between.
 - **A company that changes its name** has its ads skipped until the new name is added to the list. Each such skip is visible.

@@ -16,7 +16,7 @@ Machine times are shown in plain form, in Israel time. The memory file is read o
 
 | State | What the page says |
 |---|---|
-| Nothing new | That no angle crossed the bar since the last run, and that there is nothing to do. |
+| Nothing new | That no angle reached eight weeks since the last run, and that there is nothing to do. |
 | The run could not check everything | That the run does not know whether anything is new, what was missing, and what to do. It is never shown as "nothing new". |
 | The latest run failed | That first. Then the last result that did finish, with its date. |
 | The result is old | A notice, once the result is more than 26 hours old, to check each ad's link before using it. |
