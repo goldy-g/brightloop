@@ -21,6 +21,7 @@ describe("the built site", () => {
     "index.html",
     "log.html",
     "try.html",
+    "files.html",
     ...readdirSync(join(out, "examples")).map((f) => `examples/${f}`),
   ];
 
@@ -34,6 +35,7 @@ describe("the built site", () => {
       "examples/nothing-new.html",
       "examples/out-of-date.html",
       "examples/source-unavailable.html",
+      "files.html",
       "index.html",
       "latest-result.json",
       "log.html",
@@ -45,6 +47,7 @@ describe("the built site", () => {
     ]);
     expect(textOf(read("index.html"))).toContain("No result yet");
     expect(textOf(read("log.html"))).toContain("No run has been recorded yet");
+    expect(textOf(read("files.html"))).toContain("No result file yet");
     expect(JSON.parse(read("latest-result.json"))).toEqual({ no_result: "No live run has finished yet." });
   });
 
@@ -116,7 +119,13 @@ describe("the built site", () => {
       for (const piece of pieces) expect(text, `${file}: ${piece}`).toContain(piece);
     }
     const list = textOf(read("examples/index.html"));
-    expect(list).toContain("Controlled examples, not real runs.");
+    // The evidence page uses the brief's own titles for its three checks.
+    expect(list).toContain(
+      "A meaningful correct result Check one claim against its source, collection time and comparison basis. The latest live result",
+    );
+    expect(list).toContain("No relevant change");
+    expect(list).toContain("Unavailable or uncertain evidence");
+    expect(list).toContain("Examples are made from prepared input and are not real runs.");
     // The real result page never shows example data.
     expect(read("index.html")).not.toContain("Example Competitor");
   });
@@ -180,8 +189,8 @@ describe("the built site", () => {
 
   it("tells the visitor that the file stays on their computer", () => {
     const text = textOf(read("try.html"));
-    expect(text).toContain("Your file stays on your computer.");
-    expect(text).toContain("This is the same engine as the command");
+    expect(text).toContain("Your file stays on your computer");
+    expect(text).toContain("the same engine as the command line");
     expect(text).toContain("no model is called and no key is used");
   });
 });

@@ -5,11 +5,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
-import { LATEST_RESULT_FILE, RUN_LOG_FILE } from "../state.ts";
+import { LATEST_RESULT_FILE, MEMORY_FILE, RUN_LOG_FILE } from "../state.ts";
 import { buildExamples } from "./examples.ts";
-import { renderExamplesPage, renderLogPage, renderTryPage } from "./pages.ts";
+import { renderExamplesPage, renderFilesPage, renderLogPage, renderTryPage } from "./pages.ts";
 import { renderResultPage } from "./result-page.ts";
-import { type PageLogLine, type PageResult, readLog, readResult } from "./view.ts";
+import { type PageLogLine, type PageResult, readAngleOf, readLog, readResult } from "./view.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ASSETS = ["style.css", "page.js", "try.js"];
@@ -55,9 +55,18 @@ export async function buildSite(options: { stateDir: string; outDir: string; now
   const logText = read(RUN_LOG_FILE, "the run log") ?? "";
   const log: PageLogLine[] = readLog(logText);
 
-  put("index.html", renderResultPage(result, log, { root: "" }));
+  // The memory says which angle each left-out ad belongs to. Without it the page still builds.
+  let angleOf = new Map<string, string>();
+  try {
+    angleOf = readAngleOf(JSON.parse(read(MEMORY_FILE, "the memory file") ?? "[]"));
+  } catch {
+    errors.push("the memory file is not JSON; left-out ads are grouped by reason only");
+  }
+
+  put("index.html", renderResultPage(result, log, { root: "", angleOf }));
   put("log.html", renderLogPage(log, { root: "" }));
   put("try.html", renderTryPage({ root: "" }));
+  put("files.html", renderFilesPage(result !== null ? resultText : null, logText, { root: "" }));
 
   const examples = await buildExamples(now);
   put("examples/index.html", renderExamplesPage(examples, { root: "../" }));

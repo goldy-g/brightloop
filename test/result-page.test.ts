@@ -14,19 +14,20 @@ describe("the result page", () => {
   const html = renderResultPage(result({ items: [item()] }), [logLine()], ROOT);
   const text = textOf(html);
 
-  it("shows each angle with its facts, reason, next step, link and image", () => {
+  it("shows each angle closed to one row, and opening to its facts, reason, next step, link and image", () => {
+    expect(html).toContain('<details class="card angle">');
     for (const piece of [
       "1 new angle",
-      "Lovable Google",
-      "Build an app without code.",
+      "Competitor · Lovable Build an app without code. 78 days",
       "Running 78 days over 11 weeks",
       "First seen 2 Aug 2026",
       "Last seen 19 Oct 2026",
       "Ads 2",
-      "Next step Write the brief for this angle.",
-      "Why this is a case the rationale Lovable has run this angle for 78 days.",
+      "Seen on Google",
+      "Next step action Write the brief for this angle.",
+      "Why this is a case why Lovable has run this angle for 78 days.",
       "The ad's own words Build an app in a weekend",
-      "All ads in this angle 2 CR1 CR2",
+      "All ads in this angle source_ids 2 “Build an app in a weekend” and 1 more ad Ad ids · 2 CR1 CR2",
     ]) {
       expect(text, piece).toContain(piece);
     }
@@ -43,6 +44,7 @@ describe("the result page", () => {
   it("keeps every long text closed under a short label", () => {
     expect(html).not.toMatch(/<details[^>]*\sopen/);
     expect(html.match(/<details class="fold">/g)?.length).toBe(4);
+    expect(html.match(/<details class="card angle">/g)?.length).toBe(1);
   });
 
   it("offers the rationale to copy, with a button that appears only when the script runs", () => {
@@ -52,15 +54,37 @@ describe("the result page", () => {
     );
   });
 
-  it("explains the confidence number in plain words, next to the number", () => {
+  it("shows how the confidence number was made, as the code makes it", () => {
     expect(text).toContain(
-      "How far to trust this 0.48 Confidence 0.48 of 1. How far the evidence can be trusted, from where it was found. It is not a score of the ad and says nothing about how the ad will do.",
+      "How far to trust this confidence 0.48 0.8 ad library record × 0.6 staying power is a signal, not proof = 0.48",
     );
+    expect(text).toContain("Trust in the evidence, not a score of the ad");
+    // A number the rule does not make is shown without a worked line it did not come from.
+    const other = textOf(renderResultPage(result({ items: [item({ confidence: 0.3 })] }), [], ROOT));
+    expect(other).toContain("Confidence 0.30 is the trust in the source times the strength of the rule.");
+    expect(other).not.toContain("× 0.6");
+  });
+
+  it("names each part with the brief's own field name", () => {
+    const named = result({ items: [item()], skipped: [{ id: "x", reason: "Too new." }], errors: ["a note"] });
+    named.built_for = "daniel";
+    const page = textOf(renderResultPage(named, [], ROOT));
+    for (const name of [
+      "built_for: daniel",
+      "action",
+      "why",
+      "confidence",
+      "source_ids",
+      "skipped",
+      "run.errors",
+    ]) {
+      expect(page, name).toContain(name);
+    }
   });
 
   it("says once per angle which words were written or read by a model", () => {
     expect(text).toContain(
-      "Read by AI · check the ad The angle line was written by an AI model, and the ad's words were read from its image by one. Either can be wrong.",
+      "Read by AI · check the ad An AI model wrote the angle line and read the ad's words from its image. Check them against the ad.",
     );
     expect(text.split("AI model").length - 1).toBe(1);
     const fromInput = textOf(
@@ -86,12 +110,33 @@ describe("the result page", () => {
     );
     expect(page).not.toMatch(/<details[^>]*\sopen/);
     const words = textOf(page);
-    expect(words).toContain("Left out, and why 5");
-    expect(words).toContain("Too new to make a case. 2 a b");
-    expect(words).toContain("Outside the chosen problem. 1 c");
+    expect(words).toContain("Left out, and why skipped 5");
+    expect(words).toContain("Too new to make a case. 2 Ad ids · 2 a b");
+    expect(words).toContain("Outside the chosen problem. 1 Ad ids · 1 c");
     expect(words).toContain(
-      "Already reported 2 This angle was reported before. d This ad was reported before. e",
+      "Already reported 2 This angle was reported before. Ad ids · 1 d This ad was reported before. Ad ids · 1 e",
     );
+  });
+
+  it("shows left-out ads one row per angle and reason, with times in plain form", () => {
+    const reason = "Already reported: this angle was reported in the run of 2026-11-27T09:17:13Z.";
+    const view = result({
+      skipped: [
+        { id: "a1", reason },
+        { id: "a2", reason },
+        { id: "b1", reason },
+      ],
+    });
+    const angleOf = new Map([
+      ["a1", "angle-a"],
+      ["a2", "angle-a"],
+      ["b1", "angle-b"],
+    ]);
+    const words = textOf(renderResultPage(view, [], { root: "", angleOf }));
+    expect(words).toContain(
+      "Already reported 3 This angle was reported in the run of Fri 27 Nov 2026, 11:17. Ad ids · 2 a1 a2 This angle was reported in the run of Fri 27 Nov 2026, 11:17. Ad ids · 1 b1",
+    );
+    expect(words).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
   });
 
   it("puts the counts of earlier angles behind one details control, in plain words", () => {
@@ -143,11 +188,9 @@ describe("the result page", () => {
         ROOT,
       ),
     );
-    expect(page).toContain(
-      "Lovable lovable.dev 100 1000 to 2000 0 Only part of what the source has was collected.",
-    );
-    expect(page).toContain("v0 v0.app 0 – 0 The source has no ads for this address.");
-    expect(page).toContain("Bolt bolt.new none – 0 No usable answer from the source.");
+    expect(page).toContain("Lovable ads to lovable.dev Collected 100 of the 1000 to 2000 the source has.");
+    expect(page).toContain("v0 ads to v0.app The source has no ads for this address.");
+    expect(page).toContain("Bolt ads to bolt.new No usable answer from the source.");
   });
 });
 
@@ -356,7 +399,7 @@ describe("a replay is labeled as a replay", () => {
     );
     expect(page).toContain("Replay Made from recorded answers, not from a live run.");
     expect(page).toContain(
-      "Replayed from answers recorded on 2026-11-26T12:34:08Z. No request was sent in this run.",
+      "Replayed from answers recorded on Thu 26 Nov 2026, 14:34. No request was sent in this run.",
     );
     expect(page).toContain("No model call was made in this run.");
   });

@@ -1,13 +1,16 @@
 // The result page. It makes no decision: it shows what the result and the run log say.
 
+import { LONGEVITY_STRENGTH } from "../core/decide.ts";
+import { TRUST_CAPS } from "../core/trust.ts";
 import { AD_IMAGE_HOST } from "../sources.ts";
 import { esc, hostOf, httpsLink, plural } from "./html.ts";
-import { capital, day, notice, type PageContext, page, when, whenShort } from "./pages.ts";
+import { capital, day, field, notice, type PageContext, page, plainTimes, when, whenShort } from "./pages.ts";
 import type { PageItem, PageLogLine, PageResult } from "./view.ts";
 
 /** A live result older than this is called out of date. A run is expected once a day. */
 export const STALE_AFTER_HOURS = 26;
 const SOURCE_PAGE = "https://adstransparency.google.com";
+const EXTERNAL = 'rel="noopener noreferrer nofollow"';
 
 export function renderResultPage(result: PageResult | null, log: PageLogLine[], ctx: PageContext): string {
   const latestRun = log[0];
@@ -23,7 +26,7 @@ export function renderResultPage(result: PageResult | null, log: PageLogLine[], 
     ctx.example ? exampleNotice(ctx.example) : "",
     result?.run.collection?.mode === "replay" ? replayNotice(result) : "",
     failedSince ? failedNotice(failedSince, result) : "",
-    result === null ? noResult(failedSince !== null, ctx.root) : resultBody(result, ctx.root),
+    result === null ? noResult(failedSince !== null, ctx.root) : resultBody(result, ctx),
   ].join("\n");
 
   return page({
@@ -38,8 +41,9 @@ export function renderResultPage(result: PageResult | null, log: PageLogLine[], 
   });
 }
 
-function resultBody(result: PageResult, root: string): string {
+function resultBody(result: PageResult, ctx: PageContext): string {
   const incomplete = result.run.health?.status === "incomplete";
+  const source = result.run.collection?.source;
   return `
 ${statusLine(result)}
 ${incomplete ? incompleteNotice(result) : ""}
@@ -47,11 +51,11 @@ ${notice(
   "warn",
   "This result is out of date",
   `<p>It is <span id="stale-age"></span> old. A run is expected once a day, and no newer one has finished.</p>`,
-  `Use the angles below as a starting point only. Open each ad and check it is still running before you write a brief. The <a href="${esc(root)}log.html">run log</a> shows what happened to later runs.`,
+  `Use the angles below as a starting point only. Open each ad and check it is still running before you write a brief. The <a href="${esc(ctx.root)}log.html">run log</a> shows what happened to later runs.`,
   ' id="stale" hidden',
 )}
-${result.items.length > 0 ? `<section class="angles" aria-label="New angles">${result.items.map(itemCard).join("\n")}</section>` : emptyItems(result)}
-${moreAboutRun(result)}`;
+${result.items.length > 0 ? `<section class="angles" aria-label="New angles">${result.items.map((item, i) => itemCard(item, i, source)).join("\n")}</section>` : emptyItems(result)}
+${moreAboutRun(result, ctx.angleOf)}`;
 }
 
 /** The one line at the top. An incomplete run never reads as "nothing new". */
@@ -82,6 +86,7 @@ function statusLine(result: PageResult): string {
 <section class="status" aria-label="This run">
   <p class="headline">${esc(headline)}</p>
   <p class="meta">${meta}<span id="age"></span></p>
+  ${result.built_for ? field(`built_for: ${result.built_for}`) : ""}
   ${counts.length > 0 ? `<details><summary>Details</summary><ul>${counts.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></details>` : ""}
 </section>`;
 }
@@ -95,62 +100,87 @@ function fold(title: string, body: string, hint = ""): string {
   return `<details class="fold"><summary><span>${title}</span>${hint ? `<span class="hint">${hint}</span>` : ""}</summary><div class="body">${body}</div></details>`;
 }
 
+/** Up to about eight words of a text, for a row a person scans. The full text is shown elsewhere. */
+function firstWords(text: string): string {
+  const words = text.trim().split(/\s+/);
+  return words.length <= 8 ? text.trim() : `${words.slice(0, 8).join(" ")}…`;
+}
+
 function weeks(days: number): string {
   const w = Math.floor(days / 7);
   return `${days % 7 === 0 ? "" : "over "}${plural(w, "week")}`;
 }
 
-function itemCard(item: PageItem, index: number): string {
+/** How the confidence number was made, when it matches the rule that makes it for an ad. */
+function confidenceLine(confidence: number): string {
+  const cap = TRUST_CAPS.ad_library;
+  const shown = `<strong>${esc(confidence.toFixed(2))}</strong>`;
+  if (Math.round(cap * LONGEVITY_STRENGTH * 100) / 100 !== confidence) {
+    return `<p>Confidence ${shown} is the trust in the source times the strength of the rule.</p>`;
+  }
+  return `<p class="worked">${cap} <span class="small">ad library record</span> × ${LONGEVITY_STRENGTH} <span class="small">staying power is a signal, not proof</span> = ${shown}</p>`;
+}
+
+function itemCard(item: PageItem, index: number, source?: string): string {
   const adLink = httpsLink(item.ad_url);
   const image = httpsLink(item.ad_image_url, AD_IMAGE_HOST);
   const machineRead = item.text_source === "machine_read";
   const aiNote =
     item.angle && machineRead
-      ? "The angle line was written by an AI model, and the ad's words were read from its image by one. Either can be wrong."
+      ? "An AI model wrote the angle line and read the ad's words from its image."
       : item.angle
-        ? "The angle line was written by an AI model from the ad. It can be wrong."
+        ? "An AI model wrote the angle line from the ad."
         : machineRead
-          ? "The ad's words were read from its image by an AI model. They can be wrong."
+          ? "An AI model read the ad's words from its image."
           : "";
   const whyId = `why-${index + 1}`;
+  const others = item.source_ids.length - 1;
   return `
-<article class="card angle">
-  <div class="chips">
-    <span class="chip">${esc(item.competitor)}</span>
-    ${item.channel ? `<span class="chip">${esc(capital(item.channel))}</span>` : ""}
-    ${aiNote ? `<details class="ai"><summary>Read by AI · check the ad</summary><p>${aiNote} Open the ad to check before you use it.</p></details>` : ""}
-  </div>
-  <h2>${item.angle ? esc(item.angle) : "Angle not named"}</h2>
+<details class="card angle">
+  <summary>
+    <span class="label">Competitor · ${esc(item.competitor)}</span>
+    <span class="angle-line">${item.angle ? esc(item.angle) : "Angle not named"}</span>
+    <span class="ran">${esc(plural(item.days_running, "day"))}</span>
+  </summary>
+  <div class="angle-body">
+  ${aiNote ? `<details class="ai"><summary>Read by AI · check the ad</summary><p>${aiNote} Check them against the ad.</p></details>` : ""}
 
   <dl class="facts">
     <div><dt class="label">Running</dt><dd>${esc(plural(item.days_running, "day"))}<span>${esc(weeks(item.days_running))}</span></dd></div>
     <div><dt class="label">First seen</dt><dd>${esc(day(item.first_seen))}</dd></div>
     <div><dt class="label">Last seen</dt><dd>${esc(day(item.last_seen))}</dd></div>
     <div><dt class="label">Ads</dt><dd>${esc(item.ads_in_angle)}</dd></div>
+    <div class="wide"><dt class="label">Seen on</dt><dd>${esc(source ?? capital(item.channel))}</dd></div>
   </dl>
 
   ${image ? `<details class="shot"><summary><img src="${esc(image)}" alt="The ad, as the source shows it" loading="lazy" referrerpolicy="no-referrer"><span class="small"><span class="when-closed">View the ad full size</span><span class="when-open">Show smaller</span></span></summary></details>` : ""}
 
   <div class="next">
-    <p class="label">Next step</p>
-    <p>${esc(item.action)}</p>
+    <p class="label">Next step ${field("action")}</p>
+    <p>${esc(plainTimes(item.action))}</p>
     <div class="actions">
       <button type="button" class="btn main" data-copy="${whyId}" aria-live="polite" hidden>Copy the rationale</button>
-      ${adLink ? `<a class="btn" href="${esc(adLink)}" rel="noopener noreferrer nofollow">Open the ad at its source · ${esc(hostOf(adLink))}</a>` : '<p class="small">The input gave no link to this ad.</p>'}
+      ${adLink ? `<a class="btn" href="${esc(adLink)}" ${EXTERNAL}>Open the ad at its source · ${esc(hostOf(adLink))}</a>` : '<p class="small">The input gave no link to this ad.</p>'}
     </div>
   </div>
 
   <div class="folds">
-    ${fold("Why this is a case", `<p id="${whyId}">${esc(item.why)}</p>`, "the rationale")}
+    ${fold(`Why this is a case ${field("why")}`, `<p id="${whyId}">${esc(plainTimes(item.why))}</p>`)}
     ${fold("The ad's own words", `<blockquote>${esc(item.ad_text)}</blockquote>`)}
+    ${fold(`How far to trust this ${field("confidence")}`, `${confidenceLine(item.confidence)}<p class="small">Trust in the evidence, not a score of the ad: it says nothing about how the ad will do.</p>`, esc(item.confidence.toFixed(2)))}
     ${fold(
-      "How far to trust this",
-      `<p><strong>Confidence ${esc(item.confidence.toFixed(2))} of 1.</strong> How far the evidence can be trusted, from where it was found. It is not a score of the ad and says nothing about how the ad will do.</p><p>Eight weeks of staying power is a signal the angle is worth a brief, not proof that it converts.</p>`,
-      esc(item.confidence.toFixed(2)),
+      `All ads in this angle ${field("source_ids")}`,
+      `<p>${adLink ? `<a href="${esc(adLink)}" ${EXTERNAL}>“${esc(firstWords(item.ad_text))}”</a>` : `“${esc(firstWords(item.ad_text))}”`}${others > 0 ? ` <span class="small">and ${esc(plural(others, "more ad"))}</span>` : ""}</p>${ids(item.source_ids, "Ad ids")}`,
+      esc(item.source_ids.length),
     )}
-    ${fold("All ads in this angle", `<ul class="ids">${item.source_ids.map((id) => `<li><code class="chip">${esc(id)}</code></li>`).join("")}</ul>`, esc(item.source_ids.length))}
   </div>
-</article>`;
+  </div>
+</details>`;
+}
+
+/** Ad ids, closed behind a small control: they mean little to a person, but they are the record. */
+function ids(list: (string | number)[], label = "Ad ids"): string {
+  return `<details class="ids-toggle"><summary>${esc(label)} · ${esc(list.length)}</summary><ul class="ids">${list.map((id) => `<li><code class="chip">${esc(id)}</code></li>`).join("")}</ul></details>`;
 }
 
 function emptyItems(result: PageResult): string {
@@ -173,8 +203,8 @@ function incompleteNotice(result: PageResult): string {
     "warn",
     "This run could not check everything",
     `<p>${result.items.length > 0 ? "The angles below are real, but there may be more." : "So it cannot say whether anything is new."} No angle here does not mean nothing changed.</p>
-  <ul class="small">${problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`,
-    `Wait for the next run, due within a day. To know today, look at the competitor's ads yourself at <a href="${SOURCE_PAGE}" rel="noopener noreferrer nofollow">the source</a>. Do not read this page as all clear.`,
+  <ul class="small">${problems.map((p) => `<li>${esc(plainTimes(p))}</li>`).join("")}</ul>`,
+    `Wait for the next run, due within a day. To know today, look at the competitor's ads yourself at <a href="${SOURCE_PAGE}" ${EXTERNAL}>the source</a>. Do not read this page as all clear.`,
   );
 }
 
@@ -182,7 +212,7 @@ function failedNotice(failed: PageLogLine, result: PageResult | null): string {
   return notice(
     "bad",
     "The latest run failed",
-    `<p>The run that started on <time datetime="${esc(failed.started_at)}">${esc(when(failed.started_at))}</time> did not finish. ${failed.summary ? esc(failed.summary) : ""}</p>
+    `<p>The run that started on <time datetime="${esc(failed.started_at)}">${esc(when(failed.started_at))}</time> did not finish. ${failed.summary ? esc(plainTimes(failed.summary)) : ""}</p>
   <p>${result !== null ? `What follows is from an earlier run, with data collected on ${esc(when(collectedAt(result)))}.` : "There is no earlier result to show."}</p>`,
     "Nothing new can be concluded today. If you use an older angle, open its ad first and check it is still running. The next run is due within a day.",
   );
@@ -202,7 +232,7 @@ function replayNotice(result: PageResult): string {
     "note",
     "Replay",
     `<p>Made from recorded answers, not from a live run.</p>
-  <p class="small">${esc(result.run.collection?.note ?? "")} ${result.run.model ? esc(result.run.model.note) : ""}</p>`,
+  <p class="small">${esc(plainTimes(result.run.collection?.note ?? ""))} ${result.run.model ? esc(plainTimes(result.run.model.note)) : ""}</p>`,
   );
 }
 
@@ -214,9 +244,11 @@ function exampleNotice(example: NonNullable<PageContext["example"]>): string {
   );
 }
 
-/** What the run looked at, what it left out and its notes: all closed until asked for. */
-function moreAboutRun(result: PageResult): string {
-  const parts = [skippedFold(result), coverageFold(result), notesFold(result)].filter((p) => p !== "");
+/** What the run left out, what it checked and its notes: all closed until asked for. */
+function moreAboutRun(result: PageResult, angleOf?: Map<string, string>): string {
+  const parts = [skippedFold(result, angleOf), coverageFold(result), notesFold(result)].filter(
+    (p) => p !== "",
+  );
   return parts.length === 0
     ? ""
     : `<section class="folds" aria-label="About this run">${parts.join("\n")}</section>`;
@@ -230,71 +262,77 @@ function coverageFold(result: PageResult): string {
       const between = a.source_reports_between;
       const total =
         between === null
-          ? "–"
+          ? ""
           : between[0] === between[1]
             ? String(between[0])
             : `${between[0]} to ${between[1]}`;
-      const note =
+      const other = a.placed_by_other_advertisers
+        ? ` ${a.placed_by_other_advertisers} placed by another company, left out.`
+        : "";
+      const counts =
         a.ads === null
           ? "No usable answer from the source."
           : a.ads === 0
             ? "The source has no ads for this address."
             : between !== null && between[1] > a.ads
-              ? "Only part of what the source has was collected."
-              : "";
-      return `<tr><td data-label="Competitor">${esc(a.competitor)}</td><td data-label="Ads to">${esc(a.landing_domain)}</td><td data-label="Collected" class="num">${a.ads === null ? "none" : esc(a.ads)}</td><td data-label="Source has" class="num">${esc(total)}</td><td data-label="Other company" class="num">${esc(a.placed_by_other_advertisers)}</td><td data-label="Note">${esc(note) || "–"}</td></tr>`;
+              ? `Collected ${a.ads} of the ${total} the source has.${other}`
+              : `Collected ${between !== null ? "all " : ""}${plural(a.ads, "ad")}.${other}`;
+      return `<li><p><strong>${esc(a.competitor)}</strong> <span class="small">ads to ${esc(a.landing_domain)}</span></p><p class="small">${esc(counts)}</p></li>`;
     })
     .join("");
   return fold(
     "What this run checked",
-    `<table>
-    <thead><tr><th>Competitor</th><th>Ads to</th><th class="num">Collected</th><th class="num">Source has</th><th class="num">Placed by another company</th><th>Note</th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table>`,
+    `<ul class="reasons">${rows}</ul>`,
     esc(plural(asked.length, "address", "addresses")),
   );
 }
 
-/** Left-out entries, grouped by the start of their reason, each group opening to its ids. */
-function skippedFold(result: PageResult): string {
+/**
+ * Left-out ads, grouped by the start of their reason. Inside a group, one row per angle when
+ * the memory says which angle an ad belongs to, otherwise one row per reason.
+ */
+function skippedFold(result: PageResult, angleOf?: Map<string, string>): string {
   if (result.skipped.length === 0) return "";
-  const groups = new Map<string, Map<string, (string | number)[]>>();
+  type Row = { rest: string; ids: (string | number)[] };
+  const groups = new Map<string, Map<string, Row>>();
   for (const { id, reason } of result.skipped) {
     const cut = reason.indexOf(": ");
     const key = cut > 0 && cut <= 40 ? reason.slice(0, cut) : reason;
     const rest = key === reason ? "" : reason.slice(cut + 2);
-    const group = groups.get(key) ?? new Map<string, (string | number)[]>();
+    const group = groups.get(key) ?? new Map<string, Row>();
     groups.set(key, group);
-    group.set(rest, [...(group.get(rest) ?? []), id]);
+    // One row per angle and reason: two angles never share a row, and neither do two reasons.
+    const rowKey = `${angleOf?.get(String(id)) ?? ""}\n${rest}`;
+    const row = group.get(rowKey) ?? { rest, ids: [] };
+    group.set(rowKey, row);
+    row.ids.push(id);
   }
-  const size = (g: Map<string, unknown[]>) => [...g.values()].reduce((n, ids) => n + ids.length, 0);
-  const ids = (list: (string | number)[]) =>
-    `<ul class="ids">${list.map((id) => `<li><code class="chip">${esc(id)}</code></li>`).join("")}</ul>`;
+  const size = (g: Map<string, Row>) => [...g.values()].reduce((n, row) => n + row.ids.length, 0);
   const body = [...groups.entries()]
     .sort((a, b) => size(b[1]) - size(a[1]))
     .map(([key, group]) =>
       fold(
         esc(key),
-        `<ul class="reasons">${[...group.entries()]
-          .sort((a, b) => b[1].length - a[1].length)
+        `<ul class="reasons">${[...group.values()]
+          .sort((a, b) => b.ids.length - a.ids.length)
           .map(
-            ([rest, list]) =>
-              `<li>${rest ? `<p class="small">${esc(capital(rest))}</p>` : ""}${ids(list)}</li>`,
+            (row) =>
+              `<li>${row.rest ? `<p>${esc(capital(plainTimes(row.rest)))}</p>` : ""}${ids(row.ids)}</li>`,
           )
           .join("")}</ul>`,
         esc(size(group)),
       ),
     )
     .join("\n");
-  return fold("Left out, and why", body, esc(result.skipped.length));
+  return fold(`Left out, and why ${field("skipped")}`, body, esc(result.skipped.length));
 }
 
 function notesFold(result: PageResult): string {
   const { errors } = result.run;
   if (errors.length === 0) return "";
   return fold(
-    "Notes on this run",
-    `<ul class="small reasons">${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>`,
+    `Notes on this run ${field("run.errors")}`,
+    `<ul class="small reasons">${errors.map((e) => `<li>${esc(plainTimes(e))}</li>`).join("")}</ul>`,
     esc(errors.length),
   );
 }

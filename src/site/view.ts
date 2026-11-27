@@ -36,6 +36,7 @@ const Asked = z.object({
 
 /** A result file, as far as the pages read it. The blocks a file run does not write are optional. */
 const ResultFile = z.object({
+  built_for: text(40).optional(),
   items: z.array(Item),
   skipped: z.array(z.object({ id, reason: text() })),
   run: z.object({
@@ -54,6 +55,7 @@ const ResultFile = z.object({
     collection: z
       .object({
         mode: z.enum(["live", "replay"]),
+        source: text(100).optional(),
         collected_at: ISO_TIME,
         note: text(),
         asked: z.array(Asked),
@@ -98,4 +100,18 @@ export function readLog(text: string): PageLogLine[] {
     }
   }
   return lines.sort((a, b) => (a.started_at < b.started_at ? 1 : a.started_at > b.started_at ? -1 : 0));
+}
+
+/**
+ * Which remembered angle each ad id belongs to, read loosely from the memory file. The page
+ * uses it only to show the left-out ads one row per angle. An entry it cannot read is left out.
+ */
+export function readAngleOf(raw: unknown): Map<string, string> {
+  const angleOf = new Map<string, string>();
+  const entries = z.array(z.unknown()).catch([]).parse(raw);
+  for (const entry of entries) {
+    const angle = z.object({ angle_id: text(100), ad_ids: z.array(id) }).safeParse(entry);
+    if (angle.success) for (const adId of angle.data.ad_ids) angleOf.set(String(adId), angle.data.angle_id);
+  }
+  return angleOf;
 }

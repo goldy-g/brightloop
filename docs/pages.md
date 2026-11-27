@@ -4,10 +4,13 @@
 
 | Page | What it shows |
 |---|---|
-| Angles | One status line (new angles, when the data was collected; earlier counts behind "Details"). Then one card per angle: competitor and channel, the angle, how long it has run, first and last seen, number of ads, the ad's image and the next step with a Copy button for the rationale. The rationale, the ad's own words, the confidence and the ad ids are folded under short labels. Then, folded: what was left out and why (grouped by reason), what the run checked, and its notes. |
-| Run log | Every live run, newest first: when it started, by schedule or by hand, the outcome, the number of angles, the model cost and a link to the run. |
+| Angles | One status line (new angles, when the data was collected, `built_for`; earlier counts behind "Details"). One card per angle, closed to a row: competitor, the angle line and how long it has run. Open, it shows the facts (running, first and last seen, ads, where it was seen), the ad as a thumbnail, the next step (`action`) with Copy for the rationale, and folded: why (`why`), the ad's words, how far to trust it (`confidence`, with how the number is made) and its ads (`source_ids`). Then, folded: what was left out and why (`skipped`, by reason, one row per angle and reason, ids behind a control), what the run checked, and its notes (`run.errors`). |
+| Run log | Every live run, newest first: when it started (`started_at`), by schedule (unattended) or by hand, the outcome and number of angles, the model cost (`cost_usd`), and where the result was made available, with the run's own record. |
 | Run a file | Runs a cases file in the browser, with the same engine as the command line, and offers the result as a file. The file is not sent anywhere. |
-| Examples | Controlled examples of the states below. |
+| Evidence | The brief's three checks by their own titles: a meaningful correct result, no relevant change, and unavailable or uncertain evidence, each linked to the page that shows it. |
+| Data | `latest-result.json` and `run-log.jsonl`, formatted, each with Copy and Download. The text is written into the page when the site is built. |
+
+Machine times are shown in plain form, in Israel time. The memory file is read only to put left-out ads of one angle on one row; the page still builds without it.
 
 ## What the recipient sees when things are wrong
 

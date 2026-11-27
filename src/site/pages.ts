@@ -1,9 +1,9 @@
 // The pages, written as plain HTML strings: the shared frame, the run log, the page that
-// runs your own file, and the list of controlled examples. The pages work with scripts off.
+// runs your own file, the two data files, and the evidence checks. The pages work with scripts off.
 
 import { DateTime } from "luxon";
 import { AD_IMAGE_HOST, TIMEZONE } from "../sources.ts";
-import { esc, httpsLink, plural } from "./html.ts";
+import { esc, hostOf, httpsLink, plural } from "./html.ts";
 import type { PageLogLine } from "./view.ts";
 
 export interface PageContext {
@@ -11,6 +11,8 @@ export interface PageContext {
   root: string;
   /** Set on a controlled example. Such a page says, at the top, that it is not a real run. */
   example?: { title: string; shows: string; madeFrom: string };
+  /** Which remembered angle each ad id belongs to, so that left-out ads can be shown one row per angle. */
+  angleOf?: Map<string, string>;
 }
 
 const NOT_RECORDED = "Not recorded";
@@ -20,7 +22,13 @@ const OUTCOME: Record<string, [words: string, tone: string]> = {
   incomplete: ["Incomplete", "warn"],
   failed: ["Failed", "bad"],
 };
-const TRIGGER_WORDS: Record<string, string> = { schedule: "Schedule", manual: "By hand" };
+const TRIGGER_WORDS: Record<string, string> = { schedule: "Schedule (unattended)", manual: "By hand" };
+const EXTERNAL = 'rel="noopener noreferrer nofollow"';
+
+/** The brief's own name for a field, shown quietly beside Daniel's label. */
+export function field(name: string): string {
+  return `<code class="field">${esc(name)}</code>`;
+}
 
 /** A notice: what is wrong, and what the reader can do about it. */
 export function notice(tone: string, title: string, body: string, todo = "", attrs = ""): string {
@@ -36,31 +44,27 @@ export function renderLogPage(log: PageLogLine[], ctx: PageContext): string {
   const rows = log
     .map((line) => {
       const runPage = httpsLink(line.run_url);
+      const available = httpsLink(line.available_at);
       const [words, tone] = OUTCOME[line.outcome ?? ""] ?? [NOT_RECORDED, ""];
       const explain = line.outcome === "failed" || line.outcome === "incomplete" || line.problems.length > 0;
       return `
 <tr>
   <td data-label="Started"><time datetime="${esc(line.started_at)}">${esc(whenShort(line.started_at))}</time></td>
-  <td data-label="How">${esc(TRIGGER_WORDS[line.trigger ?? ""] ?? NOT_RECORDED)}</td>
-  <td data-label="Outcome"><div><span class="chip ${tone}">${esc(words)}</span>${explain ? `<p class="small">${esc(line.summary)}</p>${line.problems.length > 0 ? `<ul class="small problems">${line.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}` : ""}</div></td>
-  <td data-label="Angles" class="num">${esc(line.items ?? "–")}</td>
+  <td data-label="Started by">${esc(TRIGGER_WORDS[line.trigger ?? ""] ?? NOT_RECORDED)}</td>
+  <td data-label="Outcome"><div><span class="chip ${tone}">${esc(words)}</span>${line.items === undefined ? "" : `<p class="small">${esc(plural(line.items, "angle"))}</p>`}${explain ? `<p class="small">${esc(plainTimes(line.summary))}</p>${line.problems.length > 0 ? `<ul class="small problems">${line.problems.map((p) => `<li>${esc(plainTimes(p))}</li>`).join("")}</ul>` : ""}` : ""}</div></td>
   <td data-label="Cost" class="num">${line.cost_usd === undefined ? "–" : `$${esc(line.cost_usd.toFixed(4))}`}</td>
-  <td data-label="Run">${runPage ? `<a href="${esc(runPage)}" rel="noopener noreferrer nofollow">Open</a>` : "–"}</td>
+  <td data-label="Made available"><div>${available ? `<a href="${esc(available)}" ${EXTERNAL}>${esc(hostOf(available))}</a>` : "Not recorded"}${runPage ? `<p class="small"><a href="${esc(runPage)}" ${EXTERNAL}>Run record</a></p>` : ""}</div></td>
 </tr>`;
     })
     .join("");
 
   const body =
     log.length === 0
-      ? notice(
-          "quiet",
-          "No run has been recorded yet",
-          "<p>Every live run adds a line here: when it started, how, and how it ended.</p>",
-        )
+      ? notice("quiet", "No run has been recorded yet", "<p>Each live run adds a line here.</p>")
       : `
 <div class="card">
   <table>
-    <thead><tr><th>Started</th><th>How</th><th>Outcome</th><th class="num">Angles</th><th class="num">Model cost</th><th>Run</th></tr></thead>
+    <thead><tr><th>Started ${field("started_at")}</th><th>Started by</th><th>Outcome</th><th class="num">Model cost ${field("cost_usd")}</th><th>Made available</th></tr></thead>
     <tbody>${rows}</tbody>
   </table>
 </div>`;
@@ -68,10 +72,7 @@ export function renderLogPage(log: PageLogLine[], ctx: PageContext): string {
   return page({
     ctx,
     title: "Run log",
-    lede:
-      log.length === 0
-        ? "Every live run, newest first."
-        : `${plural(log.length, "run")}, newest first. Israel time. Only live runs are logged, never a replay, a file run or a test.`,
+    lede: "Live runs only, newest first. Israel time.",
     current: "log",
     body,
   });
@@ -81,40 +82,117 @@ export function renderTryPage(ctx: PageContext): string {
   return page({
     ctx,
     title: "Run your own file",
-    lede: "Choose a cases.json file and get result.json back. This is the same engine as the command line, built for the browser.",
+    lede: "Run a cases.json file through the same engine as the command line and download result.json.",
     current: "try",
     scripts: ["engine.js", "try.js"],
     body: `
 <div class="card">
-  <p><strong>Your file stays on your computer.</strong> This page reads it in your browser. Nothing is sent anywhere, no model is called and no key is used.</p>
+  <p>Your file stays on your computer: nothing is sent, no model is called and no key is used.</p>
   <p class="small">The command: <code>run --input cases.json --output result.json</code></p>
   <p><label class="label" for="cases">Cases file</label></p>
   <p><input type="file" id="cases" accept=".json,application/json"></p>
 </div>
-<noscript>${notice("warn", "This page needs scripts", "<p>It runs the engine in your browser. Without scripts, use the command line: it gives the same result.</p>")}</noscript>
+<noscript>${notice("warn", "This page needs scripts", "<p>Without them, use the command line: it gives the same result.</p>")}</noscript>
 <div id="outcome" class="card" hidden>
   <h2>Result</h2>
   <p id="counts"></p>
-  <a id="download" class="btn" download="result.json" href="#">Download result.json</a>
-  <div class="folds"><details class="fold"><summary>Notes in run.errors</summary><div class="body"><ul id="errors" class="small"></ul></div></details></div>
+  <a id="download" class="btn main" download="result.json" href="#">Download result.json</a>
+  <div class="folds"><details class="fold"><summary><span>Notes ${field("run.errors")}</span></summary><div class="body"><ul id="errors" class="small"></ul></div></details></div>
 </div>
 <p id="problem" class="notice bad" hidden></p>`,
   });
 }
 
+/** The two data files, formatted for reading, each with Copy and Download. */
+export function renderFilesPage(resultText: string | null, logText: string, ctx: PageContext): string {
+  const pretty = (text: string) => {
+    try {
+      return JSON.stringify(JSON.parse(text), null, 2);
+    } catch {
+      return text;
+    }
+  };
+  const logLines = logText.split("\n").filter((line) => line.trim().length > 0);
+  const file = (id: string, name: string, what: string, shown: string) => `
+<section class="card file" id="${id}" aria-label="${esc(name)}">
+  <div class="file-head">
+    <h2><code>${esc(name)}</code></h2>
+    <div class="actions">
+      <button type="button" class="btn" data-copy="${id}-text" aria-live="polite" hidden>Copy</button>
+      <a class="btn" href="${esc(ctx.root + name)}" download="${esc(name)}">Download</a>
+    </div>
+  </div>
+  <p class="small">${what}</p>
+  <pre id="${id}-text" tabindex="0">${esc(shown)}</pre>
+</section>`;
+  return page({
+    ctx,
+    title: "Data files",
+    lede: "The files behind these pages, as the last live run wrote them.",
+    current: "files",
+    body: [
+      resultText === null
+        ? notice("quiet", "No result file yet", "<p>No live run has finished yet.</p>")
+        : file(
+            "result",
+            "latest-result.json",
+            `The latest result, in the brief's format: ${field("built_for")} ${field("items")} ${field("skipped")} ${field("run")}`,
+            pretty(resultText),
+          ),
+      file(
+        "log",
+        "run-log.jsonl",
+        `${esc(plural(logLines.length, "run"))}, one JSON object per line, shown formatted.`,
+        logLines.map(pretty).join("\n\n"),
+      ),
+    ].join("\n"),
+  });
+}
+
+/** The brief's three evidence checks, each pointing to the page that shows it. */
 export function renderExamplesPage(
   examples: { file: string; title: string; shows: string }[],
   ctx: PageContext,
 ): string {
+  const link = (href: string, title: string, shows: string, tag = "") =>
+    `<li><p><a class="title" href="${esc(href)}">${esc(title)}</a>${tag}</p><p class="small">${esc(shows)}</p></li>`;
+  const examplesFor = (files: string[]) =>
+    examples
+      .filter((e) => files.includes(e.file))
+      .map((e) => link(e.file, e.title, e.shows, ' <span class="chip">Example</span>'))
+      .join("");
+  const check = (title: string, ask: string, items: string) => `
+<section class="card" aria-label="${esc(title)}">
+  <h2>${esc(title)}</h2>
+  <p class="small">${esc(ask)}</p>
+  <ul class="reasons examples">${items}</ul>
+</section>`;
   return page({
     ctx,
-    title: "When things go wrong",
-    lede: "Controlled examples, not real runs. Each is made by the real engine and the same page code from a prepared input, so you can see what the page says in each case.",
+    title: "Evidence checks",
+    lede: "The brief's three checks, each shown with the same engine and page code. Examples are made from prepared input and are not real runs.",
     current: "examples",
-    body: `
-<ul class="reasons examples">
-  ${examples.map((e) => `<li class="card"><a class="title" href="${esc(e.file)}">${esc(e.title)}</a><p class="small">${esc(e.shows)}</p></li>`).join("\n")}
-</ul>`,
+    body: [
+      check(
+        "A meaningful correct result",
+        "Check one claim against its source, collection time and comparison basis.",
+        link(
+          `${ctx.root}index.html`,
+          "The latest live result",
+          "Each angle shows when it was first and last seen, links to the ad at its source, and states the eight-week basis.",
+        ),
+      ),
+      check(
+        "No relevant change",
+        "Unchanged information is not presented as a new event.",
+        examplesFor(["nothing-new.html"]),
+      ),
+      check(
+        "Unavailable or uncertain evidence",
+        "A failed or missing run, stale output or an unavailable source, and what to do next.",
+        examplesFor(["source-unavailable.html", "failed-run.html", "out-of-date.html"]),
+      ),
+    ].join("\n"),
   });
 }
 
@@ -122,7 +200,7 @@ export function page(parts: {
   ctx: PageContext;
   title: string;
   lede?: string;
-  current: "result" | "log" | "try" | "examples";
+  current: "result" | "log" | "try" | "examples" | "files";
   attrs?: string;
   body: string;
   scripts?: string[];
@@ -152,7 +230,8 @@ ${scripts.map((s) => `<script defer src="${esc(ctx.root + s)}"></script>`).join(
       ${link("result", "index.html", "Angles")}
       ${link("log", "log.html", "Run log")}
       ${link("try", "try.html", "Run a file")}
-      ${link("examples", "examples/index.html", "Examples")}
+      ${link("examples", "examples/index.html", "Evidence")}
+      ${link("files", "files.html", "Data")}
     </nav>
   </div>
 </header>
@@ -163,10 +242,6 @@ ${scripts.map((s) => `<script defer src="${esc(ctx.root + s)}"></script>`).join(
 </div>
 ${parts.body}
 </main>
-<footer class="wrap">
-  <p>As files: <a href="${esc(ctx.root)}latest-result.json">latest-result.json</a> · <a href="${esc(ctx.root)}run-log.jsonl">run-log.jsonl</a></p>
-  <p>Plain files: no login, nothing stored about you, nothing it can change.</p>
-</footer>
 </body>
 </html>
 `;
@@ -193,4 +268,11 @@ export function capital(value: string): string {
 export function day(value: string): string {
   const t = DateTime.fromISO(value, { zone: "utc" });
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && t.isValid ? t.toFormat("d LLL yyyy") : value;
+}
+
+/** Text from the data with its machine dates and times in plain form: "2026-11-27T09:17:13Z" reads "Fri 27 Nov 2026, 11:17". */
+export function plainTimes(text: string): string {
+  return text.replace(/\b\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}Z)?\b/g, (match) =>
+    match.length > 10 ? whenShort(match) : day(match),
+  );
 }

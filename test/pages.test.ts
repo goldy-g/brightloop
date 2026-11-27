@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 import { esc, httpsLink } from "../src/site/html.ts";
-import { renderLogPage } from "../src/site/pages.ts";
+import { plainTimes, renderFilesPage, renderLogPage } from "../src/site/pages.ts";
 import { renderResultPage } from "../src/site/result-page.ts";
 import { readLog } from "../src/site/view.ts";
 import { item, logLine, ROOT, result, textOf } from "./page-helpers.ts";
@@ -40,18 +40,21 @@ describe("the run log page", () => {
   const html = renderLogPage(log, ROOT);
   const text = textOf(html);
 
-  it("shows when each run started, how it started, its outcome, angles, cost and a link to the run", () => {
-    expect(text).toContain("4 runs, newest first.");
-    expect(text).toContain("Only live runs are logged, never a replay, a file run or a test.");
-    expect(text).toContain("Wed 25 Nov 2026, 05:00 Schedule New angles 1 $0.0211 Open");
-    expect(text).toContain("Thu 26 Nov 2026, 14:34 By hand Nothing new 0");
+  it("shows when each run started, by schedule or by hand, its outcome, cost and where the result went", () => {
+    expect(text).toContain("Live runs only, newest first. Israel time.");
+    expect(text).toContain("Started started_at Started by Outcome Model cost cost_usd Made available");
     expect(text).toContain(
-      "Incomplete This run could not check everything. 5 of 5 questions to the source got no usable answer. 0",
+      "Wed 25 Nov 2026, 05:00 Schedule (unattended) New angles 1 angle $0.0211 example.test Run record",
+    );
+    expect(text).toContain("Thu 26 Nov 2026, 14:34 By hand Nothing new 0 angles");
+    expect(text).toContain(
+      "Incomplete 0 angles This run could not check everything. 5 of 5 questions to the source got no usable answer.",
     );
     expect(text).toContain(
-      "Failed The run stopped before it could finish (Error). No result was written. – – –",
+      "Failed The run stopped before it could finish (Error). No result was written. – Not recorded",
     );
     expect(html).toContain('<span class="chip bad">Failed</span>');
+    expect(html).toContain('<a href="https://example.test/site/"');
     expect(html).toContain('<a href="https://example.test/runs/1"');
   });
 
@@ -83,6 +86,34 @@ describe("the run log page", () => {
       ["2026-11-26T03:00:00Z", undefined, undefined],
       ["2026-11-25T03:00:00Z", "schedule", "new_items"],
     ]);
+  });
+});
+
+// ── the data files ──────────────────────────────────────────────────────────
+
+describe("the data files page", () => {
+  const html = renderFilesPage(
+    '{"built_for":"daniel","items":[]}',
+    '{"started_at":"2026-11-26T12:34:08Z"}\n',
+    ROOT,
+  );
+
+  it("shows each file formatted, with Copy and Download, and its text in the page", () => {
+    expect(html).toContain(
+      '<pre id="result-text" tabindex="0">{\n  &quot;built_for&quot;: &quot;daniel&quot;,',
+    );
+    expect(html).toContain('data-copy="result-text"');
+    expect(html).toContain(
+      '<a class="btn" href="latest-result.json" download="latest-result.json">Download</a>',
+    );
+    expect(html).toContain('<a class="btn" href="run-log.jsonl" download="run-log.jsonl">Download</a>');
+    expect(textOf(html)).toContain("1 run, one JSON object per line, shown formatted.");
+  });
+
+  it("puts machine times in plain form for a person, in Israel time", () => {
+    expect(plainTimes("run of 2026-11-27T09:17:13Z, first seen 2026-09-10")).toBe(
+      "run of Fri 27 Nov 2026, 11:17, first seen 10 Sep 2026",
+    );
   });
 });
 
@@ -127,6 +158,11 @@ describe("untrusted text never becomes markup", () => {
   const pages = [
     renderResultPage(view, log, ROOT),
     renderLogPage(log, ROOT),
+    renderFilesPage(
+      JSON.stringify({ text: nasty }),
+      `${JSON.stringify({ summary: nasty })}\n${nasty}\n`,
+      ROOT,
+    ),
     renderResultPage(view, log, { root: "../", example: { title: nasty, shows: nasty, madeFrom: nasty } }),
   ];
 

@@ -276,7 +276,7 @@ describe("what a live run leaves for the pages", () => {
     const nothingNew = '<p class="headline">Nothing new</p>';
     expect(index).toContain(nothingNew);
     expect(index.indexOf("The latest run failed")).toBeLessThan(index.indexOf(nothingNew));
-    expect(readFileSync(join(out, "log.html"), "utf8")).toContain("6 runs, newest first.");
+    expect(readFileSync(join(out, "log.html"), "utf8").match(/<td data-label="Started">/g)?.length).toBe(6);
     expect(readFileSync(join(out, "run-log.jsonl"), "utf8")).toBe(
       readFileSync(join(state, "run-log.jsonl"), "utf8"),
     );
