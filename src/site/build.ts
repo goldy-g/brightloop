@@ -5,11 +5,18 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
-import { LATEST_RESULT_FILE, MEMORY_FILE, RUN_LOG_FILE } from "../state.ts";
+import { LATEST_DETAILS_FILE, LATEST_RESULT_FILE, RUN_LOG_FILE } from "../state.ts";
 import { buildExamples } from "./examples.ts";
 import { renderExamplesPage, renderFilesPage, renderLogPage, renderTryPage } from "./pages.ts";
 import { renderResultPage } from "./result-page.ts";
-import { type PageLogLine, type PageResult, readAngleOf, readLog, readResult } from "./view.ts";
+import {
+  type PageDetails,
+  type PageLogLine,
+  type PageResult,
+  readDetails,
+  readLog,
+  readResult,
+} from "./view.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ASSETS = ["style.css", "page.js", "try.js"];
@@ -55,15 +62,16 @@ export async function buildSite(options: { stateDir: string; outDir: string; now
   const logText = read(RUN_LOG_FILE, "the run log") ?? "";
   const log: PageLogLine[] = readLog(logText);
 
-  // The memory says which angle each left-out ad belongs to. Without it the page still builds.
-  let angleOf = new Map<string, string>();
+  // The side file names each left-out ad. It is used only when it belongs to the result shown;
+  // without it the page shows the reasons as they are.
+  let details: PageDetails | null = null;
   try {
-    angleOf = readAngleOf(JSON.parse(read(MEMORY_FILE, "the memory file") ?? "[]"));
+    details = readDetails(JSON.parse(read(LATEST_DETAILS_FILE, "the side file") ?? "null"), result);
   } catch {
-    errors.push("the memory file is not JSON; left-out ads are grouped by reason only");
+    // Not JSON: the page falls back to the reasons.
   }
 
-  put("index.html", renderResultPage(result, log, { root: "", angleOf }));
+  put("index.html", renderResultPage(result, log, { root: "", details }));
   put("log.html", renderLogPage(log, { root: "" }));
   put("try.html", renderTryPage({ root: "" }));
   put("files.html", renderFilesPage(result !== null ? resultText : null, logText, { root: "" }));
@@ -72,7 +80,8 @@ export async function buildSite(options: { stateDir: string; outDir: string; now
   put("examples/index.html", renderExamplesPage(examples, { root: "../" }));
   for (const example of examples) {
     const { title, shows, madeFrom } = example;
-    const ctx = { root: "../", example: { title, shows, madeFrom } };
+    const details = readDetails(example.details, example.result);
+    const ctx = { root: "../", example: { title, shows, madeFrom }, details };
     put(`examples/${example.file}`, renderResultPage(example.result, example.log, ctx));
   }
 

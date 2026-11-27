@@ -5,6 +5,7 @@ import { join } from "node:path";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { renderResultPage, STALE_AFTER_HOURS } from "../src/site/result-page.ts";
+import { readDetails } from "../src/site/view.ts";
 import { REPO_ROOT } from "./helpers.ts";
 import { item, logLine, ROOT, result, textOf } from "./page-helpers.ts";
 
@@ -94,49 +95,141 @@ describe("the result page", () => {
     expect(fromInput).toContain("Angle not named");
   });
 
-  it("keeps skipped entries behind one click, grouped by reason, with every id", () => {
+  it("without the side file, shows each reason as it is, with its ids, behind one click", () => {
     const page = renderResultPage(
       result({
         skipped: [
-          { id: "a", reason: "Too new to make a case." },
-          { id: "b", reason: "Too new to make a case." },
+          { id: "a", reason: "Too new: seen since 2026-10-17." },
+          { id: "b", reason: "Too new: seen since 2026-10-17." },
           { id: "c", reason: "Outside the chosen problem." },
-          { id: "d", reason: "Already reported: this angle was reported before." },
-          { id: "e", reason: "Already reported: this ad was reported before." },
         ],
       }),
       [],
       ROOT,
     );
     expect(page).not.toMatch(/<details[^>]*\sopen/);
-    const words = textOf(page);
-    expect(words).toContain("Left out, and why skipped 5");
-    expect(words).toContain("Too new to make a case. 2 Ad ids · 2 a b");
-    expect(words).toContain("Outside the chosen problem. 1 Ad ids · 1 c");
-    expect(words).toContain(
-      "Already reported 2 This angle was reported before. Ad ids · 1 d This ad was reported before. Ad ids · 1 e",
+    expect(textOf(page)).toContain(
+      "Left out, and why skipped 3 Too new: seen since 17 Oct 2026. Ad ids · 2 a b Outside the chosen problem. Ad ids · 1 c",
     );
   });
 
-  it("shows left-out ads one row per angle and reason, with times in plain form", () => {
-    const reason = "Already reported: this angle was reported in the run of 2026-11-27T09:17:13Z.";
+  describe("with the side file", () => {
     const view = result({
+      started_at: "2026-11-27T11:34:39Z",
+      items: [
+        item({
+          ads: [
+            { id: "CR1", words: "Build an app", url: "https://adstransparency.google.com/a/CR1" },
+            { id: "CR2", words: null, url: "javascript:alert(1)" },
+          ],
+        }),
+      ],
       skipped: [
-        { id: "a1", reason },
-        { id: "a2", reason },
-        { id: "b1", reason },
+        { id: "t1", reason: "Too new." },
+        { id: "k1", reason: "Known." },
+        { id: "k2", reason: "Known." },
+        { id: "r1", reason: "Reported." },
+        { id: "n1", reason: "No image." },
       ],
     });
-    const angleOf = new Map([
-      ["a1", "angle-a"],
-      ["a2", "angle-a"],
-      ["b1", "angle-b"],
-    ]);
-    const words = textOf(renderResultPage(view, [], { root: "", angleOf }));
-    expect(words).toContain(
-      "Already reported 3 This angle was reported in the run of Fri 27 Nov 2026, 11:17. Ad ids · 2 a1 a2 This angle was reported in the run of Fri 27 Nov 2026, 11:17. Ad ids · 1 b1",
-    );
-    expect(words).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
+    const ad = (id: string, group: string | null, words: string | null) => ({
+      id,
+      competitor: "Lovable",
+      words,
+      url: `https://adstransparency.google.com/a/${id}`,
+      first_seen: "2026-09-10",
+      last_seen: "2026-11-27",
+      group,
+    });
+    const group = (
+      name: string,
+      angle: string,
+      ids: string[],
+      outcome: string,
+      days: number,
+      on: string | null,
+    ) => ({
+      group: name,
+      competitor: "Lovable",
+      angle,
+      ids,
+      first_seen: "2026-09-10",
+      last_seen: "2026-11-27",
+      days,
+      outcome,
+      on,
+    });
+    const details = {
+      format: 1,
+      started_at: "2026-11-27T11:34:39Z",
+      ads: [
+        ad("t1", "g-t", "Ship tonight"),
+        ad("k1", "g-k", "Own your code"),
+        ad("k2", "g-k", null),
+        ad("r1", "g-r", "Invoices"),
+        ad("n1", null, null),
+      ],
+      groups: [
+        group("g-t", "Speed angle.", ["t1"], "too_new", 30, null),
+        group("g-k", "Ownership angle.", ["k1", "k2"], "known", 104, "2026-11-27"),
+        group("g-r", "Invoicing angle.", ["r1"], "already_reported", 78, "2026-11-26"),
+      ],
+      skipped: [
+        { id: "t1", code: "too_new", group: "g-t" },
+        { id: "k1", code: "known", group: "g-k" },
+        { id: "k2", code: "known", group: "g-k" },
+        { id: "r1", code: "already_reported", group: "g-r" },
+        { id: "n1", code: "no_image", group: null },
+      ],
+    };
+    const page = (d: unknown) => renderResultPage(view, [], { root: "", details: readDetails(d, view) });
+
+    it("groups left-out ads by reason in Daniel's order, one row per angle, with the date that matters", () => {
+      const html = page(details);
+      const words = textOf(html);
+      expect(words).toContain(
+        "Already reported 1 Invoicing angle. AI-written Lovable · 1 ad · 78 days · reported 26 Nov 2026 Ads · 1 “Invoices” r1",
+      );
+      expect(words).toContain(
+        "Already running at the first check 2 Ownership angle. AI-written Lovable · 2 ads · 104 days · first checked 27 Nov 2026 Ads · 2 “Own your code” k1 Open the ad k2",
+      );
+      expect(words).toContain(
+        "Under eight weeks so far 1 Speed angle. AI-written Lovable · 1 ad · 30 days · first seen 10 Sep 2026",
+      );
+      expect(words).toContain(
+        "No image to read 1 Ad with no readable text Lovable · 1 ad · first seen 10 Sep 2026",
+      );
+      const at = [
+        "Already reported",
+        "Already running at the first check",
+        "Under eight weeks so far",
+        "No image to read",
+      ].map((label) => words.indexOf(label));
+      expect([...at].sort((a, b) => a - b)).toEqual(at);
+      expect(words).not.toContain("Reported.");
+      expect(html).toContain(
+        '<a href="https://adstransparency.google.com/a/r1" rel="noopener noreferrer nofollow">“Invoices”</a>',
+      );
+    });
+
+    it("names the ads of an angle on its card, linking only through the guard", () => {
+      const html = page(details);
+      expect(textOf(html)).toContain("All ads in this angle source_ids 2 “Build an app” CR1 CR2");
+      expect(html).toContain('<a href="https://adstransparency.google.com/a/CR1"');
+      expect(html).not.toContain("javascript:");
+    });
+
+    it("never shows details that belong to another run or to other ids", () => {
+      for (const stale of [
+        { ...details, started_at: "2026-11-26T09:00:00Z" },
+        { ...details, skipped: details.skipped.slice(1) },
+        { ...details, format: 2 },
+      ]) {
+        const words = textOf(page(stale));
+        expect(words).not.toContain("Invoicing angle.");
+        expect(words).toContain("Reported. Ad ids · 1 r1");
+      }
+    });
   });
 
   it("puts the counts of earlier angles behind one details control, in plain words", () => {

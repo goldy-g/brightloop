@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { esc, httpsLink } from "../src/site/html.ts";
 import { plainTimes, renderFilesPage, renderLogPage } from "../src/site/pages.ts";
 import { renderResultPage } from "../src/site/result-page.ts";
-import { readLog } from "../src/site/view.ts";
+import { readDetails, readLog } from "../src/site/view.ts";
 import { item, logLine, ROOT, result, textOf } from "./page-helpers.ts";
 
 // ── the run log ─────────────────────────────────────────────────────────────
@@ -155,8 +155,40 @@ describe("untrusted text never becomes markup", () => {
   const log = [
     logLine({ summary: nasty, problems: [nasty], recording: nasty, available_at: nasty, run_url: nasty }),
   ];
+  const details = readDetails(
+    {
+      format: 1,
+      started_at: view.run.started_at,
+      ads: [
+        {
+          id: nasty,
+          competitor: nasty,
+          words: nasty,
+          url: "javascript:alert(1)",
+          first_seen: nasty,
+          last_seen: nasty,
+          group: nasty,
+        },
+      ],
+      groups: [
+        {
+          group: nasty,
+          competitor: nasty,
+          angle: nasty,
+          ids: [nasty],
+          first_seen: nasty,
+          last_seen: nasty,
+          days: 1,
+          outcome: nasty,
+          on: nasty,
+        },
+      ],
+      skipped: [{ id: nasty, code: nasty, group: nasty }],
+    },
+    view,
+  );
   const pages = [
-    renderResultPage(view, log, ROOT),
+    renderResultPage(view, log, { root: "", details }),
     renderLogPage(log, ROOT),
     renderFilesPage(
       JSON.stringify({ text: nasty }),
@@ -167,6 +199,7 @@ describe("untrusted text never becomes markup", () => {
   ];
 
   it("escapes it everywhere", () => {
+    expect(details).not.toBeNull();
     for (const html of pages) {
       // The only scripts are the site's own files, loaded by address.
       const scripts = html.match(/<script[^>]*>/g) ?? [];

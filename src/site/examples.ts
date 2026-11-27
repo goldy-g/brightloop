@@ -17,6 +17,8 @@ export interface Example {
   madeFrom: string;
   result: PageResult;
   log: PageLogLine[];
+  /** The side file of the run, as a live run would leave it. */
+  details?: unknown;
 }
 
 // A prepared cases file. The competitor and the ads are invented and named as examples.
@@ -110,6 +112,7 @@ export async function buildExamples(now: Date): Promise<Example[]> {
         "No angle reached eight weeks since the run before. The angle reported earlier is not shown again as new.",
       madeFrom: `${PREPARED} The engine ran on it twice. The second run was given the memory of the first.`,
       result: shownAsLive(second, secondRunAt),
+      details: second.details,
       log: [logLine(secondRunAt, "nothing_new", second.summary.text, 0), firstLine],
     },
     {
@@ -120,6 +123,7 @@ export async function buildExamples(now: Date): Promise<Example[]> {
       madeFrom:
         "Made by the real collector, with a connection that was set to fail every time and with no model. The competitors named are the real list; no data about them was collected.",
       result: unreachable.result,
+      details: unreachable.details,
       log: [
         {
           ...logLine(secondRunAt, "incomplete", "This run could not check everything.", 0),
@@ -134,6 +138,7 @@ export async function buildExamples(now: Date): Promise<Example[]> {
         "The newest run did not finish. The page says so first, then shows the last result that did, with its date.",
       madeFrom: `${PREPARED} The older result is from the engine. The failed run is one prepared line in a prepared run log.`,
       result: shownAsLive(first, firstRunAt),
+      details: first.details,
       log: [
         logLine(
           secondRunAt,
@@ -149,6 +154,7 @@ export async function buildExamples(now: Date): Promise<Example[]> {
       shows: "No run has finished for nine days. Your browser adds the notice, from your own clock.",
       madeFrom: `${PREPARED} It is shown as if it had been collected nine days before this site was built.`,
       result: shownAsLive(first, longAgo),
+      details: first.details,
       log: [logLine(longAgo, "new_items", first.summary.text, 1)],
     },
   ];

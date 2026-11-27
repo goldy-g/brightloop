@@ -100,7 +100,10 @@ describe("the built site", () => {
 
   it("labels every controlled example as not a real run, and shows what it is meant to show", () => {
     const expected: Record<string, string[]> = {
-      "examples/nothing-new.html": ["Nothing to act on", "This ad is not repeated. It has now run 78 days."],
+      "examples/nothing-new.html": [
+        "Nothing to act on",
+        "Already reported 1 Example ad text: build an app in a weekend. Example Competitor · 1 ad · 78 days · reported",
+      ],
       "examples/source-unavailable.html": [
         "This run could not check everything So it cannot say whether anything is new.",
         "5 of 5 questions to the source got no usable answer.",

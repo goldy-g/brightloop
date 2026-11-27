@@ -4,15 +4,15 @@
 import { DateTime } from "luxon";
 import { AD_IMAGE_HOST, TIMEZONE } from "../sources.ts";
 import { esc, hostOf, httpsLink, plural } from "./html.ts";
-import type { PageLogLine } from "./view.ts";
+import type { PageDetails, PageLogLine } from "./view.ts";
 
 export interface PageContext {
   /** Path from this page to the site's root: "" or "../". */
   root: string;
   /** Set on a controlled example. Such a page says, at the top, that it is not a real run. */
   example?: { title: string; shows: string; madeFrom: string };
-  /** Which remembered angle each ad id belongs to, so that left-out ads can be shown one row per angle. */
-  angleOf?: Map<string, string>;
+  /** The side file of the result shown, when it matches it: names each left-out ad. */
+  details?: PageDetails | null;
 }
 
 const NOT_RECORDED = "Not recorded";

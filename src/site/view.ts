@@ -24,6 +24,7 @@ const Item = z.object({
   first_seen: text(20),
   last_seen: text(20),
   days_running: z.number(),
+  ads: z.array(z.object({ id, words: text(300).nullable(), url: z.string().nullable() })).optional(),
 });
 
 const Asked = z.object({
@@ -102,16 +103,49 @@ export function readLog(text: string): PageLogLine[] {
   return lines.sort((a, b) => (a.started_at < b.started_at ? 1 : a.started_at > b.started_at ? -1 : 0));
 }
 
+const day = text(20).nullable();
+
+/** The side file a live run writes beside the result, so that the pages can name each left-out ad. */
+const Details = z.object({
+  format: z.literal(1),
+  started_at: ISO_TIME,
+  ads: z.array(
+    z.object({
+      id,
+      competitor: text(200).nullable(),
+      words: text(300).nullable(),
+      url: z.string().nullable(),
+      first_seen: day,
+      last_seen: day,
+      group: text(100).nullable(),
+    }),
+  ),
+  groups: z.array(
+    z.object({
+      group: text(100),
+      competitor: text(200),
+      angle: text(400).nullable(),
+      ids: z.array(id),
+      first_seen: day,
+      last_seen: day,
+      days: z.number().nullable(),
+      outcome: text(40),
+      on: day,
+    }),
+  ),
+  skipped: z.array(z.object({ id, code: text(40), group: text(100).nullable() })),
+});
+export type PageDetails = z.infer<typeof Details>;
+
 /**
- * Which remembered angle each ad id belongs to, read loosely from the memory file. The page
- * uses it only to show the left-out ads one row per angle. An entry it cannot read is left out.
+ * Reads the side file, and keeps it only when it belongs to the result shown: the same run,
+ * and the same left-out ids in the same order. Otherwise the page falls back to the reasons.
  */
-export function readAngleOf(raw: unknown): Map<string, string> {
-  const angleOf = new Map<string, string>();
-  const entries = z.array(z.unknown()).catch([]).parse(raw);
-  for (const entry of entries) {
-    const angle = z.object({ angle_id: text(100), ad_ids: z.array(id) }).safeParse(entry);
-    if (angle.success) for (const adId of angle.data.ad_ids) angleOf.set(String(adId), angle.data.angle_id);
-  }
-  return angleOf;
+export function readDetails(raw: unknown, result: PageResult | null): PageDetails | null {
+  const details = Details.safeParse(raw).data;
+  if (!details || !result || details.started_at !== result.run.started_at) return null;
+  const same =
+    details.skipped.length === result.skipped.length &&
+    details.skipped.every((entry, i) => String(entry.id) === String(result.skipped[i]?.id));
+  return same ? details : null;
 }

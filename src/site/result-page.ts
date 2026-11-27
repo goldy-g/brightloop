@@ -5,7 +5,7 @@ import { TRUST_CAPS } from "../core/trust.ts";
 import { AD_IMAGE_HOST } from "../sources.ts";
 import { esc, hostOf, httpsLink, plural } from "./html.ts";
 import { capital, day, field, notice, type PageContext, page, plainTimes, when, whenShort } from "./pages.ts";
-import type { PageItem, PageLogLine, PageResult } from "./view.ts";
+import type { PageDetails, PageItem, PageLogLine, PageResult } from "./view.ts";
 
 /** A live result older than this is called out of date. A run is expected once a day. */
 export const STALE_AFTER_HOURS = 26;
@@ -55,7 +55,7 @@ ${notice(
   ' id="stale" hidden',
 )}
 ${result.items.length > 0 ? `<section class="angles" aria-label="New angles">${result.items.map((item, i) => itemCard(item, i, source)).join("\n")}</section>` : emptyItems(result)}
-${moreAboutRun(result, ctx.angleOf)}`;
+${moreAboutRun(result, ctx.details ?? null)}`;
 }
 
 /** The one line at the top. An incomplete run never reads as "nothing new". */
@@ -170,7 +170,9 @@ function itemCard(item: PageItem, index: number, source?: string): string {
     ${fold(`How far to trust this ${field("confidence")}`, `${confidenceLine(item.confidence)}<p class="small">Trust in the evidence, not a score of the ad: it says nothing about how the ad will do.</p>`, esc(item.confidence.toFixed(2)))}
     ${fold(
       `All ads in this angle ${field("source_ids")}`,
-      `<p>${adLink ? `<a href="${esc(adLink)}" ${EXTERNAL}>“${esc(firstWords(item.ad_text))}”</a>` : `“${esc(firstWords(item.ad_text))}”`}${others > 0 ? ` <span class="small">and ${esc(plural(others, "more ad"))}</span>` : ""}</p>${ids(item.source_ids, "Ad ids")}`,
+      item.ads
+        ? adItems(item.ads)
+        : `<p>${adLink ? `<a href="${esc(adLink)}" ${EXTERNAL}>“${esc(firstWords(item.ad_text))}”</a>` : `“${esc(firstWords(item.ad_text))}”`}${others > 0 ? ` <span class="small">and ${esc(plural(others, "more ad"))}</span>` : ""}</p>${ids(item.source_ids)}`,
       esc(item.source_ids.length),
     )}
   </div>
@@ -179,8 +181,20 @@ function itemCard(item: PageItem, index: number, source?: string): string {
 }
 
 /** Ad ids, closed behind a small control: they mean little to a person, but they are the record. */
-function ids(list: (string | number)[], label = "Ad ids"): string {
-  return `<details class="ids-toggle"><summary>${esc(label)} · ${esc(list.length)}</summary><ul class="ids">${list.map((id) => `<li><code class="chip">${esc(id)}</code></li>`).join("")}</ul></details>`;
+function ids(list: (string | number)[]): string {
+  return `<details class="ids-toggle"><summary>Ad ids · ${esc(list.length)}</summary><ul class="ids">${list.map((id) => `<li><code class="chip">${esc(id)}</code></li>`).join("")}</ul></details>`;
+}
+
+type AdLine = { id: string | number; words: string | null; url: string | null };
+
+/** Ads a person can recognise: their first words, linked to the ad at its source, with the id beside. */
+function adItems(ads: AdLine[]): string {
+  const row = (ad: AdLine) => {
+    const link = httpsLink(ad.url);
+    const words = ad.words ? `“${esc(ad.words)}”` : link ? "Open the ad" : "";
+    return `<li>${link ? `<a href="${esc(link)}" ${EXTERNAL}>${words}</a>` : words} <code class="chip">${esc(ad.id)}</code></li>`;
+  };
+  return `<ul class="ads">${ads.map(row).join("")}</ul>`;
 }
 
 function emptyItems(result: PageResult): string {
@@ -245,8 +259,8 @@ function exampleNotice(example: NonNullable<PageContext["example"]>): string {
 }
 
 /** What the run left out, what it checked and its notes: all closed until asked for. */
-function moreAboutRun(result: PageResult, angleOf?: Map<string, string>): string {
-  const parts = [skippedFold(result, angleOf), coverageFold(result), notesFold(result)].filter(
+function moreAboutRun(result: PageResult, details: PageDetails | null): string {
+  const parts = [skippedFold(result, details), coverageFold(result), notesFold(result)].filter(
     (p) => p !== "",
   );
   return parts.length === 0
@@ -287,44 +301,90 @@ function coverageFold(result: PageResult): string {
   );
 }
 
+/** Left-out reasons in Daniel's order: earlier angles first, then timing, then the technical ones. */
+const REASONS: [code: string, label: string][] = [
+  ["already_reported", "Already reported"],
+  ["known", "Already running at the first check"],
+  ["left_for_later", "Waiting for a later run"],
+  ["too_new", "Under eight weeks so far"],
+  ["not_running", "No longer running"],
+  ["not_started", "Not started yet"],
+  ["placed_by_other", "Placed by another company"],
+  ["outside_problem", "Not an ad"],
+  ["no_image", "No image to read"],
+  ["error_page", "The source showed an error page"],
+];
+
+/** The date that matters for a reason. */
+function dateFor(
+  code: string,
+  row: { on: string | null; first_seen: string | null; last_seen: string | null },
+) {
+  if (code === "already_reported" && row.on) return `reported ${day(row.on)}`;
+  if (code === "known" && row.on) return `first checked ${day(row.on)}`;
+  if (code === "not_running" && row.last_seen) return `last seen ${day(row.last_seen)}`;
+  return row.first_seen ? `first seen ${day(row.first_seen)}` : "";
+}
+
 /**
- * Left-out ads, grouped by the start of their reason. Inside a group, one row per angle when
- * the memory says which angle an ad belongs to, otherwise one row per reason.
+ * Left-out ads. With the side file: by reason, one row per angle, each naming the angle and
+ * opening to its ads. Without it: the reasons as they are, each with its ids.
  */
-function skippedFold(result: PageResult, angleOf?: Map<string, string>): string {
+function skippedFold(result: PageResult, details: PageDetails | null): string {
   if (result.skipped.length === 0) return "";
-  type Row = { rest: string; ids: (string | number)[] };
-  const groups = new Map<string, Map<string, Row>>();
-  for (const { id, reason } of result.skipped) {
-    const cut = reason.indexOf(": ");
-    const key = cut > 0 && cut <= 40 ? reason.slice(0, cut) : reason;
-    const rest = key === reason ? "" : reason.slice(cut + 2);
-    const group = groups.get(key) ?? new Map<string, Row>();
-    groups.set(key, group);
-    // One row per angle and reason: two angles never share a row, and neither do two reasons.
-    const rowKey = `${angleOf?.get(String(id)) ?? ""}\n${rest}`;
-    const row = group.get(rowKey) ?? { rest, ids: [] };
-    group.set(rowKey, row);
-    row.ids.push(id);
+  const title = `Left out, and why ${field("skipped")}`;
+  if (details === null) {
+    const byReason = new Map<string, (string | number)[]>();
+    for (const { id, reason } of result.skipped) byReason.set(reason, [...(byReason.get(reason) ?? []), id]);
+    const rows = [...byReason.entries()]
+      .sort((a, b) => b[1].length - a[1].length)
+      .map(([reason, list]) => `<li><p>${esc(plainTimes(reason))}</p>${ids(list)}</li>`);
+    return fold(title, `<ul class="reasons">${rows.join("")}</ul>`, esc(result.skipped.length));
   }
-  const size = (g: Map<string, Row>) => [...g.values()].reduce((n, row) => n + row.ids.length, 0);
-  const body = [...groups.entries()]
-    .sort((a, b) => size(b[1]) - size(a[1]))
-    .map(([key, group]) =>
-      fold(
-        esc(key),
-        `<ul class="reasons">${[...group.values()]
-          .sort((a, b) => b.ids.length - a.ids.length)
-          .map(
-            (row) =>
-              `<li>${row.rest ? `<p>${esc(capital(plainTimes(row.rest)))}</p>` : ""}${ids(row.ids)}</li>`,
-          )
-          .join("")}</ul>`,
-        esc(size(group)),
-      ),
-    )
+
+  const groupOf = new Map(details.groups.map((g) => [g.group, g]));
+  const adOf = new Map(details.ads.map((ad) => [String(ad.id), ad]));
+  const byCode = new Map<string, Map<string, (string | number)[]>>();
+  for (const { id, code, group } of details.skipped) {
+    const rows = byCode.get(code) ?? new Map<string, (string | number)[]>();
+    byCode.set(code, rows);
+    const key = group ?? `ad:${id}`;
+    rows.set(key, [...(rows.get(key) ?? []), id]);
+  }
+  const rank = (code: string) => {
+    const i = REASONS.findIndex(([c]) => c === code);
+    return i === -1 ? REASONS.length : i;
+  };
+  const count = (rows: Map<string, unknown[]>) => [...rows.values()].reduce((n, list) => n + list.length, 0);
+  const body = [...byCode.entries()]
+    .sort((a, b) => rank(a[0]) - rank(b[0]) || count(b[1]) - count(a[1]))
+    .map(([code, rows]) => {
+      const label = REASONS.find(([c]) => c === code)?.[1] ?? capital(code.replaceAll("_", " "));
+      const items = [...rows.entries()]
+        .sort((a, b) => b[1].length - a[1].length)
+        .map(([key, list]) => {
+          const group = groupOf.get(key);
+          const first = adOf.get(String(list[0]));
+          const ads = list.map((id) => adOf.get(String(id)) ?? { id, words: null, url: null });
+          const line = group?.angle
+            ? `${esc(group.angle)} <span class="chip ai-chip">AI-written</span>`
+            : esc(ads.find((ad) => ad.words)?.words ?? "Ad with no readable text");
+          const facts = [
+            group?.competitor ?? first?.competitor,
+            plural(list.length, "ad"),
+            group?.days != null ? plural(group.days, "day") : null,
+            dateFor(code, {
+              on: group?.on ?? null,
+              first_seen: group?.first_seen ?? first?.first_seen ?? null,
+              last_seen: group?.last_seen ?? first?.last_seen ?? null,
+            }),
+          ].filter((part) => part);
+          return `<li><p class="row-title">${line}</p><p class="small">${esc(facts.join(" · "))}</p><details class="ids-toggle"><summary>Ads · ${esc(list.length)}</summary>${adItems(ads)}</details></li>`;
+        });
+      return fold(esc(label), `<ul class="reasons">${items.join("")}</ul>`, esc(count(rows)));
+    })
     .join("\n");
-  return fold(`Left out, and why ${field("skipped")}`, body, esc(result.skipped.length));
+  return fold(title, body, esc(result.skipped.length));
 }
 
 function notesFold(result: PageResult): string {

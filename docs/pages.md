@@ -4,13 +4,13 @@
 
 | Page | What it shows |
 |---|---|
-| Angles | One status line (new angles, when the data was collected, `built_for`; earlier counts behind "Details"). One card per angle, closed to a row: competitor, the angle line and how long it has run. Open, it shows the facts (running, first and last seen, ads, where it was seen), the ad as a thumbnail, the next step (`action`) with Copy for the rationale, and folded: why (`why`), the ad's words, how far to trust it (`confidence`, with how the number is made) and its ads (`source_ids`). Then, folded: what was left out and why (`skipped`, by reason, one row per angle and reason, ids behind a control), what the run checked, and its notes (`run.errors`). |
+| Angles | One status line (new angles, when the data was collected, `built_for`; earlier counts behind "Details"). One card per angle, closed to a row: competitor, the angle line and how long it has run. Open, it shows the facts (running, first and last seen, ads, where it was seen), the ad as a thumbnail, the next step (`action`) with Copy for the rationale, and folded: why (`why`), the ad's words, how far to trust it (`confidence`, with how the number is made) and its ads (`source_ids`). Then, folded: what was left out and why (`skipped`, by reason, one row per angle naming it, its competitor, ads, days and the date that matters, its ads behind a control), what the run checked, and its notes (`run.errors`). |
 | Run log | Every live run, newest first: when it started (`started_at`), by schedule (unattended) or by hand, the outcome and number of angles, the model cost (`cost_usd`), and where the result was made available, with the run's own record. |
 | Run a file | Runs a cases file in the browser, with the same engine as the command line, and offers the result as a file. The file is not sent anywhere. |
 | Evidence | The brief's three checks by their own titles: a meaningful correct result, no relevant change, and unavailable or uncertain evidence, each linked to the page that shows it. |
 | Data | `latest-result.json` and `run-log.jsonl`, formatted, each with Copy and Download. The text is written into the page when the site is built. |
 
-Machine times are shown in plain form, in Israel time. The memory file is read only to put left-out ads of one angle on one row; the page still builds without it.
+Machine times are shown in plain form, in Israel time. The rows of "Left out, and why" and the ads of each angle come from the side file (`latest-details.json`, see [live-run.md](live-run.md)). The page uses it only when it belongs to the result shown (same `started_at`, same left-out ids in the same order); otherwise it shows each reason as it is, with its ids.
 
 ## What the recipient sees when things are wrong
 

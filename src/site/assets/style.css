@@ -341,8 +341,34 @@ code.chip {
   font-size: var(--t-small);
   cursor: pointer;
 }
-.ids-toggle .ids {
+.ads {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: 0;
+  font-size: var(--t-small);
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.ads li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.ids-toggle .ids,
+.ids-toggle .ads {
   margin-top: var(--s2);
+}
+.row-title {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.ai-chip {
+  margin-left: var(--s1);
+  border-style: dashed;
+  background: transparent;
+  vertical-align: 1px;
 }
 
 /* An angle: one row when closed, the whole case when open */
