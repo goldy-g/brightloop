@@ -4,20 +4,42 @@
     {
       "id": "item-1",
       "source_ids": [
-        "CR12931402373632360449"
+        "CR11040526047857606657"
       ],
       "confidence": 0.48,
       "action": "Write the brief for this angle and use the reason given here as its rationale. Add the expected CPA yourself: this tool has no cost data and does not estimate one.",
       "why": "Lovable's ad on google was first seen on 2026-09-10 and last seen on 2026-11-27: 78 days, which is more than 11 weeks. That meets the eight-week bar (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do. The ad text was read from the ad's image by an AI model and can contain mistakes: open the ad link to check it.",
-      "angle_id": "lovable-1b835749",
+      "angle_id": "lovable-c9802fe9",
       "competitor": "Lovable",
       "channel": "google",
-      "angle": "Lovable Cloud and AI offer cloud infrastructure for building, deploying and scaling apps.",
-      "ad_text": "www.lovable.dev/founders | Lovable Cloud & AI | Build Apps Faster | Experience the power of Lovable Cloud & AI. Build, deploy, and scale your applications with cutting-edge cloud infrastructure and artificial intelligence.",
+      "angle": "Build your own invoicing platform and avoid monthly software fees.",
+      "ad_text": "www.lovable.dev/finance | Freelancer Invoicing Platform Template | Lovable | Build your own invoicing platform with dashboard, client management, and PDF generation. Stop paying monthly fees for software and own your tools.",
       "text_source": "machine_read",
       "ads_in_angle": 1,
-      "ad_url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12931402373632360449?region=anywhere",
-      "ad_image_url": "https://tpc.googlesyndication.com/archive/simgad/11310987482885934414",
+      "ad_url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11040526047857606657?region=anywhere",
+      "ad_image_url": "https://tpc.googlesyndication.com/archive/simgad/2207682584473780855",
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-11-27",
+      "days_running": 78,
+      "expected_cpa": null
+    },
+    {
+      "id": "item-2",
+      "source_ids": [
+        "CR01319537038503968769"
+      ],
+      "confidence": 0.48,
+      "action": "Write the brief for this angle and use the reason given here as its rationale. Add the expected CPA yourself: this tool has no cost data and does not estimate one.",
+      "why": "Lovable's ad on google was first seen on 2026-09-10 and last seen on 2026-11-27: 78 days, which is more than 11 weeks. That meets the eight-week bar (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do. The ad text was read from the ad's image by an AI model and can contain mistakes: open the ad link to check it.",
+      "angle_id": "lovable-b130f806",
+      "competitor": "Lovable",
+      "channel": "google",
+      "angle": "AI 3D model viewers for interactive visualization and AR/VR experiences.",
+      "ad_text": "www.lovable.dev/prototypes | 3D Model Viewers – AI-Powered Web-Based 3D Rendering |… | Build AI-driven 3D model viewers for interactive visualization, Ar/vr experiences, and real-time rendering.",
+      "text_source": "machine_read",
+      "ads_in_angle": 1,
+      "ad_url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01319537038503968769?region=anywhere",
+      "ad_image_url": "https://tpc.googlesyndication.com/archive/simgad/6224827614073126803",
       "first_seen": "2026-09-10",
       "last_seen": "2026-11-27",
       "days_running": 78,
@@ -26,28 +48,44 @@
   ],
   "skipped": [
     {
+      "id": "CR16814068202379149313",
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+    },
+    {
+      "id": "CR06970901460947042305",
+      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+    },
+    {
+      "id": "CR09666855593742172161",
+      "reason": "Listed as known: this angle (5 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 120 days."
+    },
+    {
+      "id": "CR04332848263305625601",
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+    },
+    {
       "id": "CR14541087396696424449",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR17841775948425330689",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR01282026752645791745",
-      "reason": "Listed as known: this angle (3 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 120 days."
+      "reason": "Listed as known: this angle (2 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 78 days."
     },
     {
       "id": "CR15565458399830212609",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR13072175046359777281",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR07849026525549559809",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR06302666672096411649",
@@ -55,15 +93,15 @@
     },
     {
       "id": "CR00986167311985541121",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR15109948324628660225",
-      "reason": "Listed as known: this angle (5 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR06926978170440646657",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR15132536691509690369",
@@ -75,51 +113,55 @@
     },
     {
       "id": "CR12272201172315537409",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR07201286083684859905",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR16360227185828560897",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+    },
+    {
+      "id": "CR12931402373632360449",
+      "reason": "Already reported: this ad was reported in the run of 2026-11-27T10:54:16Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR02808130646977806337",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR05144683015955283969",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR16397696343079911425",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR01441241980582494209",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR12971310247674118145",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR14763857901411893249",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR11981705802210607105",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR12379320096219201537",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 104 days."
     },
     {
       "id": "CR11142438784203751425",
-      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR11634341491693846529",
@@ -127,7 +169,7 @@
     },
     {
       "id": "CR01437510787873636353",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 104 days."
     },
     {
       "id": "CR14378374347393859585",
@@ -135,19 +177,19 @@
     },
     {
       "id": "CR12825510607784509441",
-      "reason": "Listed as known: this angle (3 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 120 days."
+      "reason": "Listed as known: this angle (2 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 78 days."
     },
     {
       "id": "CR12822086728575614977",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR08459341137792991233",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR03434408724947533825",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR07166793201330683905",
@@ -155,11 +197,11 @@
     },
     {
       "id": "CR01746609344964722689",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR07782310255920152577",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR07655721283191046145",
@@ -167,23 +209,23 @@
     },
     {
       "id": "CR15717652799346966529",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR00946422165664694273",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR02148109209986662401",
-      "reason": "Listed as known: this angle (5 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR09483896858880245761",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR00509278332693512193",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this ad was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR16234229750355197953",
@@ -191,15 +233,15 @@
     },
     {
       "id": "CR17257672765675143169",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR10937316815503622145",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR08642664360759525377",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR04847652148734853121",
@@ -207,35 +249,35 @@
     },
     {
       "id": "CR14951881536587169793",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR17512337250854109185",
-      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR05890587306192011265",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR04981230270205132801",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR13465488050880512001",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR09468195832835604481",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR17275625591533469697",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR15772477472764854273",
-      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR17950496895130402817",
@@ -243,39 +285,39 @@
     },
     {
       "id": "CR09601541407596609537",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR16707300228843175937",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this ad was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 70 days."
     },
     {
       "id": "CR07214521076947091457",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR04360161781407023105",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 70 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR03039547161378291713",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR17814074852475142145",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR00204714436433281025",
-      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR15512592506377207809",
-      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR10900532104240562177",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR06840911423875317761",
@@ -283,7 +325,7 @@
     },
     {
       "id": "CR01816184894582161409",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR02095320660304723969",
@@ -291,31 +333,31 @@
     },
     {
       "id": "CR08964358648180506625",
-      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR01242176225007370241",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR09889804391140032513",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR00797184078037123073",
-      "reason": "Listed as known: this angle (3 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 120 days."
+      "reason": "Listed as known: this angle (5 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 120 days."
     },
     {
       "id": "CR15421542601316106241",
-      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR11141784471706009601",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR11344064477726244865",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR00563402754643460097",
@@ -323,7 +365,7 @@
     },
     {
       "id": "CR14746651643948826625",
-      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR08306573617840259073",
@@ -331,59 +373,59 @@
     },
     {
       "id": "CR05595828133073780737",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this ad was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 70 days."
     },
     {
       "id": "CR16033907081190834177",
-      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR06218741052627484673",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 70 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR09591937173527986177",
-      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR17266977382825197569",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR06686403651893723137",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR07194443994623901697",
-      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR05783391519553617921",
-      "reason": "Already reported: this angle (14 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
+      "reason": "Already reported: this angle (19 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 154 days."
     },
     {
       "id": "CR11636985542280740865",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR08117083062354837505",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 70 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR05962035873867366401",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR00029776913773887489",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR14269154531647422465",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (15 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR13584291003816214529",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR10262445477546950657",
@@ -391,39 +433,15 @@
     },
     {
       "id": "CR14918057157302681601",
-      "reason": "Already reported: this angle (12 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
+      "reason": "Already reported: this angle (27 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
     },
     {
       "id": "CR14984485251806396417",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
-    },
-    {
-      "id": "CR02547095144750907393",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
-    },
-    {
-      "id": "CR16823356979689816065",
-      "reason": "Listed as known: this ad was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 70 days."
-    },
-    {
-      "id": "CR00489583880416788481",
-      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
-    },
-    {
-      "id": "CR17230286954684219393",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
-    },
-    {
-      "id": "CR13096817404040708097",
-      "reason": "Listed as known: this ad was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 65 days."
-    },
-    {
-      "id": "CR13851548470546006017",
-      "reason": "Already reported: this angle (10 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 120 days."
+      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 78 days."
     },
     {
       "id": "CR16656132805977178113",
-      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR04007217449379299329",
@@ -431,11 +449,11 @@
     },
     {
       "id": "CR00165943285615951873",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR07450571208224931841",
-      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR03282508994547023873",
@@ -443,7 +461,7 @@
     },
     {
       "id": "CR17082644911263580161",
-      "reason": "Listed as known: this angle (3 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR16399146152240349185",
@@ -451,15 +469,15 @@
     },
     {
       "id": "CR17294938616354570241",
-      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR11234782367774146561",
-      "reason": "Listed as known: this ad was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR08356445644210044929",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR01860847606658236417",
@@ -467,19 +485,19 @@
     },
     {
       "id": "CR00852859326778310657",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 93 days."
+      "reason": "Already reported: this ad was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR16278752377777946625",
-      "reason": "Listed as known: this angle (6 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Listed as known: this angle (2 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
     },
     {
       "id": "CR14645071612949299201",
-      "reason": "Listed as known: this angle (3 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR18038595504824123393",
-      "reason": "Already reported: this angle (2 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR18379922946748579841",
@@ -487,11 +505,11 @@
     },
     {
       "id": "CR18099332527142469633",
-      "reason": "Listed as known: this angle (6 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 93 days."
     },
     {
       "id": "CR12670517504498466817",
-      "reason": "Listed as known: this angle (6 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Listed as known: this angle (2 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
     },
     {
       "id": "CR16001868961624883201",
@@ -503,7 +521,7 @@
     },
     {
       "id": "CR04442988542083203073",
-      "reason": "Already reported: this angle (3 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR07951244823049011201",
@@ -511,7 +529,7 @@
     },
     {
       "id": "CR09125910269606756353",
-      "reason": "Listed as known: this angle (6 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR07230098785890729985",
@@ -519,15 +537,15 @@
     },
     {
       "id": "CR08072271916209012737",
-      "reason": "Listed as known: this angle (6 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR09914384901291900929",
-      "reason": "Listed as known: this angle (6 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (4 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR01941746923450925057",
-      "reason": "Listed as known: this angle (3 ads) was already past eight weeks when this competitor was first collected, in the run of 2026-11-27T09:17:13Z. It is not reported as new. It has now been seen for 56 days."
+      "reason": "Already reported: this angle (6 ads) was reported in the run of 2026-11-27T09:17:13Z and is not repeated. It has now been seen for 56 days."
     },
     {
       "id": "CR04146653115967340545",
@@ -719,18 +737,19 @@
     }
   ],
   "run": {
-    "started_at": "2026-11-27T10:54:16Z",
-    "cost_usd": 0.040155,
+    "started_at": "2026-11-27T11:34:39Z",
+    "cost_usd": 0.039626,
     "errors": [
       "collect: Google Ads Transparency Center, Lovable (lovable.dev): the source reports between 1000 and 2000 matching ads; only the first 100, in the source's order, were collected",
       "collect: Google Ads Transparency Center, v0: no ads were found under its own landing domains (v0.app, v0.dev), so this run does not cover it",
+      "signal CR00509278332693512193: its angle statement made a claim about results or cost and was withheld",
       "signal CR09123163689560571905: ad was placed by another advertiser, not by the competitor's own company; skipped",
       "ads: 14 ad(s) had no text that could be read; each is in skipped with its reason"
     ],
     "collection": {
       "mode": "live",
       "source": "Google Ads Transparency Center",
-      "collected_at": "2026-11-27T10:54:16Z",
+      "collected_at": "2026-11-27T11:34:39Z",
       "asked_about_day": "2026-10-02",
       "requests": 5,
       "answers": 5,
@@ -793,22 +812,22 @@
       "failed": 0,
       "missing": 0,
       "ads_read": 159,
-      "angles_found": 37,
-      "cost_usd": 0.040155,
+      "angles_found": 36,
+      "cost_usd": 0.039626,
       "prompt_version": "2026-11-26.1",
       "prices_as_of": "2026-11-26",
       "note": "162 model call(s) were made in this run. cost_usd is their metered cost, from the token counts each answer reported."
     },
     "memory": {
       "outcome": "new_items",
-      "new_items": 1,
-      "already_reported": 19,
-      "already_known": 12,
+      "new_items": 2,
+      "already_reported": 21,
+      "already_known": 8,
       "listed_as_known": 0,
       "left_for_later": 0,
-      "angles_before": 27,
-      "angles_after": 28,
-      "text": "1 new item in this run. 19 angles past the bar were already reported by an earlier run and are not repeated. 12 angles past the bar were listed as known by an earlier run and are not reported as new."
+      "angles_before": 28,
+      "angles_after": 30,
+      "text": "2 new items in this run. 21 angles past the bar were already reported by an earlier run and are not repeated. 8 angles past the bar were listed as known by an earlier run and are not reported as new."
     },
     "health": {
       "status": "ok",
