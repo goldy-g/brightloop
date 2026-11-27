@@ -219,6 +219,9 @@ export function page(parts: {
 <meta http-equiv="Content-Security-Policy" content="${policy}">
 <meta name="referrer" content="no-referrer">
 <title>${esc(parts.title)} · Brightloop ad angles</title>
+<link rel="icon" href="${esc(ctx.root)}icon-32.png" sizes="32x32">
+<link rel="icon" href="${esc(ctx.root)}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${esc(ctx.root)}apple-touch-icon.png">
 <link rel="stylesheet" href="${esc(ctx.root)}style.css">
 ${scripts.map((s) => `<script defer src="${esc(ctx.root + s)}"></script>`).join("\n")}
 </head>

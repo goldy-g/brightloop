@@ -19,7 +19,7 @@ import {
 } from "./view.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ASSETS = ["style.css", "page.js", "try.js"];
+const ASSETS = ["style.css", "page.js", "try.js", "icon.svg", "icon-32.png", "apple-touch-icon.png"];
 
 export async function buildSite(options: { stateDir: string; outDir: string; now: Date }): Promise<{
   files: string[];

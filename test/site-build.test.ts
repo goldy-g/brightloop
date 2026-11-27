@@ -29,6 +29,7 @@ describe("the built site", () => {
     const built = await buildSite({ stateDir: empty, outDir: out, now: NOW });
     expect(built).toMatchObject({ hasResult: false, runs: 0, errors: [] });
     expect([...built.files].sort()).toEqual([
+      "apple-touch-icon.png",
       "engine.js",
       "examples/failed-run.html",
       "examples/index.html",
@@ -36,6 +37,8 @@ describe("the built site", () => {
       "examples/out-of-date.html",
       "examples/source-unavailable.html",
       "files.html",
+      "icon-32.png",
+      "icon.svg",
       "index.html",
       "latest-result.json",
       "log.html",
@@ -62,6 +65,18 @@ describe("the built site", () => {
       }
       expect(html, file).not.toMatch(/<form|<iframe|<object|<embed|\sstyle=|\son[a-z]+=/i);
     }
+  });
+
+  it("gives every page the site's own tab icon, with fallbacks for browsers without SVG icons", () => {
+    for (const file of htmlFiles()) {
+      const root = file.startsWith("examples/") ? "../" : "";
+      const html = read(file);
+      expect(html, file).toContain(`<link rel="icon" href="${root}icon.svg" type="image/svg+xml">`);
+      expect(html, file).toContain(`<link rel="icon" href="${root}icon-32.png" sizes="32x32">`);
+      expect(html, file).toContain(`<link rel="apple-touch-icon" href="${root}apple-touch-icon.png">`);
+    }
+    // The icon is a plain drawing: no script, no link, nothing loaded from elsewhere.
+    expect(read("icon.svg")).not.toMatch(/<script|href|url\((?!#)|on[a-z]+=/i);
   });
 
   it("holds no secret and has no way to send or change anything", () => {
