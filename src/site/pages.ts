@@ -14,56 +14,66 @@ export interface PageContext {
 }
 
 const NOT_RECORDED = "Not recorded";
-const OUTCOME_WORDS: Record<string, string> = {
-  new_items: "New items",
-  nothing_new: "Nothing new",
-  incomplete: "Incomplete: could not check everything",
-  failed: "Failed",
+const OUTCOME: Record<string, [words: string, tone: string]> = {
+  new_items: ["New angles", "ok"],
+  nothing_new: ["Nothing new", ""],
+  incomplete: ["Incomplete", "warn"],
+  failed: ["Failed", "bad"],
 };
+const TRIGGER_WORDS: Record<string, string> = { schedule: "Schedule", manual: "By hand" };
 
-const TRIGGER_WORDS: Record<string, string> = {
-  schedule: "On its own, by the daily schedule",
-  manual: "By hand",
-};
+/** A notice: what is wrong, and what the reader can do about it. */
+export function notice(tone: string, title: string, body: string, todo = "", attrs = ""): string {
+  return `
+<div class="notice ${tone}"${attrs}>
+  <h2>${title}</h2>
+  ${body}
+  ${todo ? `<p class="todo"><span class="label">What to do</span>${todo}</p>` : ""}
+</div>`;
+}
 
 export function renderLogPage(log: PageLogLine[], ctx: PageContext): string {
   const rows = log
     .map((line) => {
-      const available = httpsLink(line.available_at);
       const runPage = httpsLink(line.run_url);
+      const [words, tone] = OUTCOME[line.outcome ?? ""] ?? [NOT_RECORDED, ""];
+      const explain = line.outcome === "failed" || line.outcome === "incomplete" || line.problems.length > 0;
       return `
-<tr class="${esc(line.outcome ?? "unknown")}">
-  <td class="nowrap"><time datetime="${esc(line.started_at)}">${esc(whenShort(line.started_at))}</time></td>
-  <td>${esc(TRIGGER_WORDS[line.trigger ?? ""] ?? NOT_RECORDED)}${runPage ? `<br><a href="${esc(runPage)}" rel="noopener noreferrer nofollow">the run's own record</a>` : ""}</td>
-  <td><strong>${esc(OUTCOME_WORDS[line.outcome ?? ""] ?? NOT_RECORDED)}</strong><br>${esc(line.summary)}${line.problems.length > 0 ? `<ul>${line.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</td>
-  <td>${esc(line.items ?? "")}</td>
-  <td>${line.cost_usd === undefined ? "" : `$${esc(line.cost_usd.toFixed(4))}`}</td>
-  <td>${available ? `<a href="${esc(available)}" rel="noopener noreferrer nofollow">${esc(available)}</a>` : esc(line.available_at ?? "not recorded")}${line.recording ? `<br><span class="tag">answers kept in ${esc(line.recording)}</span>` : ""}</td>
+<tr>
+  <td data-label="Started"><time datetime="${esc(line.started_at)}">${esc(whenShort(line.started_at))}</time></td>
+  <td data-label="How">${esc(TRIGGER_WORDS[line.trigger ?? ""] ?? NOT_RECORDED)}</td>
+  <td data-label="Outcome"><div><span class="chip ${tone}">${esc(words)}</span>${explain ? `<p class="small">${esc(line.summary)}</p>${line.problems.length > 0 ? `<ul class="small problems">${line.problems.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}` : ""}</div></td>
+  <td data-label="Angles" class="num">${esc(line.items ?? "–")}</td>
+  <td data-label="Cost" class="num">${line.cost_usd === undefined ? "–" : `$${esc(line.cost_usd.toFixed(4))}`}</td>
+  <td data-label="Run">${runPage ? `<a href="${esc(runPage)}" rel="noopener noreferrer nofollow">Open</a>` : "–"}</td>
 </tr>`;
     })
     .join("");
 
   const body =
     log.length === 0
-      ? `<section class="empty"><h2>No run has been recorded yet</h2><p>A line is added here by every live run: when it started, whether it started on its own or by hand, how it ended, and where its result was made available.</p></section>`
+      ? notice(
+          "quiet",
+          "No run has been recorded yet",
+          "<p>Every live run adds a line here: when it started, how, and how it ended.</p>",
+        )
       : `
-<p>${esc(plural(log.length, "run"))}, newest first. Times are Israel time.</p>
-<div class="scroll"><table class="log">
-  <thead><tr><th>Started</th><th>Started how</th><th>Outcome</th><th>Items</th><th>Model cost</th><th>Result made available at</th></tr></thead>
-  <tbody>${rows}</tbody>
-</table></div>`;
+<div class="card">
+  <table>
+    <thead><tr><th>Started</th><th>How</th><th>Outcome</th><th>Angles</th><th>Model cost</th><th>Run</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>
+</div>`;
 
   return page({
     ctx,
     title: "Run log",
+    lede:
+      log.length === 0
+        ? "Every live run, newest first."
+        : `${plural(log.length, "run")}, newest first. Israel time. Only live runs are logged, never a replay, a file run or a test.`,
     current: "log",
-    attrs: "",
-    body: `
-<section aria-label="Run log">
-  <h2>Run log</h2>
-  ${body}
-  <p class="tag">Only a live run writes to this log. A replay, a file run and a test never do. "On its own" means the run was started by the schedule, with nobody starting it.</p>
-</section>`,
+    body,
   });
 }
 
@@ -71,26 +81,24 @@ export function renderTryPage(ctx: PageContext): string {
   return page({
     ctx,
     title: "Run your own file",
+    lede: "Choose a cases.json file and get result.json back. This is the same engine as the command line, built for the browser.",
     current: "try",
-    attrs: "",
     scripts: ["engine.js", "try.js"],
     body: `
-<section aria-label="Run your own file">
-  <h2>Run your own cases file</h2>
-  <p>Choose a <code>cases.json</code> file and get a <code>result.json</code> back. This is the same engine as the command <code>run --input cases.json --output result.json</code>: the same code, built for the browser. It makes the same decisions.</p>
-  <p><strong>Your file stays on your computer.</strong> It is read by this page in your browser. Nothing is sent anywhere, no model is called and no key is used.</p>
-
-  <p><label for="cases">Cases file</label><br><input type="file" id="cases" accept=".json,application/json"></p>
-  <noscript><p class="banner warn">This page needs scripts to run the engine in your browser. Without them, use the command line: it gives the same result.</p></noscript>
-
-  <div id="outcome" hidden>
-    <h3>Result</h3>
-    <p id="counts"></p>
-    <p><a id="download" download="result.json" href="#">Download result.json</a></p>
-    <details class="block"><summary>Notes in <code>run.errors</code></summary><ul id="errors"></ul></details>
-  </div>
-  <p id="problem" class="banner bad" hidden></p>
-</section>`,
+<div class="card">
+  <p><strong>Your file stays on your computer.</strong> This page reads it in your browser. Nothing is sent anywhere, no model is called and no key is used.</p>
+  <p class="small">The command: <code>run --input cases.json --output result.json</code></p>
+  <p><label class="label" for="cases">Cases file</label></p>
+  <p><input type="file" id="cases" accept=".json,application/json"></p>
+</div>
+<noscript>${notice("warn", "This page needs scripts", "<p>It runs the engine in your browser. Without scripts, use the command line: it gives the same result.</p>")}</noscript>
+<div id="outcome" class="card" hidden>
+  <h2>Result</h2>
+  <p id="counts"></p>
+  <a id="download" class="btn" download="result.json" href="#">Download result.json</a>
+  <div class="folds"><details class="fold"><summary>Notes in run.errors</summary><div class="body"><ul id="errors" class="small"></ul></div></details></div>
+</div>
+<p id="problem" class="notice bad" hidden></p>`,
   });
 }
 
@@ -101,24 +109,21 @@ export function renderExamplesPage(
   return page({
     ctx,
     title: "When things go wrong",
+    lede: "Controlled examples, not real runs. Each is made by the real engine and the same page code from a prepared input, so you can see what the page says in each case.",
     current: "examples",
-    attrs: "",
     body: `
-<section aria-label="Controlled examples">
-  <h2>How this page looks when things go wrong</h2>
-  <p>These are <strong>controlled examples, not real runs</strong>. Each one is made by the same engine and the same page code as the real result page, from a prepared input, so you can see what the recipient sees in each case and what the page tells him to do.</p>
-  <ul class="reasons">
-    ${examples.map((e) => `<li><p><a href="${esc(e.file)}">${esc(e.title)}</a></p><p class="tag">${esc(e.shows)}</p></li>`).join("\n")}
-  </ul>
-</section>`,
+<ul class="reasons examples">
+  ${examples.map((e) => `<li class="card"><a class="title" href="${esc(e.file)}">${esc(e.title)}</a><p class="small">${esc(e.shows)}</p></li>`).join("\n")}
+</ul>`,
   });
 }
 
 export function page(parts: {
   ctx: PageContext;
   title: string;
+  lede?: string;
   current: "result" | "log" | "try" | "examples";
-  attrs: string;
+  attrs?: string;
   body: string;
   scripts?: string[];
 }): string {
@@ -129,7 +134,7 @@ export function page(parts: {
   // No inline script and no outside script can run: the policy allows only this site's own files.
   const policy = `default-src 'none'; img-src 'self' https://${AD_IMAGE_HOST}; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'`;
   return `<!doctype html>
-<html lang="en"${parts.attrs}>
+<html lang="en"${parts.attrs ?? ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -141,29 +146,34 @@ ${scripts.map((s) => `<script defer src="${esc(ctx.root + s)}"></script>`).join(
 </head>
 <body>
 <header class="top">
-  <p class="eyebrow">Brightloop · for Daniel, paid ads</p>
-  <h1>Competitor ad angles that have lasted eight weeks</h1>
-  <nav aria-label="Pages">
-    ${link("result", "index.html", "Latest result")}
-    ${link("log", "log.html", "Run log")}
-    ${link("try", "try.html", "Run your own file")}
-    ${link("examples", "examples/index.html", "When things go wrong")}
-  </nav>
+  <div class="wrap">
+    <p class="brand">Brightloop · for Daniel, paid ads</p>
+    <nav aria-label="Pages">
+      ${link("result", "index.html", "Angles")}
+      ${link("log", "log.html", "Run log")}
+      ${link("try", "try.html", "Run a file")}
+      ${link("examples", "examples/index.html", "Examples")}
+    </nav>
+  </div>
 </header>
-<main>
+<main class="wrap">
+<div class="intro">
+  <h1>${esc(parts.title)}</h1>
+  ${parts.lede ? `<p>${esc(parts.lede)}</p>` : ""}
+</div>
 ${parts.body}
 </main>
-<footer>
-  <p>The latest result as a file: <a href="${esc(ctx.root)}latest-result.json">latest-result.json</a>. The run log as a file: <a href="${esc(ctx.root)}run-log.jsonl">run-log.jsonl</a>.</p>
-  <p>This page is made of plain files. It has no login, stores nothing about you and cannot change anything.</p>
+<footer class="wrap">
+  <p>As files: <a href="${esc(ctx.root)}latest-result.json">latest-result.json</a> · <a href="${esc(ctx.root)}run-log.jsonl">run-log.jsonl</a></p>
+  <p>Plain files: no login, nothing stored about you, nothing it can change.</p>
 </footer>
 </body>
 </html>
 `;
 }
 
-/** A time for a table cell: short, in Israel time. */
-function whenShort(iso: string): string {
+/** A time, short, in Israel time. */
+export function whenShort(iso: string): string {
   const t = DateTime.fromISO(iso, { zone: "utc" }).setZone(TIMEZONE);
   return t.isValid ? t.toFormat("ccc d LLL yyyy, HH:mm") : iso;
 }
@@ -172,4 +182,10 @@ function whenShort(iso: string): string {
 export function when(iso: string): string {
   const t = DateTime.fromISO(iso, { zone: "utc" }).setZone(TIMEZONE);
   return t.isValid ? `${t.toFormat("cccc d LLLL yyyy, HH:mm")} Israel time` : iso;
+}
+
+/** A calendar day from the data, as "10 Sep 2026". Anything else is shown as it is. */
+export function day(value: string): string {
+  const t = DateTime.fromISO(value, { zone: "utc" });
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && t.isValid ? t.toFormat("d LLL yyyy") : value;
 }

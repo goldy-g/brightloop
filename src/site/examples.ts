@@ -105,18 +105,18 @@ export async function buildExamples(now: Date): Promise<Example[]> {
   return [
     {
       file: "nothing-new.html",
-      title: "nothing new in this run",
+      title: "Nothing new in this run",
       shows:
-        "It shows the page after a run in which no angle crossed the eight-week bar since the run before. The angle that was reported earlier is not shown again as new.",
+        "No angle reached eight weeks since the run before. The angle reported earlier is not shown again as new.",
       madeFrom: `${PREPARED} The engine ran on it twice. The second run was given the memory of the first.`,
       result: shownAsLive(second, secondRunAt),
       log: [logLine(secondRunAt, "nothing_new", second.summary.text, 0), firstLine],
     },
     {
       file: "source-unavailable.html",
-      title: "the source cannot be reached",
+      title: "The source cannot be reached",
       shows:
-        "It shows the page after a run in which no question to the source got an answer. The page does not say that nothing is new. It says the run does not know.",
+        "No question to the source got an answer. The page does not say nothing is new: it says the run does not know.",
       madeFrom:
         "Made by the real collector, with a connection that was set to fail every time and with no model. The competitors named are the real list; no data about them was collected.",
       result: unreachable.result,
@@ -129,9 +129,9 @@ export async function buildExamples(now: Date): Promise<Example[]> {
     },
     {
       file: "failed-run.html",
-      title: "the latest run failed",
+      title: "The latest run failed",
       shows:
-        "It shows the page when the newest run did not finish. The page says so first, then shows the last result that did finish, with its date.",
+        "The newest run did not finish. The page says so first, then shows the last result that did, with its date.",
       madeFrom: `${PREPARED} The older result is from the engine. The failed run is one prepared line in a prepared run log.`,
       result: shownAsLive(first, firstRunAt),
       log: [
@@ -145,9 +145,8 @@ export async function buildExamples(now: Date): Promise<Example[]> {
     },
     {
       file: "out-of-date.html",
-      title: "the result is out of date",
-      shows:
-        "It shows the page when no run has finished for nine days. The notice about the age of the result is added by the page in your browser, from your own clock.",
+      title: "The result is out of date",
+      shows: "No run has finished for nine days. Your browser adds the notice, from your own clock.",
       madeFrom: `${PREPARED} It is shown as if it had been collected nine days before this site was built.`,
       result: shownAsLive(first, longAgo),
       log: [logLine(longAgo, "new_items", first.summary.text, 1)],

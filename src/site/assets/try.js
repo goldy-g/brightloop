@@ -36,8 +36,8 @@
     }
     const result = JSON.parse(resultText);
 
-    // The same line the command prints.
-    counts.textContent = `${result.items.length} item(s), ${result.skipped.length} skipped, ${result.run.errors.length} line(s) in run.errors.`;
+    const count = (n, one) => `${n} ${n === 1 ? one : `${one}s`}`;
+    counts.textContent = `${count(result.items.length, "angle")} worth a brief · ${result.skipped.length} left out · ${count(result.run.errors.length, "note")} in run.errors`;
     errors.replaceChildren(
       ...result.run.errors.map((line) => {
         const li = document.createElement("li");

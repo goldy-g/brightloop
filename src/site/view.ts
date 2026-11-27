@@ -41,7 +41,15 @@ const ResultFile = z.object({
   run: z.object({
     started_at: ISO_TIME,
     errors: z.array(text()),
-    memory: z.object({ text: text() }).optional(),
+    memory: z
+      .object({
+        text: text(),
+        already_reported: z.number().optional(),
+        already_known: z.number().optional(),
+        listed_as_known: z.number().optional(),
+        left_for_later: z.number().optional(),
+      })
+      .optional(),
     health: z.object({ status: z.enum(["ok", "incomplete"]), problems: z.array(text()) }).optional(),
     collection: z
       .object({

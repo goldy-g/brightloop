@@ -40,21 +40,19 @@ describe("the run log page", () => {
   const html = renderLogPage(log, ROOT);
   const text = textOf(html);
 
-  it("shows when each run started, how it started, its outcome and where the result was made available", () => {
+  it("shows when each run started, how it started, its outcome, angles, cost and a link to the run", () => {
     expect(text).toContain("4 runs, newest first.");
+    expect(text).toContain("Only live runs are logged, never a replay, a file run or a test.");
+    expect(text).toContain("Wed 25 Nov 2026, 05:00 Schedule New angles 1 $0.0211 Open");
+    expect(text).toContain("Thu 26 Nov 2026, 14:34 By hand Nothing new 0");
     expect(text).toContain(
-      "Wed 25 Nov 2026, 05:00 On its own, by the daily schedule the run's own record New items 1 new item in this run. 1 $0.0211 https://example.test/site/",
+      "Incomplete This run could not check everything. 5 of 5 questions to the source got no usable answer. 0",
     );
-    expect(text).toContain("Thu 26 Nov 2026, 14:34 By hand");
-    expect(text).toContain("Nothing new Nothing new in this run.");
     expect(text).toContain(
-      "Incomplete: could not check everything This run could not check everything. 5 of 5 questions to the source got no usable answer.",
+      "Failed The run stopped before it could finish (Error). No result was written. – – –",
     );
-    expect(text).toContain("Failed The run stopped before it could finish (Error). No result was written.");
+    expect(html).toContain('<span class="chip bad">Failed</span>');
     expect(html).toContain('<a href="https://example.test/runs/1"');
-    expect(text).toContain(
-      '"On its own" means the run was started by the schedule, with nobody starting it.',
-    );
   });
 
   it("says so when no run has been recorded", () => {

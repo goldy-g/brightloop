@@ -4,10 +4,10 @@
 
 | Page | What it shows |
 |---|---|
-| Latest result | Each item with the ad's image, its own words, the dates, the reason and the next step. Then what the run looked at, what was skipped and why, and the notes of the run. |
-| Run log | Every live run, newest first: when it started, how it was started, how it ended, and where its result was published. |
-| Run your own file | Runs a cases file in the browser, with the same engine as the command line, and offers the result as a file. The file is not sent anywhere. |
-| When things go wrong | Controlled examples of the states below. |
+| Angles | One status line (new angles, when the data was collected; earlier counts behind "Details"). Then one card per angle: competitor and channel, the angle, how long it has run, first and last seen, number of ads, the ad's image and the next step with a Copy button for the rationale. The rationale, the ad's own words, the confidence and the ad ids are folded under short labels. Then, folded: what was left out and why (grouped by reason), what the run checked, and its notes. |
+| Run log | Every live run, newest first: when it started, by schedule or by hand, the outcome, the number of angles, the model cost and a link to the run. |
+| Run a file | Runs a cases file in the browser, with the same engine as the command line, and offers the result as a file. The file is not sent anywhere. |
+| Examples | Controlled examples of the states below. |
 
 ## What the recipient sees when things are wrong
 
@@ -17,9 +17,13 @@
 | The run could not check everything | That the run does not know whether anything is new, what was missing, and what to do. It is never shown as "nothing new". |
 | The latest run failed | That first. Then the last result that did finish, with its date. |
 | The result is old | A notice, once the result is more than 26 hours old, to check each ad's link before using it. |
-| A replay | A banner saying the page was made from recorded answers. |
+| A replay | A notice saying the page was made from recorded answers. |
 
 The controlled examples are not real runs, and each says so at the top. Each is made by the real engine or the real collector from a prepared input. None of them touches the state or the recordings.
+
+Each card says once, in a small "Read by AI" tag that opens to the full note, which words an AI model wrote or read. The Copy button appears only when scripts run; if the clipboard is refused it opens and selects the rationale instead.
+
+The colours follow the system setting: a dark theme (near-black ground, warm off-white text, one soft gold accent) and a warm light counterpart. Status colours (orange, red, blue, violet, green) are kept apart from the gold.
 
 ## What the pages cannot do
 

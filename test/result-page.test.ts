@@ -11,25 +11,22 @@ import { item, logLine, ROOT, result, textOf } from "./page-helpers.ts";
 // ── what Daniel sees ────────────────────────────────────────────────────────
 
 describe("the result page", () => {
-  const html = renderResultPage(
-    result({ items: [item()], summary: "1 new item in this run." }),
-    [logLine()],
-    ROOT,
-  );
+  const html = renderResultPage(result({ items: [item()] }), [logLine()], ROOT);
   const text = textOf(html);
 
-  it("shows each item with its angle, dates, length, reason, next step, link and image", () => {
+  it("shows each angle with its facts, reason, next step, link and image", () => {
     for (const piece of [
-      "Lovable · google",
+      "1 new angle",
+      "Lovable google",
       "Build an app without code.",
-      "Build an app in a weekend",
-      "First seen 2026-08-02",
-      "Last seen 2026-10-19",
-      "Seen for 78 days",
-      "Ads in this angle 2",
-      "Lovable has run this angle for 78 days.",
-      "Write the brief for this angle.",
-      "Built from: CR1 CR2",
+      "Running 78 days over 11 weeks",
+      "First seen 2 Aug 2026",
+      "Last seen 19 Oct 2026",
+      "Ads 2",
+      "Next step Write the brief for this angle.",
+      "Why this is a case the rationale Lovable has run this angle for 78 days.",
+      "The ad's own words Build an app in a weekend",
+      "All ads in this angle 2 CR1 CR2",
     ]) {
       expect(text, piece).toContain(piece);
     }
@@ -39,20 +36,33 @@ describe("the result page", () => {
     expect(html).toContain('<img src="https://tpc.googlesyndication.com/archive/simgad/123"');
   });
 
-  it("explains the confidence number in plain words, next to the number", () => {
-    expect(text).toContain(
-      "Confidence: 0.48 of 1. This is how far the evidence can be trusted. It says nothing about how the ad will do.",
-    );
-    expect(text).toContain("It is not a score of the ad");
+  it("keeps every long text closed under a short label", () => {
+    expect(html).not.toMatch(/<details[^>]*\sopen/);
+    expect(html.match(/<details class="fold">/g)?.length).toBe(4);
   });
 
-  it("says which words were written or read by a model", () => {
-    expect(text).toContain("This sentence was written by an AI model from the ad. It can be wrong.");
-    expect(text).toContain("Read from the ad's image by an AI model. It can contain mistakes");
+  it("offers the rationale to copy, with a button that appears only when the script runs", () => {
+    expect(html).toContain('<p id="why-1">Lovable has run this angle for 78 days.</p>');
+    expect(html).toContain(
+      '<button type="button" class="btn" data-copy="why-1" aria-live="polite" hidden>Copy the rationale</button>',
+    );
+  });
+
+  it("explains the confidence number in plain words, next to the number", () => {
+    expect(text).toContain(
+      "How far to trust this 0.48 Confidence 0.48 of 1. How far the evidence can be trusted, from where it was found. It is not a score of the ad and says nothing about how the ad will do.",
+    );
+  });
+
+  it("says once per angle which words were written or read by a model", () => {
+    expect(text).toContain(
+      "Read by AI · check the ad The angle line was written by an AI model, and the ad's words were read from its image by one. Either can be wrong.",
+    );
+    expect(text.split("AI model").length - 1).toBe(1);
     const fromInput = textOf(
       renderResultPage(result({ items: [item({ text_source: "input", angle: null })] }), [], ROOT),
     );
-    expect(fromInput).not.toContain("AI model");
+    expect(fromInput).not.toContain("Read by AI");
     expect(fromInput).toContain("Angle not named");
   });
 
@@ -63,31 +73,36 @@ describe("the result page", () => {
           { id: "a", reason: "Too new to make a case." },
           { id: "b", reason: "Too new to make a case." },
           { id: "c", reason: "Outside the chosen problem." },
+          { id: "d", reason: "Already reported: this angle was reported before." },
+          { id: "e", reason: "Already reported: this ad was reported before." },
         ],
       }),
       [],
       ROOT,
     );
-    expect(page).toContain("<summary>3 signals did not become an item. Show why.</summary>");
     expect(page).not.toMatch(/<details[^>]*\sopen/);
     const words = textOf(page);
-    expect(words).toContain("Too new to make a case. 2 signals a b");
-    expect(words).toContain("Outside the chosen problem. 1 signal c");
+    expect(words).toContain("Left out, and why 5");
+    expect(words).toContain("Too new to make a case. 2 a b");
+    expect(words).toContain("Outside the chosen problem. 1 c");
+    expect(words).toContain(
+      "Already reported 2 This angle was reported before. d This ad was reported before. e",
+    );
+  });
+
+  it("puts the counts of earlier angles behind one details control, in plain words", () => {
+    const view = result({ items: [item()], summary: "x" });
+    view.run.memory = { text: "x", already_reported: 19, already_known: 10, listed_as_known: 2 };
+    const page = textOf(renderResultPage(view, [], ROOT));
+    expect(page).toContain(
+      "Details 19 angles reported in an earlier run, not repeated 12 angles already running when the competitor was first checked, not shown as new",
+    );
+    expect(page).not.toContain("past the bar");
   });
 
   it("says plainly when nothing is new", () => {
-    const page = textOf(
-      renderResultPage(
-        result({
-          summary: "Nothing new in this run: no angle crossed the eight-week bar since it was last reported.",
-        }),
-        [],
-        ROOT,
-      ),
-    );
-    expect(page).toContain(
-      "Nothing new in this run: no angle crossed the eight-week bar since it was last reported.",
-    );
+    const page = textOf(renderResultPage(result(), [], ROOT));
+    expect(page).toContain("Nothing new Collected");
     expect(page).toContain("Nothing to act on");
     expect(page).toContain("There is nothing to do until a later run reports one.");
   });
@@ -127,8 +142,8 @@ describe("the result page", () => {
     expect(page).toContain(
       "Lovable lovable.dev 100 1000 to 2000 0 Only part of what the source has was collected.",
     );
-    expect(page).toContain("v0 v0.app 0 0 The source has no ads for this address.");
-    expect(page).toContain("Bolt bolt.new none 0 No usable answer from the source.");
+    expect(page).toContain("v0 v0.app 0 – 0 The source has no ads for this address.");
+    expect(page).toContain("Bolt bolt.new none – 0 No usable answer from the source.");
   });
 });
 
@@ -147,25 +162,29 @@ describe("when things are wrong, the page says so and says what he can safely do
       health: { status: "incomplete", problems: ["5 of 5 questions to the source got no usable answer."] },
     });
     const page = textOf(renderResultPage(view, [], ROOT));
-    expect(page).toContain("This run could not check everything, so it cannot say whether anything is new.");
-    expect(page).not.toContain("Nothing new in this run");
+    expect(page).toContain("Could not check everything");
+    expect(page).toContain(
+      "This run could not check everything So it cannot say whether anything is new. No angle here does not mean nothing changed.",
+    );
+    expect(page).not.toContain("Nothing new");
     expect(page).toContain("5 of 5 questions to the source got no usable answer.");
-    expect(page).toContain('So "no item" does not mean "nothing changed". It means the run does not know.');
-    expect(page).toContain("What you can do: wait for the next run");
-    expect(page).toContain('Do not read this page as "all clear".');
+    expect(page).toContain("What to do Wait for the next run");
+    expect(page).toContain("Do not read this page as all clear.");
   });
 
   it("an incomplete run that still found items says both", () => {
     const view = result({
       items: [item()],
-      summary: "1 new item in this run.",
       health: {
         status: "incomplete",
         problems: ["The model could not be used, so ad images were not read."],
       },
     });
     const page = textOf(renderResultPage(view, [], ROOT));
-    expect(page).toContain("1 new item in this run. This run could not check everything.");
+    expect(page).toContain("1 new angle");
+    expect(page).toContain(
+      "This run could not check everything The angles below are real, but there may be more.",
+    );
   });
 
   it("a failed run is announced first, with the date of the older result shown under it", () => {
@@ -177,17 +196,17 @@ describe("when things are wrong, the page says so and says what he can safely do
       }),
       logLine(),
     ];
-    const html = renderResultPage(result({ items: [item()], summary: "1 new item in this run." }), log, ROOT);
+    const html = renderResultPage(result({ items: [item()] }), log, ROOT);
     const page = textOf(html);
     expect(page).toContain("The latest run failed");
     expect(page).toContain(
       "The run that started on Friday 27 November 2026, 14:00 Israel time did not finish.",
     );
     expect(page).toContain(
-      "The result below is from an earlier run, with data collected on Thursday 26 November 2026, 14:34 Israel time.",
+      "What follows is from an earlier run, with data collected on Thursday 26 November 2026, 14:34 Israel time.",
     );
-    expect(page).toContain("What you can do: nothing new can be concluded today.");
-    expect(html.indexOf("The latest run failed")).toBeLessThan(html.indexOf("1 new item in this run."));
+    expect(page).toContain("What to do Nothing new can be concluded today.");
+    expect(html.indexOf("The latest run failed")).toBeLessThan(html.indexOf("1 new angle"));
   });
 
   it("a failed run with no earlier result says there is nothing to show", () => {
@@ -219,12 +238,12 @@ describe("when things are wrong, the page says so and says what he can safely do
     expect(html).toContain(
       `data-collected-at="2026-11-26T12:34:08Z" data-mode="live" data-stale-after-hours="${STALE_AFTER_HOURS}"`,
     );
-    expect(html).toContain('<div id="stale" class="banner warn" hidden>');
+    expect(html).toContain('<div class="notice warn" id="stale" hidden>');
     const stale = textOf(html);
     expect(stale).toContain("This result is out of date");
-    expect(stale).toContain("What you can do: treat the items below as a starting point only.");
+    expect(stale).toContain("What to do Use the angles below as a starting point only.");
     // And the page says when the data was collected even with scripts off.
-    expect(stale).toContain("Data collected from the source on Thursday 26 November 2026, 14:34 Israel time");
+    expect(stale).toContain("Collected Thu 26 Nov 2026, 14:34 Israel time");
   });
 
   it("the script that tells the age shows the notice only for a live result that is too old", () => {
@@ -239,6 +258,7 @@ describe("when things are wrong, the page says so and says what he can safely do
         document: {
           documentElement: { dataset: { collectedAt, mode, staleAfterHours: String(STALE_AFTER_HOURS) } },
           getElementById: (id: string) => els[id] ?? null,
+          querySelectorAll: () => [],
         },
         Date: class extends Date {
           static override now() {
@@ -250,7 +270,7 @@ describe("when things are wrong, the page says so and says what he can safely do
       return els;
     };
     const fresh = run("2026-11-26T12:00:00Z", "live", "2026-11-26T15:00:00Z");
-    expect(fresh.age?.textContent).toBe("That was 3 hours ago.");
+    expect(fresh.age?.textContent).toBe(" · 3 hours ago");
     expect(fresh.stale?.hidden).toBe(true);
     const edge = run("2026-11-26T12:00:00Z", "live", "2026-11-27T13:59:00Z");
     expect(edge.stale?.hidden).toBe(true);
@@ -264,6 +284,54 @@ describe("when things are wrong, the page says so and says what he can safely do
     expect(run("2026-11-26T12:00:00Z", "replay", "2026-12-05T12:00:00Z").stale?.hidden).toBe(true);
     // A reader whose clock is behind gets no claim at all.
     expect(run("2026-11-26T12:00:00Z", "live", "2026-11-26T11:00:00Z").age?.textContent).toBe("");
+  });
+});
+
+describe("the Copy button", () => {
+  const script = readFileSync(join(REPO_ROOT, "src/site/assets/page.js"), "utf8");
+  const press = async (clipboard: unknown) => {
+    const fold = { open: false };
+    const source = { textContent: "The rationale.", closest: () => fold };
+    const button = {
+      hidden: true,
+      textContent: "Copy",
+      dataset: { copy: "why-1" },
+      click: () => {},
+      addEventListener(_: string, handler: () => void) {
+        this.click = handler;
+      },
+    };
+    const selected: unknown[] = [];
+    vm.runInNewContext(script, {
+      document: {
+        documentElement: { dataset: {} },
+        getElementById: (id: string) => (id === "why-1" ? source : null),
+        querySelectorAll: () => [button],
+      },
+      navigator: { clipboard },
+      window: { getSelection: () => ({ selectAllChildren: (el: unknown) => selected.push(el) }) },
+      setTimeout: () => 0,
+    });
+    expect(button.hidden).toBe(false);
+    button.click();
+    await new Promise((r) => setImmediate(r));
+    return { button, selected, source, fold };
+  };
+
+  it("copies the rationale inside the click", async () => {
+    const copied: string[] = [];
+    const { button } = await press({ writeText: async (t: string) => void copied.push(t) });
+    expect(copied).toEqual(["The rationale."]);
+    expect(button.textContent).toBe("Copied");
+  });
+
+  it("selects the text when the clipboard is refused or missing", async () => {
+    for (const clipboard of [undefined, { writeText: () => Promise.reject(new Error("denied")) }]) {
+      const { button, selected, source, fold } = await press(clipboard);
+      expect(fold.open).toBe(true);
+      expect(selected).toEqual([source]);
+      expect(button.textContent).toContain("Selected");
+    }
   });
 });
 
@@ -282,7 +350,7 @@ describe("a replay is labeled as a replay", () => {
         ROOT,
       ),
     );
-    expect(page).toContain("Replay This page was made from recorded answers, not from a live run.");
+    expect(page).toContain("Replay Made from recorded answers, not from a live run.");
     expect(page).toContain(
       "Replayed from answers recorded on 2026-11-26T12:34:08Z. No request was sent in this run.",
     );

@@ -273,8 +273,9 @@ describe("what a live run leaves for the pages", () => {
     // The newest run broke, so the page says so first and then shows the last good result.
     const index = readFileSync(join(out, "index.html"), "utf8");
     expect(index).toContain("The latest run failed");
-    expect(index).toContain("Nothing new in this run");
-    expect(index.indexOf("The latest run failed")).toBeLessThan(index.indexOf("Nothing new in this run"));
+    const nothingNew = '<p class="headline">Nothing new</p>';
+    expect(index).toContain(nothingNew);
+    expect(index.indexOf("The latest run failed")).toBeLessThan(index.indexOf(nothingNew));
     expect(readFileSync(join(out, "log.html"), "utf8")).toContain("6 runs, newest first.");
     expect(readFileSync(join(out, "run-log.jsonl"), "utf8")).toBe(
       readFileSync(join(state, "run-log.jsonl"), "utf8"),

@@ -98,25 +98,25 @@ describe("the built site", () => {
   it("labels every controlled example as not a real run, and shows what it is meant to show", () => {
     const expected: Record<string, string[]> = {
       "examples/nothing-new.html": [
-        "Nothing new in this run",
-        "Already reported: this ad was reported in the run of",
+        "Nothing to act on",
+        "Already reported 1 This ad was reported in the run of",
       ],
       "examples/source-unavailable.html": [
-        "This run could not check everything, so it cannot say whether anything is new.",
+        "This run could not check everything So it cannot say whether anything is new.",
         "5 of 5 questions to the source got no usable answer.",
         "It collected nothing from the source.",
       ],
-      "examples/failed-run.html": ["The latest run failed", "The result below is from an earlier run"],
+      "examples/failed-run.html": ["The latest run failed", "What follows is from an earlier run"],
       "examples/out-of-date.html": ["This result is out of date", "Example Competitor"],
     };
     for (const [file, pieces] of Object.entries(expected)) {
       const text = textOf(read(file));
-      expect(text, file).toContain("Controlled example:");
-      expect(text, file).toContain("This is not a real run.");
+      expect(text, file).toContain("Example:");
+      expect(text, file).toContain("Not a real run.");
       for (const piece of pieces) expect(text, `${file}: ${piece}`).toContain(piece);
     }
     const list = textOf(read("examples/index.html"));
-    expect(list).toContain("controlled examples, not real runs");
+    expect(list).toContain("Controlled examples, not real runs.");
     // The real result page never shows example data.
     expect(read("index.html")).not.toContain("Example Competitor");
   });
