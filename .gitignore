@@ -1,0 +1,24 @@
+# dependencies and tool output
+node_modules/
+coverage/
+*.tsbuildinfo
+
+# results of local runs (the fixtures under test/ are tracked)
+/result.json
+/result*.json
+/out/
+/site/
+/tmp/
+
+# secrets: never committed
+.env
+.env.*
+!.env.example
+
+# local tool settings
+.claude/
+
+# OS and editor noise
+.DS_Store
+.idea/
+.vscode/
