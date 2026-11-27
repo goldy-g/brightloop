@@ -1,0 +1,4 @@
+#!/bin/sh
+# The file run: ./run --input cases.json --output result.json
+# On Windows, or anywhere without a POSIX shell: node bin/run.cjs --input ... --output ...
+exec node "$(dirname "$0")/bin/run.cjs" "$@"
