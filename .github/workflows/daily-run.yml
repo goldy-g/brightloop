@@ -1,0 +1,100 @@
+name: daily run
+
+# Collects the ads, reads and groups them, decides, records everything and publishes the
+# pages, with nobody starting it. The run log line of a scheduled run says "schedule", and
+# links to this run's own page here, where anyone can see what started it.
+
+on:
+  schedule:
+    # 03:17 UTC every day: 05:17 in Israel in winter. Not on the hour, when the queue is longest.
+    - cron: "17 3 * * *"
+    # A second time each day: GitHub can start a scheduled run late, or skip one when its queue is long.
+    - cron: "17 15 * * *"
+  # The same run, started by hand from the Actions page. Its run log line says "manual".
+  workflow_dispatch:
+
+permissions:
+  contents: write # to keep the run's record (state/ and recordings/) in the repository
+  pages: write # to publish the pages
+  id-token: write # asked for by the Pages deployment
+
+# One run at a time: two runs must never write the run log at once.
+concurrency:
+  group: daily-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # Asks GitHub for the address of the pages, so the run log can say where the result is
+      # published. If Pages is not switched on yet, the known address is used.
+      - id: pages
+        uses: actions/configure-pages@v6
+        continue-on-error: true
+
+      - name: Collect, read, group and decide
+        id: collect
+        # A run that could not check everything, or that broke, ends with a non-zero code.
+        # The steps after it must still run: they keep its line in the run log and publish a
+        # page that says so. The last step then marks this run as failed.
+        continue-on-error: true
+        env:
+          # Handed to the SDK through the environment. It is never printed by any step.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          AVAILABLE_AT: ${{ steps.pages.outputs.base_url || 'https://goldy-g.github.io/brightloop' }}/
+        run: ./run collect --output out/result.json --trigger "$TRIGGER" --run-url "$RUN_URL" --available-at "$AVAILABLE_AT"
+
+      - name: Keep the run's record in the repository
+        env:
+          STARTED_BY: ${{ github.event_name == 'schedule' && 'the schedule' || 'hand' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state recordings
+          if git diff --cached --quiet; then
+            echo "The run left nothing to record."
+          else
+            {
+              echo "chore(run): record the run started by $STARTED_BY"
+              echo
+              echo "Scope: run records in state/ and recordings/"
+              echo "Problem: a run leaves no trace unless its record is kept"
+              echo "Value: every run can be checked and replayed later"
+              echo "- Keep the source's and the model's answers"
+              echo "- Update the memory of reported angles"
+              echo "- Update the latest result"
+              echo "- Add one line to the run log"
+            } > "$RUNNER_TEMP/message.txt"
+            git commit -F "$RUNNER_TEMP/message.txt"
+            git push
+          fi
+
+      - name: Build the pages
+        run: ./run site --out site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+      - name: Mark this run as failed when the collection was incomplete or broke
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo "The collection was incomplete or broke. Its line is in the run log and the pages say so."
+          exit 1
