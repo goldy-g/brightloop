@@ -183,7 +183,7 @@ export function renderExamplesPage(
         "A meaningful correct result",
         "Check one output claim against its source, collection time and comparison basis. Show what the marketer receives and does next.",
         `<dl class="terms">
-  ${term("Source", "“Open the ad at its source” shows the ad on Google's Ads Transparency Center, with the days it was first and last shown.")}
+  ${term("Source", "“Open the ad at its source” shows the ad on Google's Ads Transparency Center, with the last day it was shown. The first day comes from the same source's data, kept in the run's recording.")}
   ${term("Collection time", "“Collected”, at the top of the page or on the card of an angle reported earlier.")}
   ${term("Comparison basis", "“Why this is a case”: the first and last day seen, against eight weeks (56 days).")}
   ${term("Next step", "Daniel writes the brief, with “Copy the rationale”.")}
