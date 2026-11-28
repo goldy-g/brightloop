@@ -56,7 +56,7 @@ describe("the sample run", () => {
         confidence: 0.48,
         action:
           "Write the brief for this angle and use the reason given here as its rationale. Add the expected CPA yourself: this tool has no cost data and does not estimate one.",
-        why: "Lovable's ad on meta has run for 78 days, more than 11 weeks: from 2 August to 19 October 2026. A case needs eight weeks (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do.",
+        why: "Lovable's ad on Meta has run for 78 days, more than 11 weeks: from 2 August to 19 October 2026. A case needs eight weeks (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do.",
         angle_id: "lovable-1546af83",
         competitor: "Lovable",
         channel: "meta",

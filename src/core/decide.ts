@@ -293,11 +293,12 @@ function item(angle: Angle): Decision {
   // The ad shown with the item: the one that ran longest on its own. Ties go to the first in the input.
   const shown = ads.reduce((best, a) => (a.spanDays > best.spanDays ? a : best), first);
   const channels = [...new Set(ads.map((a) => a.channel))].join(", ");
+  const channelWords = [...new Set(ads.map((a) => channelName(a.channel)))].join(", ");
   const whole = Math.floor(days / 7);
   const length = `${plural(days, "day")}, ${days % 7 === 0 ? `exactly ${whole} weeks` : `more than ${whole} weeks`}`;
   const opening = grouped
-    ? `${first.competitor} has run this angle on ${channels} in ${ads.length} ads for ${length}: from ${plainRange(firstSeen, lastSeen)}.`
-    : `${first.competitor}'s ad on ${channels} has run for ${length}: from ${plainRange(firstSeen, lastSeen)}.`;
+    ? `${first.competitor} has run this angle on ${channelWords} in ${ads.length} ads for ${length}: from ${plainRange(firstSeen, lastSeen)}.`
+    : `${first.competitor}'s ad on ${channelWords} has run for ${length}: from ${plainRange(firstSeen, lastSeen)}.`;
   const caveats =
     (shown.textSource === "machine_read"
       ? " The ad text was read from the ad's image by an AI model and can contain mistakes: open the ad link to check it."
@@ -359,4 +360,18 @@ function lower(what: string): string {
 
 function idList(ids: InputId[]): string {
   return ids.map(describeId).join(", ");
+}
+
+/** How a channel is written in the rationale, which Daniel copies into a brief: "google" reads "Google". */
+const CHANNEL_NAMES: Record<string, string> = {
+  google: "Google",
+  meta: "Meta",
+  facebook: "Facebook",
+  instagram: "Instagram",
+  linkedin: "LinkedIn",
+  youtube: "YouTube",
+  tiktok: "TikTok",
+};
+function channelName(channel: string): string {
+  return CHANNEL_NAMES[channel.trim().toLowerCase()] ?? channel;
 }

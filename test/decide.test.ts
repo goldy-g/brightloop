@@ -84,8 +84,7 @@ describe("the item", () => {
 
   it("states the competitor, the channel, the dates and the length in its why", () => {
     for (const fact of [
-      "Lovable",
-      "meta",
+      "Lovable's ad on Meta",
       "2 August to 19 October 2026",
       "78 days",
       "more than 11 weeks",
@@ -96,6 +95,15 @@ describe("the item", () => {
     expect(onlyItem(run(cases([adRunning("b", 56)]))).why).toContain("56 days, exactly 8 weeks");
   });
 
+  it("writes a known channel by its name in the rationale, once, and keeps the channel field as given", () => {
+    const both = onlyItem(
+      run(cases([adRunning("g1", 80, { channel: "google" }), adRunning("g2", 80, { channel: "Google" })])),
+    );
+    expect(both.why).toContain(" on Google ");
+    expect(both.why).not.toMatch(/Google, Google|on google/);
+    const other = onlyItem(run(cases([adRunning("x", 80, { channel: "example channel" })])));
+    expect(other.why).toContain("on example channel");
+  });
 
   it("says that longevity is a signal and not proof, and never that the ad performs", () => {
     expect(item.why).toContain("a useful signal");

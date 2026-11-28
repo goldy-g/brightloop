@@ -43,7 +43,7 @@ describe("grouping ads into angles", () => {
       ad_text: "Text of 1001",
     });
     expect(result.items[0]?.why).toBe(
-      "Lovable has run this angle on google in 2 ads for 78 days, more than 11 weeks: from 2 August to 19 October 2026. A case needs eight weeks (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ads convert: no performance data for them is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do. The ad text was read from the ad's image by an AI model and can contain mistakes: open the ad link to check it. The ads were grouped into one angle by an AI model, which can be wrong.",
+      "Lovable has run this angle on Google in 2 ads for 78 days, more than 11 weeks: from 2 August to 19 October 2026. A case needs eight weeks (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ads convert: no performance data for them is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do. The ad text was read from the ad's image by an AI model and can contain mistakes: open the ad link to check it. The ads were grouped into one angle by an AI model, which can be wrong.",
     );
     expect(reasonOf(result, "other")).toBe(
       "Too new to make a case: this ad has run 9 days, 10 to 19 October 2026. A case needs eight weeks (56 days).",
