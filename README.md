@@ -162,6 +162,7 @@ The full list, and the choices behind the rule, are in [docs/decisions-and-limit
 
 ## More
 
+- [DECISION-LOG.md](DECISION-LOG.md): the decision log, by the brief's five prompts.
 - [SPOTTED.md](SPOTTED.md): the traps we found in the brief, and what we did about each.
 - [docs/result-format.md](docs/result-format.md): every field, and confidence.
 - [docs/live-run.md](docs/live-run.md): the source, recording and replay, the memory, the daily run.
