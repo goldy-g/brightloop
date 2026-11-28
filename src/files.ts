@@ -1,7 +1,7 @@
 // Reading and writing files for the command line. A problem is reported by its kind, never
 // by an error's message.
 
-import { appendFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { errorName } from "./core/util.ts";
 
@@ -27,7 +27,14 @@ export function writeText(
 ): boolean {
   try {
     mkdirSync(dirname(resolve(path)), { recursive: true });
-    (how === "append" ? appendFileSync : writeFileSync)(resolve(path), text, "utf8");
+    if (how === "append") {
+      appendFileSync(resolve(path), text, "utf8");
+    } else {
+      // Written beside the file and then moved over it, so a crash never leaves half a file.
+      const temporary = `${resolve(path)}.partial`;
+      writeFileSync(temporary, text, "utf8");
+      renameSync(temporary, resolve(path));
+    }
     return true;
   } catch (error) {
     report(`Could not write ${path} (${errorName(error)}).`);

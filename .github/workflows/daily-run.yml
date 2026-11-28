@@ -31,12 +31,18 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # The tip of main, not the commit the run was queued on: a run that waited behind another
+      # must read the state that run left.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The run spends the key only on code that passes its own checks.
+      - run: npm run check
 
       # Asks GitHub for the address of the pages, so the run log can say where the result is
       # published. If Pages is not switched on yet, the known address is used.
@@ -47,8 +53,8 @@ jobs:
       - name: Collect, read, group and decide
         id: collect
         # A run that could not check everything, or that broke, ends with a non-zero code.
-        # The steps after it must still run: they keep its line in the run log and publish a
-        # page that says so. The last step then marks this run as failed.
+        # The steps after it must still run: they publish a page that says so and keep the
+        # run's record. The last step then marks this run as failed.
         continue-on-error: true
         env:
           # Handed to the SDK through the environment. It is never printed by any step.
@@ -57,31 +63,6 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           AVAILABLE_AT: ${{ steps.pages.outputs.base_url || 'https://goldy-g.github.io/brightloop' }}/
         run: ./run collect --output out/result.json --trigger "$TRIGGER" --run-url "$RUN_URL" --available-at "$AVAILABLE_AT"
-
-      - name: Keep the run's record in the repository
-        env:
-          STARTED_BY: ${{ github.event_name == 'schedule' && 'the schedule' || 'hand' }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state recordings
-          if git diff --cached --quiet; then
-            echo "The run left nothing to record."
-          else
-            {
-              echo "chore(run): record the run started by $STARTED_BY"
-              echo
-              echo "Scope: run records in state/ and recordings/"
-              echo "Problem: a run leaves no trace unless its record is kept"
-              echo "Value: every run can be checked and replayed later"
-              echo "- Keep the source's and the model's answers"
-              echo "- Update the memory of reported angles"
-              echo "- Update the latest result"
-              echo "- Add one line to the run log"
-            } > "$RUNNER_TEMP/message.txt"
-            git commit -F "$RUNNER_TEMP/message.txt"
-            git push
-          fi
 
       - name: Build the pages
         run: ./run site --out site
@@ -92,9 +73,42 @@ jobs:
 
       - id: deploy
         uses: actions/deploy-pages@v5
+        continue-on-error: true
 
-      - name: Mark this run as failed when the collection was incomplete or broke
-        if: steps.collect.outcome == 'failure'
+      # Kept after the pages are published. The memory says which angles were shown, so it is
+      # kept only when the page that shows them was published; the rest of the record always is.
+      - name: Keep the run's record in the repository
+        if: always()
+        env:
+          STARTED_BY: ${{ github.event_name == 'schedule' && 'the schedule' || 'hand' }}
+          PUBLISHED: ${{ steps.deploy.outcome == 'success' }}
         run: |
-          echo "The collection was incomplete or broke. Its line is in the run log and the pages say so."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recordings state/run-log.jsonl state/latest-result.json state/latest-details.json
+          if [ "$PUBLISHED" = "true" ]; then git add state/memory.json; fi
+          if git diff --cached --quiet; then
+            echo "The run left nothing to record."
+          else
+            {
+              echo "chore(run): record the run started by $STARTED_BY"
+              echo
+              echo "Scope: run records in state/ and recordings/"
+              echo "Problem: a run leaves no trace unless its record is kept"
+              echo "Value: every run can be checked and replayed later"
+              echo "- Keep the source's and the model's answers"
+              echo "- Update the latest result and the run log"
+              echo "- Update the memory when the page was published"
+            } > "$RUNNER_TEMP/message.txt"
+            git commit -F "$RUNNER_TEMP/message.txt"
+            # Code may have landed on main during the run; only this job writes state/ and recordings/.
+            git stash --include-untracked
+            git pull --rebase origin "${{ github.event.repository.default_branch }}"
+            git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          fi
+
+      - name: Mark this run as failed when the collection was incomplete or broke, or the pages were not published
+        if: steps.collect.outcome == 'failure' || steps.deploy.outcome == 'failure'
+        run: |
+          echo "The collection was incomplete or broke, or the pages were not published. The run log and the pages say what happened."
           exit 1

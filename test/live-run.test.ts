@@ -2,7 +2,7 @@
 // what it leaves for the pages. The source and the model are stand-ins; nothing is sent.
 
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -287,5 +287,89 @@ describe("what a live run leaves for the pages", () => {
     // The pages are never written into the state folder, and the command needs --out.
     expect(await main(["site", "--state", state, "--out", state], io)).toBe(2);
     expect(await main(["site", "--state", state], io)).toBe(2);
+  });
+});
+
+describe("state that a live run must not damage", () => {
+  const damaged = async (folder: string, memoryText: string) => {
+    const state = join(root, folder, "state");
+    mkdirSync(state, { recursive: true });
+    writeFileSync(join(state, "memory.json"), memoryText);
+    const asked: string[] = [];
+    const lines: string[] = [];
+    const code = await main(
+      [
+        "collect",
+        "--output",
+        join(root, folder, "out.json"),
+        "--state",
+        state,
+        "--recordings",
+        join(root, folder, "rec"),
+      ],
+      testIo(lines, {
+        model: grouping,
+        fetch: (async (url: string) => {
+          asked.push(url);
+          return new Response("{}");
+        }) as unknown as typeof globalThis.fetch,
+      }),
+    );
+    return { code, asked, lines, state };
+  };
+
+  for (const [name, text] of [
+    ["is not JSON", "{ not json"],
+    ["holds an entry that cannot be read", JSON.stringify([{ angle_id: "x" }])],
+  ] as const) {
+    it(`stops before collecting when the memory ${name}, and leaves the memory as it was`, async () => {
+      const folder = `damaged-${name.length}`;
+      const run = await damaged(folder, text);
+      expect(run.code).toBe(1);
+      expect(run.asked).toEqual([]);
+      expect(readFileSync(join(run.state, "memory.json"), "utf8")).toBe(text);
+      const line = JSON.parse(readFileSync(join(run.state, "run-log.jsonl"), "utf8").trim());
+      expect(line).toMatchObject({ outcome: "failed" });
+      expect(line.summary).toMatch(
+        /^The memory could not be read in full .* Nothing was collected, and the memory was left as it was\.$/,
+      );
+    });
+  }
+
+  it("keeps only the angles it sent when it could not check everything", async () => {
+    // Four Lovable ads; the grouping fails, so the run is incomplete. Each ad is its own angle.
+    const four = sourceBody([1, 2, 3, 4].map((n) => sourceAd(n)));
+    const lines: string[] = [];
+    const dir = join(root, "incomplete");
+    const code = await main(
+      [
+        "collect",
+        "--output",
+        join(dir, "out.json"),
+        "--state",
+        join(dir, "state"),
+        "--recordings",
+        join(dir, "rec"),
+      ],
+      testIo(lines, {
+        model: async () =>
+          fakeModelForTests({
+            group: () => ({
+              kind: "failed",
+              reason: "call_failed",
+              detail: "x",
+              usage: null,
+              cost_usd: null,
+            }),
+          }),
+        lovable: four,
+      }),
+    );
+    expect(code).toBe(1);
+    const result = read(join(dir, "out.json"));
+    expect(result.run.health.status).toBe("incomplete");
+    expect(result.items.length).toBe(3);
+    const memory = read(join(dir, "state", "memory.json"));
+    expect(memory.map((e: { kind: string }) => e.kind)).toEqual(["reported", "reported", "reported"]);
   });
 });

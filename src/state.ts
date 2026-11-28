@@ -60,13 +60,13 @@ export function logLine(result: CollectedResult, facts: RunFacts, recording: str
 }
 
 /** The run log line of a run that broke. It must still be visible, so it leaves this line and no result. */
-export function failedLogLine(startedAt: Date, facts: RunFacts, kind: string): string {
+export function failedLogLine(startedAt: Date, facts: RunFacts, kind: string, problem?: string): string {
   return `${JSON.stringify({
     started_at: toUtcIso(startedAt),
     mode: "live",
     ...facts,
     outcome: "failed",
-    summary: `The run stopped before it could finish (${kind}). No result was written.`,
-    problems: [],
+    summary: problem ?? `The run stopped before it could finish (${kind}). No result was written.`,
+    problems: problem === undefined ? [] : [problem],
   })}\n`;
 }

@@ -8,6 +8,8 @@ import { type CollectionRun, collectAndRun } from "./collect/collect.ts";
 import { SOURCE_NAME } from "./collect/google.ts";
 import { CLIENT_NAME, liveTransport, replayTransport } from "./collect/transport.ts";
 import { emptyResult, serializeResult } from "./core/engine.ts";
+import { readMemory } from "./core/memory.ts";
+import type { RememberedAngle } from "./core/types.ts";
 import { errorName } from "./core/util.ts";
 import { readText, writeJson, writeText } from "./files.ts";
 import { MODEL_ID } from "./model/prompts.ts";
@@ -47,6 +49,15 @@ export async function liveRun(args: Args, io: Io): Promise<number> {
 
   try {
     const before = loadMemory(join(state, MEMORY_FILE));
+    // A memory that cannot be read in full would make this run a first check, and send again
+    // what was sent before. So the run stops before collecting, and the memory is left as it is.
+    const damaged = before.problem ?? readMemory(before.memory).errors[0];
+    if (damaged !== undefined) {
+      const problem = `The memory could not be read in full (${damaged}), so this run could not tell new angles from old ones. Nothing was collected, and the memory was left as it was.`;
+      save(join(state, RUN_LOG_FILE), failedLogLine(startedAt, facts, "memory", problem), "append");
+      io.err(problem);
+      return 1;
+    }
     const entries: RecordedRequest[] = [];
     const modelCalls: RecordedModelCall[] = [];
     const run = await collectAndRun({
@@ -64,7 +75,6 @@ export async function liveRun(args: Args, io: Io): Promise<number> {
       collectedAt: startedAt,
       memory: before.memory,
     });
-    if (before.problem) run.result.run.errors.unshift(before.problem);
 
     const collectedAt = run.result.run.collection.collected_at;
     const recording: RecordingFile = {
@@ -79,13 +89,18 @@ export async function liveRun(args: Args, io: Io): Promise<number> {
     };
     const folder = args.values["--recordings"] ?? "recordings";
     const file = join(folder, `google-ads-transparency-${collectedAt.replaceAll(":", "-")}.json`);
+    // A run that could not check everything keeps only the angles it actually sent: what it would
+    // list as known rests on a check that was not complete. The memory is written last, so a
+    // failed write before it never leaves angles remembered that nothing showed.
+    const remembered =
+      run.result.run.health.status === "ok" ? run.memory : keepSentOnly(run.memory, before.memory);
     // The latest result is for the pages. A run that breaks never gets here, so they keep the last good one.
     const saved =
       writeJson(file, recording, io.err) &&
-      writeJson(join(state, MEMORY_FILE), run.memory, io.err) &&
       save(join(state, LATEST_RESULT_FILE), serializeResult(run.result)) &&
       writeJson(join(state, LATEST_DETAILS_FILE), run.details, io.err) &&
-      save(join(state, RUN_LOG_FILE), logLine(run.result, facts, file, output), "append");
+      save(join(state, RUN_LOG_FILE), logLine(run.result, facts, file, output), "append") &&
+      writeJson(join(state, MEMORY_FILE), remembered, io.err);
     if (!saved) return 2;
 
     return finishCollection(
@@ -100,6 +115,12 @@ export async function liveRun(args: Args, io: Io): Promise<number> {
     io.err(`The run failed (${kind}). A line was added to the run log. No result was written.`);
     return 1;
   }
+}
+
+/** The memory after an incomplete run: what it held before, updated, plus the angles this run sent. */
+function keepSentOnly(after: RememberedAngle[], before: unknown): RememberedAngle[] {
+  const held = new Set(readMemory(before).entries.map((entry) => entry.angle_id));
+  return after.filter((entry) => held.has(entry.angle_id) || entry.kind === "reported");
 }
 
 export async function replayRun(args: Args, io: Io): Promise<number> {
