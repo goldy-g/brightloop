@@ -136,16 +136,20 @@ describe("the built site", () => {
     const list = textOf(read("examples/index.html"));
     // The evidence page uses the brief's own titles for its three checks.
     expect(list).toContain(
-      "A meaningful correct result Check one claim against its source, collection time and comparison basis. The latest live result",
+      "A meaningful correct result The brief asks Check one output claim against its source, collection time and comparison basis.",
     );
-    expect(list).toContain("Source: “Open the ad at its source”");
-    expect(list).toContain("Collection time:");
+    expect(list).toContain("Source “Open the ad at its source”");
+    expect(list).toContain("Collection time “Collected”");
     expect(list).toContain(
-      "Comparison basis: “Why this is a case” gives the first and last day seen and the eight-week (56-day) bar.",
+      "Comparison basis “Why this is a case”: the first and last day seen, against eight weeks (56 days).",
     );
-    expect(list).toContain("No relevant change");
-    expect(list).toContain("Unavailable or uncertain evidence");
-    expect(list).toContain("Examples are made from prepared input and are not real runs.");
+    expect(list).toContain("The latest live result Live Open any angle");
+    expect(list).toContain("No relevant change The brief asks");
+    expect(list).toContain("Unavailable or uncertain evidence The brief asks");
+    expect(list).toContain("Examples use prepared input and are not real runs.");
+    // Every way on from this page is a button, one per row.
+    const html = read("examples/index.html");
+    expect(html.match(/<a class="btn" href="[^"]+" aria-label="Open: [^"]+">Open<\/a>/g)?.length).toBe(5);
     // The real result page never shows example data.
     expect(read("index.html")).not.toContain("Example Competitor");
   });

@@ -243,7 +243,6 @@ main {
 .status details {
   flex-basis: 100%;
 }
-.status summary,
 .ai summary {
   display: inline-block;
   cursor: pointer;
@@ -334,12 +333,6 @@ code.chip {
   letter-spacing: 0;
   text-transform: none;
   vertical-align: 1px;
-}
-.ids-toggle summary {
-  display: inline-block;
-  color: var(--gold);
-  font-size: var(--t-small);
-  cursor: pointer;
 }
 .ads {
   display: flex;
@@ -804,17 +797,6 @@ td .small {
 }
 
 /* The file page */
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-  margin: 0;
-  padding-left: var(--s5);
-}
-.examples .chip {
-  margin-left: var(--s2);
-  vertical-align: 2px;
-}
 
 /* The data files */
 .file-head {
@@ -840,10 +822,56 @@ td .small {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.title {
-  font-family: var(--serif);
-  font-size: var(--t-h2);
-  text-decoration: none;
+/* The evidence checks: the same card three times */
+.check {
+  gap: var(--s4);
+}
+.asks .label {
+  display: block;
+  margin-bottom: var(--s1);
+}
+.asks {
+  color: var(--muted);
+}
+.terms {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--s3) var(--s4);
+  padding: var(--s4) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--t-small);
+}
+.terms div {
+  display: contents;
+}
+.terms dt {
+  font-weight: 600;
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--inset);
+}
+.row .chip {
+  margin-left: var(--s1);
+  vertical-align: 2px;
+}
+.row .btn {
+  flex: none;
+  align-self: center;
 }
 input[type="file"] {
   max-width: 100%;
@@ -872,4 +900,50 @@ input[type="file"]::file-selector-button {
 .angle > summary:focus-visible {
   outline-offset: -2px;
   border-radius: inherit;
+}
+@media (max-width: 600px) {
+  .terms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s1);
+  }
+  .terms div + div dt {
+    margin-top: var(--s2);
+  }
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .row .btn {
+    align-self: flex-start;
+  }
+}
+
+/* A small toggle reads as one: a caret that turns, and an underline that firms on hover */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+  font-size: var(--t-small);
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.toggle::-webkit-details-marker {
+  display: none;
+}
+.toggle::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+[open] > .toggle::before {
+  transform: rotate(45deg);
+}
+.toggle:hover {
+  text-decoration-style: solid;
 }

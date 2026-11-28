@@ -151,53 +151,54 @@ export function renderFilesPage(resultText: string | null, logText: string, ctx:
   });
 }
 
-/** The brief's three evidence checks, each pointing to the page that shows it. */
+/** The brief's three evidence checks, each card the same: what is asked, how to see it, where. */
 export function renderExamplesPage(
   examples: { file: string; title: string; shows: string }[],
   ctx: PageContext,
 ): string {
-  const link = (href: string, title: string, shows: string, tag = "") =>
-    `<li><p><a class="title" href="${esc(href)}">${esc(title)}</a>${tag}</p><p class="small">${esc(shows)}</p></li>`;
+  const row = (href: string, title: string, shows: string, tag: string) => `
+<li class="row">
+  <div><p class="row-title">${esc(title)} <span class="chip">${esc(tag)}</span></p><p class="small">${esc(shows)}</p></div>
+  <a class="btn" href="${esc(href)}" aria-label="Open: ${esc(title)}">Open</a>
+</li>`;
   const examplesFor = (files: string[]) =>
     examples
       .filter((e) => files.includes(e.file))
-      .map((e) => link(e.file, e.title, e.shows, ' <span class="chip">Example</span>'))
+      .map((e) => row(e.file, e.title, e.shows, "Example"))
       .join("");
-  const check = (title: string, ask: string, items: string) => `
-<section class="card" aria-label="${esc(title)}">
+  const check = (title: string, asks: string, body: string) => `
+<section class="card check" aria-label="${esc(title)}">
   <h2>${esc(title)}</h2>
-  <p class="small">${esc(ask)}</p>
-  <ul class="reasons examples">${items}</ul>
+  <p class="asks"><span class="label">The brief asks</span>${esc(asks)}</p>
+  ${body}
 </section>`;
+  const term = (name: string, text: string) => `<div><dt>${esc(name)}</dt><dd>${esc(text)}</dd></div>`;
   return page({
     ctx,
     title: "Evidence checks",
-    lede: "The brief's three checks, each shown with the same engine and page code. Examples are made from prepared input and are not real runs.",
+    lede: "The brief's three checks. Examples use prepared input and are not real runs.",
     current: "examples",
     body: [
       check(
         "A meaningful correct result",
-        "Check one claim against its source, collection time and comparison basis.",
-        `${link(
-          `${ctx.root}index.html`,
-          "The latest live result",
-          "Open an angle: a new one, or one under “Reported earlier”. Then check it:",
-        )}<li><ol class="steps small">
-          <li><strong>Source:</strong> “Open the ad at its source” shows the ad on Google's Ads Transparency Center, with the days it was first and last shown.</li>
-          <li><strong>Collection time:</strong> “Collected” at the top of the page, or on the card of an angle reported earlier.</li>
-          <li><strong>Comparison basis:</strong> “Why this is a case” gives the first and last day seen and the eight-week (56-day) bar.</li>
-          <li><strong>What Daniel does next:</strong> the next step, with “Copy the rationale” for his brief.</li>
-        </ol></li>`,
+        "Check one output claim against its source, collection time and comparison basis. Show what the marketer receives and does next.",
+        `<dl class="terms">
+  ${term("Source", "“Open the ad at its source” shows the ad on Google's Ads Transparency Center, with the days it was first and last shown.")}
+  ${term("Collection time", "“Collected”, at the top of the page or on the card of an angle reported earlier.")}
+  ${term("Comparison basis", "“Why this is a case”: the first and last day seen, against eight weeks (56 days).")}
+  ${term("Next step", "Daniel writes the brief, with “Copy the rationale”.")}
+</dl>
+<ul class="rows">${row(`${ctx.root}index.html`, "The latest live result", "Open any angle, new or reported earlier, and check it as above.", "Live")}</ul>`,
       ),
       check(
         "No relevant change",
-        "Unchanged information is not presented as a new event.",
-        examplesFor(["nothing-new.html"]),
+        "Show how the app avoids presenting unchanged information as a new event.",
+        `<ul class="rows">${examplesFor(["nothing-new.html"])}</ul>`,
       ),
       check(
         "Unavailable or uncertain evidence",
-        "A failed or missing run, stale output or an unavailable source, and what to do next.",
-        examplesFor(["source-unavailable.html", "failed-run.html", "out-of-date.html"]),
+        "Show how the recipient recognizes a failed or missing run, stale output or an unavailable source, and what they can safely do next.",
+        `<ul class="rows">${examplesFor(["source-unavailable.html", "failed-run.html", "out-of-date.html"])}</ul>`,
       ),
     ].join("\n"),
   });
