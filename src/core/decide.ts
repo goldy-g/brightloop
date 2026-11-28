@@ -136,6 +136,12 @@ export function decide(units: Unit[], ctx: DecideContext): DecideOutput {
   let leftForLater = 0;
   for (const [competitor, list] of byCompetitor) {
     list.sort((a, b) => b.days - a.days || a.position - b.position);
+    if (!ctx.remembering) {
+      // No memory: nothing can be told apart as known or as already sent, so every angle that
+      // has run eight weeks is an item.
+      for (const angle of list) decisions[angle.position] = item(angle);
+      continue;
+    }
     const firstTime = !firstChecked.has(competitor);
     for (const angle of list.slice(0, MAX_ITEMS_PER_COMPETITOR)) decisions[angle.position] = item(angle);
     for (const angle of list.slice(MAX_ITEMS_PER_COMPETITOR)) {
@@ -241,6 +247,14 @@ function angleOf(unit: Unit, position: number): Angle {
 
 function failsTheRule(angle: Angle, ctx: DecideContext): Decision | null {
   const { ids, firstSeen, lastSeen, days, what, listed } = angle;
+  // A sighting after the run started cannot be true, so no length is worked out from it.
+  if (lastSeen > ctx.today) {
+    return skip(
+      ids,
+      "impossible_dates",
+      `Not used: ${lower(what)} is said to be last seen on ${plainDate(lastSeen)}, after this run started on ${plainDate(ctx.today)}. Dates that cannot be true are no evidence.${listed}`,
+    );
+  }
   if (angle.unit.tampered) {
     return skip(
       ids,

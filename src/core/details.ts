@@ -5,7 +5,7 @@
 import { cleanText } from "./hygiene.ts";
 import { idKey } from "./ids.ts";
 import type { IdScan } from "./scan.ts";
-import { readLink } from "./signal.ts";
+import { readAdLink, readImageLink } from "./signal.ts";
 import { daysBetween, parseCalendarDate } from "./time.ts";
 import type { AdSignal, InputId, ResultItem, SkipCode, Unit } from "./types.ts";
 import { firstWords } from "./util.ts";
@@ -76,8 +76,8 @@ export function buildDetails(input: {
       competitor: ad ? ad.competitor : plainLabel(raw.competitor),
       // Only an ad that was read and kept is named by its words. A rejected ad is not quoted.
       words: ad && ad.text.text.length > 0 ? firstWords(ad.text.text) : null,
-      url: ad ? ad.url : readLink(raw.url),
-      image_url: ad ? ad.imageUrl : readLink(raw.image_url),
+      url: ad ? ad.url : readAdLink(raw.url),
+      image_url: ad ? ad.imageUrl : readImageLink(raw.image_url),
       first_seen: ad ? ad.firstSeen : dateOf(raw.first_seen, zone),
       last_seen: ad ? ad.lastSeen : dateOf(raw.last_seen, zone),
       group: unitGroup.get(idKey(id)) ?? null,

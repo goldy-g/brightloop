@@ -176,3 +176,20 @@ describe("the id rule holds against a faulty rule", () => {
     });
   }
 });
+
+describe("the engine never throws", () => {
+  it("lists every id with one plain line when building the result breaks", () => {
+    const broken: DecideFn = (units) => ({
+      decisions: units.map((u) => itemFor(u)),
+      seenAgain: null as unknown as [],
+      known: [],
+      leftForLater: 0,
+    });
+    const result = run(cases([launch("a"), ad("b")]), broken);
+    expect(result.items).toEqual([]);
+    expect(misplaced(["a", "b"], result)).toEqual([]);
+    expect(result.run.errors).toEqual([
+      "internal error (TypeError) while building the result; no items were produced",
+    ]);
+  });
+});

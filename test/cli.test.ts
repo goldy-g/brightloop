@@ -82,7 +82,8 @@ describe("run --input --output", () => {
     const result = readJson(output);
     expect(result.items).toEqual([]);
     expect(result.skipped).toEqual([]);
-    expect(result.run.errors[0]).toBe("input: the file could not be opened; nothing could be read");
+    // Reported as missing, and only as missing: not also as "not valid JSON".
+    expect(result.run.errors).toEqual(["input: the file could not be opened; nothing could be read"]);
   });
 
   it("still writes a result when the input is not JSON, and exits 1", () => {

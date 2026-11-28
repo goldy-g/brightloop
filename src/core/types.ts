@@ -169,6 +169,7 @@ export type SkipCode =
   | "not_running"
   | "not_started"
   | "too_new"
+  | "impossible_dates"
   | "already_reported"
   | "known"
   | "left_for_later"
@@ -214,6 +215,14 @@ export interface DecideContext {
   week: WeekWindow | null;
   /** The input's time zone. Dates in the memory are read in it. */
   zone: string;
+  /** The day the run started, in the input's zone. No ad can have been seen after it. */
+  today: string;
+  /**
+   * True when a memory was handed in (a live run, a replay, a file run with --memory). Without
+   * one, every angle that has run eight weeks is an item: the first-check rule and the limit
+   * per competitor are for a run that remembers.
+   */
+  remembering: boolean;
   memory: RememberedAngle[];
 }
 

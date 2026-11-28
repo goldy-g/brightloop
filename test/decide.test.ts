@@ -96,6 +96,7 @@ describe("the item", () => {
     expect(onlyItem(run(cases([adRunning("b", 56)]))).why).toContain("56 days, exactly 8 weeks");
   });
 
+
   it("says that longevity is a signal and not proof, and never that the ad performs", () => {
     expect(item.why).toContain("a useful signal");
     expect(item.why).toContain("It is not proof that the ad converts");
@@ -183,7 +184,7 @@ describe("the ad must still be running in the input week", () => {
   });
 
   it("skips an ad first seen after the week ended", () => {
-    const result = run(cases([ad("a", { first_seen: "2026-10-26", last_seen: "2027-01-30" })]));
+    const result = run(cases([ad("a", { first_seen: "2026-10-26", last_seen: "2026-11-20" })]));
     expect(skippedReason(result, "a")).toMatch(
       /^Not yet shown in the week of 19 to 25 October 2026: this ad was first seen on 26 October 2026\.$/,
     );
@@ -198,6 +199,30 @@ describe("the ad must still be running in the input week", () => {
     expect(result.run.errors).toEqual([
       "input: `week` is missing or is not an ISO week such as 2026-W43; week checks were not applied",
     ]);
+  });
+});
+
+describe("dates that cannot be true", () => {
+  it("does not use an ad said to be seen after the run started, and works out no length from it", () => {
+    // The run starts on 26 November 2026.
+    const result = run(
+      cases([
+        ad("future", { first_seen: "2026-10-20", last_seen: "2030-01-01" }),
+        ad("tomorrow", { first_seen: "2026-08-01", last_seen: "2026-11-27", text: "Ad B" }),
+        ad("today", { first_seen: "2026-08-01", last_seen: "2026-11-26", text: "Ad C" }),
+      ]),
+    );
+    expect(skippedReason(result, "future")).toBe(
+      "Not used: this ad is said to be last seen on 1 January 2030, after this run started on 26 November 2026. Dates that cannot be true are no evidence.",
+    );
+    expect(skippedReason(result, "tomorrow")).toMatch(/^Not used: .* last seen on 27 November 2026/);
+    expect(result.items.map((i) => i.source_ids)).toEqual([["today"]]);
+  });
+
+  it("does not use an ad last seen before it was first seen", () => {
+    expect(
+      skippedReason(run(cases([ad("a", { first_seen: "2026-10-19", last_seen: "2026-08-02" })])), "a"),
+    ).toMatch(/last_seen is before first_seen/);
   });
 });
 

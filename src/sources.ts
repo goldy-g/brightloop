@@ -28,4 +28,5 @@ export const TIMEZONE = "Asia/Jerusalem";
 
 /** Where the source keeps ad images. No other link is sent to the model or shown as an image. */
 export const AD_IMAGE_HOST = "tpc.googlesyndication.com";
-export const AD_IMAGE_URL = /^https:\/\/tpc\.googlesyndication\.com\/archive\/simgad\/\d+$/;
+// The rule for an ad image link lives with the engine, which checks every link it is given.
+export { AD_IMAGE_URL } from "./core/signal.ts";

@@ -255,3 +255,26 @@ describe("an error page is not an ad", () => {
     );
   });
 });
+
+describe("links in the input", () => {
+  it("keeps only links to the ad source's own pages and images", () => {
+    const longRun = { first_seen: "2026-08-02", last_seen: "2026-10-19" };
+    const source = "https://adstransparency.google.com/advertiser/AR1/creative/CR1?region=anywhere";
+    const image = "https://tpc.googlesyndication.com/archive/simgad/123";
+    const result = run(
+      cases([
+        ad("kept", { ...longRun, url: source, image_url: image }),
+        ad("dropped", {
+          ...longRun,
+          text: "Ad B",
+          url: "https://elsewhere.example/page",
+          image_url: "https://elsewhere.example/x.png",
+        }),
+      ]),
+    );
+    const byId = Object.fromEntries(result.items.map((i) => [i.source_ids[0], i]));
+    expect(byId.kept).toMatchObject({ ad_url: source, ad_image_url: image });
+    expect(byId.dropped).toMatchObject({ ad_url: null, ad_image_url: null });
+    expect(JSON.stringify(result)).not.toContain("elsewhere.example");
+  });
+});

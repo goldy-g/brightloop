@@ -16,9 +16,16 @@ var entry = url.pathToFileURL(path.join(__dirname, "..", "src", "cli.ts")).href;
 
 import(entry).then(
   (cli) => {
-    return Promise.resolve(cli.main(process.argv.slice(2))).then(function (code) {
-      process.exitCode = code;
-    });
+    return Promise.resolve(cli.main(process.argv.slice(2))).then(
+      function (code) {
+        process.exitCode = code;
+      },
+      function (error) {
+        // Only the kind of error is printed: its message can quote the input or a request.
+        console.error("The run stopped (" + ((error && error.name) || "error") + ").");
+        process.exitCode = 2;
+      },
+    );
   },
   (error) => {
     if (error && error.code === "ERR_MODULE_NOT_FOUND") {

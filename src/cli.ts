@@ -5,7 +5,7 @@
 import { resolve } from "node:path";
 import { liveRun, replayRun, summaryLine } from "./cli-collect.ts";
 import { SOURCE_NAME } from "./collect/google.ts";
-import { runEngine, serializeResult } from "./core/engine.ts";
+import { emptyResult, runEngine, serializeResult } from "./core/engine.ts";
 import { errorName } from "./core/util.ts";
 import { readText, writeJson, writeText } from "./files.ts";
 import type { ModelClient } from "./model/types.ts";
@@ -122,14 +122,19 @@ function fileRun(args: Args, io: Io): number {
   }
   const startedAt = io.now();
   const read = readText(input, "input: the file");
-  // Without --memory nothing is handed to the engine, so every competitor is checked for the first time.
-  const before = memoryPath ? loadMemory(memoryPath) : { memory: [], problem: null };
+  if (read.problem) {
+    // A file that cannot be opened is reported as that, and nothing else. The memory is left alone.
+    if (!writeText(output, serializeResult(emptyResult(startedAt, [read.problem])), io.err)) return 2;
+    io.err(read.problem);
+    return 1;
+  }
+  // Without --memory nothing is handed to the engine, so every angle that has run eight weeks is an item.
+  const before = memoryPath ? loadMemory(memoryPath) : { memory: undefined, problem: null };
   const { result, memory, summary, inputRead } = runEngine(read.text, {
     now: startedAt,
     memory: before.memory,
   });
   if (before.problem) result.run.errors.unshift(before.problem);
-  if (read.problem) result.run.errors.unshift(read.problem);
 
   // With --memory the result also says what the memory did in this run.
   const written = memoryPath ? { ...result, run: { ...result.run, memory: summary } } : result;

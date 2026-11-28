@@ -13,7 +13,7 @@ import { buildUnits, unitsById } from "./merge.ts";
 import { parseSignals } from "./parse.ts";
 import { buildOutput } from "./result.ts";
 import { scanIds } from "./scan.ts";
-import { toUtcIso } from "./time.ts";
+import { dateInZone, toUtcIso } from "./time.ts";
 import type {
   DecideFn,
   DecideOutput,
@@ -71,7 +71,13 @@ export function runEngine(inputText: string, options: EngineOptions): EngineOutp
     zone = parsed.zone;
     units = buildUnits(parsed.signals);
     unitOf = unitsById(units);
-    const output = (options.decide ?? theRule)(units, { week: parsed.week, zone, memory: memory.entries });
+    const output = (options.decide ?? theRule)(units, {
+      week: parsed.week,
+      zone,
+      today: dateInZone(startedAt, zone),
+      remembering: options.memory !== undefined && options.memory !== null,
+      memory: memory.entries,
+    });
     output.decisions.forEach((decision, position) => {
       const unit = units[position];
       if (decision?.kind === "skip" && decision.on !== undefined && unit)
@@ -90,44 +96,88 @@ export function runEngine(inputText: string, options: EngineOptions): EngineOutp
     );
   }
 
-  const accounted = enforceAccounting(scan.ids, items, skipped);
-  errors.push(...accounted.errors);
-  // The gate keeps the first entry for each id, so the first code seen for an id is its code.
-  const codes = new Map<string, SkipCode>();
-  for (const entry of skipped) if (!codes.has(idKey(entry.id))) codes.set(idKey(entry.id), entry.code);
-  const codeOf = (id: SkippedEntry["id"]): SkipCode => codes.get(idKey(id)) ?? "unaccounted";
-  const after = remember(memory.entries, accounted.items, unitOf, decided, startedAt);
+  try {
+    return finish();
+  } catch (error) {
+    // The last guard: every id that could be found is listed, with one plain line.
+    const reason = "Internal error: this signal could not be placed. It was not used for any item.";
+    return {
+      result: {
+        built_for: "daniel",
+        items: [],
+        skipped: scan.ids.map((id) => ({ id, reason })),
+        run: {
+          started_at: startedAt,
+          cost_usd: 0,
+          errors: [`internal error (${errorName(error)}) while building the result; no items were produced`],
+        },
+      },
+      memory: memory.entries,
+      summary: summarize({
+        newItems: 0,
+        alreadyReported: 0,
+        alreadyKnown: 0,
+        listedAsKnown: 0,
+        leftForLater: 0,
+        before: memory.entries.length,
+        after: memory.entries.length,
+      }),
+      inputRead: scan.root !== null,
+      details: {
+        format: 1,
+        started_at: startedAt,
+        ads: [],
+        groups: [],
+        skipped: scan.ids.map((id) => ({ id, code: "unaccounted" as const, group: null })),
+      },
+    };
+  }
 
-  return {
-    result: {
-      built_for: "daniel",
-      items: accounted.items,
-      skipped: accounted.skipped.map(({ id, reason }) => ({ id, reason })),
-      // The engine makes no paid call. A caller that used a model sets the metered cost of its calls.
-      run: { started_at: startedAt, cost_usd: 0, errors: capErrors(errors) },
-    },
-    memory: after,
-    summary: summarize({
-      newItems: accounted.items.length,
-      alreadyReported: decided.seenAgain.filter((seen) => seen.kind === "reported").length,
-      alreadyKnown: decided.seenAgain.filter((seen) => seen.kind === "known").length,
-      listedAsKnown: decided.known.length,
-      leftForLater: decided.leftForLater,
-      before: memory.entries.length,
-      after: after.length,
-    }),
-    inputRead: scan.root !== null,
-    details: buildDetails({
-      startedAt,
-      scan,
-      zone,
-      units,
-      groupOf: angleId,
-      datesOn,
-      items: accounted.items,
-      skipped: accounted.skipped.map(({ id }) => ({ id, code: codeOf(id) })),
-    }),
-  };
+  function finish(): EngineOutput {
+    const accounted = enforceAccounting(scan.ids, items, skipped);
+    errors.push(...accounted.errors);
+    // The gate keeps the first entry for each id, so the first code seen for an id is its code.
+    const codes = new Map<string, SkipCode>();
+    for (const entry of skipped) if (!codes.has(idKey(entry.id))) codes.set(idKey(entry.id), entry.code);
+    const codeOf = (id: SkippedEntry["id"]): SkipCode => codes.get(idKey(id)) ?? "unaccounted";
+    const after = remember(memory.entries, accounted.items, unitOf, decided, startedAt);
+
+    return {
+      result: {
+        built_for: "daniel",
+        items: accounted.items,
+        skipped: accounted.skipped.map(({ id, reason }) => ({ id, reason })),
+        // The engine makes no paid call. A caller that used a model sets the metered cost of its calls.
+        run: { started_at: startedAt, cost_usd: 0, errors: capErrors(errors) },
+      },
+      memory: after,
+      summary: summarize({
+        newItems: accounted.items.length,
+        // Distinct remembered angles: one remembered angle can match several angles of this run.
+        alreadyReported: distinct(decided.seenAgain.filter((seen) => seen.kind === "reported")),
+        alreadyKnown: distinct(decided.seenAgain.filter((seen) => seen.kind === "known")),
+        listedAsKnown: decided.known.length,
+        leftForLater: decided.leftForLater,
+        before: memory.entries.length,
+        after: after.length,
+      }),
+      inputRead: scan.root !== null,
+      details: buildDetails({
+        startedAt,
+        scan,
+        zone,
+        units,
+        groupOf: angleId,
+        datesOn,
+        items: accounted.items,
+        skipped: accounted.skipped.map(({ id }) => ({ id, code: codeOf(id) })),
+      }),
+    };
+  }
+}
+
+function distinct(seen: { angle_id: string }[]): number {
+  return new Set(seen.map((s) => s.angle_id)).size;
 }
 
 /** A result with nothing in it, for a run that had nothing to read. */

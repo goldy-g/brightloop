@@ -13,6 +13,11 @@ import {
   type SkipCode,
 } from "./types.ts";
 import type { Json } from "./util.ts";
+
+// The ad source's own pages and image host. Kept here so the engine imports nothing from outside src/core.
+const AD_PAGE = "https://adstransparency.google.com/";
+export const AD_IMAGE_URL = /^https:\/\/tpc\.googlesyndication\.com\/archive\/simgad\/\d+$/;
+
 import { makesResultClaim, usesBanned } from "./wording.ts";
 
 export const MAX_FIELD_CHARS = 10_000;
@@ -119,8 +124,8 @@ export function readSignal(id: InputId, raw: Json, zone: string, banned: RegExp[
         angle: readAngle(draft, banned, errors),
         angleGroup:
           typeof raw.angle_group === "string" && ANGLE_GROUP.test(raw.angle_group) ? raw.angle_group : null,
-        url: readLink(raw.url),
-        imageUrl: readLink(raw.image_url),
+        url: readAdLink(raw.url),
+        imageUrl: readImageLink(raw.image_url),
       };
     }
   } else {
@@ -201,8 +206,22 @@ export function isErrorPageText(text: string): boolean {
   );
 }
 
+/**
+ * A link to the ad at its source, or nothing. Only the ad source's own pages are kept: an
+ * item's link is evidence a person opens, so a link to anywhere else is dropped, not shown.
+ */
+export function readAdLink(value: unknown): string | null {
+  const link = readLink(value);
+  return link?.startsWith(AD_PAGE) ? link : null;
+}
+
+/** An image of the ad, from the ad source's image host only. */
+export function readImageLink(value: unknown): string | null {
+  return typeof value === "string" && AD_IMAGE_URL.test(value) ? value : null;
+}
+
 /** A plain https link, or nothing. Anything else in the field is dropped, not repaired. */
-export function readLink(value: unknown): string | null {
+function readLink(value: unknown): string | null {
   return typeof value === "string" && value.length <= 500 && AD_URL.test(value) ? value : null;
 }
 

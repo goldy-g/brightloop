@@ -185,7 +185,8 @@ describe("recognizing an angle again", () => {
     const first = go(cases(model(["a", "b"])), RUN_1);
     const split = go(cases([...model(["a"], "g1"), ...model(["b"], "g2")]), RUN_2, first.memory);
     expect(split.result.items).toEqual([]);
-    expect(split.summary.already_reported).toBe(2);
+    // Both halves match one remembered angle, which is counted once.
+    expect(split.summary.already_reported).toBe(1);
   });
 
   it("lists an angle it never saw before as known, when it had already run eight weeks at the first check", () => {
@@ -300,6 +301,21 @@ describe("what is remembered", () => {
   });
 });
 
+describe("a run with no memory at all (a file run without --memory)", () => {
+  it("makes every angle that has run eight weeks an item, with no limit per competitor", () => {
+    const five = cases([60, 70, 80, 90, 120].map((days) => adRunning(`l-${days}`, days)));
+    const { result, summary } = go(five, RUN_1);
+    expect(result.items.map((i) => i.source_ids[0]).sort()).toEqual([
+      "l-120",
+      "l-60",
+      "l-70",
+      "l-80",
+      "l-90",
+    ]);
+    expect(summary).toMatchObject({ new_items: 5, listed_as_known: 0, left_for_later: 0 });
+  });
+});
+
 describe("the first time a competitor is seen", () => {
   const input = cases([
     adRunning("l-60", 60),
@@ -312,7 +328,8 @@ describe("the first time a competitor is seen", () => {
     adRunning("l-new", 5),
   ]);
   const ALL = ["l-120", "l-60", "l-70", "l-80", "l-90", "l-new", "r-100", "r-65"];
-  const first = go(input, RUN_1);
+  // An empty memory handed in: this is a competitor's first check.
+  const first = go(input, RUN_1, []);
   const itemIds = (result: Result) => result.items.map((i) => String(i.source_ids[0])).sort();
 
   it("sends its three longest-running angles and lists the rest as known, not queued", () => {
@@ -343,7 +360,7 @@ describe("the first time a competitor is seen", () => {
 
   it("breaks a tie by the order of the input", () => {
     const tied = cases(["a", "b", "c", "d"].map((id) => adRunning(id, 70)));
-    expect(go(tied, RUN_1).result.items.map((i) => i.source_ids[0])).toEqual(["a", "b", "c"]);
+    expect(go(tied, RUN_1, []).result.items.map((i) => i.source_ids[0])).toEqual(["a", "b", "c"]);
   });
 
   it("is quiet on the second run over the same data: a known angle never comes up as new", () => {
@@ -433,6 +450,7 @@ describe("the source gives a different slice of a competitor's ads each run", ()
   const first = go(
     cases([adRunning("a1", 120), adRunning("a2", 100), adRunning("a3", 90), adRunning("a4", 80)]),
     RUN_1,
+    [],
   );
   const second = go(
     cases([adRunning("a1", 120), adRunning("b1", 110), b2("2026-10-27")]),
