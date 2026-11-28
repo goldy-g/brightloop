@@ -27,8 +27,10 @@ import {
   loadMemory,
   logLine,
   MEMORY_FILE,
+  REPORTED_ITEMS_FILE,
   RUN_LOG_FILE,
   type RunFacts,
+  reportedLines,
 } from "./state.ts";
 
 /** Pause between two live requests. Slow on purpose. */
@@ -44,6 +46,7 @@ export async function liveRun(args: Args, io: Io): Promise<number> {
     trigger: args.values["--trigger"] === "schedule" ? "schedule" : "manual",
     run_url: args.values["--run-url"] ?? null,
     available_at: args.values["--available-at"] ?? null,
+    code_version: args.values["--code-version"] ?? null,
   };
   const save = (path: string, text: string, how?: "append") => writeText(path, text, io.err, how);
 
@@ -82,6 +85,7 @@ export async function liveRun(args: Args, io: Io): Promise<number> {
       source: SOURCE_NAME,
       collected_at: collectedAt,
       client: CLIENT_NAME,
+      code_version: facts.code_version,
       note: "Answers from a live run of this app, stored exactly as received: the source's answers in `entries`, the model's answers in `model_calls`, and the memory the run started with in `memory_before`. Requests to the source carried no login, no key and no cookie. No credential is stored in this file.",
       entries,
       model_calls: modelCalls,
@@ -100,6 +104,8 @@ export async function liveRun(args: Args, io: Io): Promise<number> {
       save(join(state, LATEST_RESULT_FILE), serializeResult(run.result)) &&
       writeJson(join(state, LATEST_DETAILS_FILE), run.details, io.err) &&
       save(join(state, RUN_LOG_FILE), logLine(run.result, facts, file, output), "append") &&
+      (run.result.items.length === 0 ||
+        save(join(state, REPORTED_ITEMS_FILE), reportedLines(run.result), "append")) &&
       writeJson(join(state, MEMORY_FILE), remembered, io.err);
     if (!saved) return 2;
 

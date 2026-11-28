@@ -62,7 +62,7 @@ jobs:
           TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           AVAILABLE_AT: ${{ steps.pages.outputs.base_url || 'https://goldy-g.github.io/brightloop' }}/
-        run: ./run collect --output out/result.json --trigger "$TRIGGER" --run-url "$RUN_URL" --available-at "$AVAILABLE_AT"
+        run: ./run collect --output out/result.json --trigger "$TRIGGER" --run-url "$RUN_URL" --available-at "$AVAILABLE_AT" --code-version "$(git rev-parse HEAD)"
 
       - name: Build the pages
         run: ./run site --out site
@@ -86,7 +86,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add recordings state/run-log.jsonl state/latest-result.json state/latest-details.json
-          if [ "$PUBLISHED" = "true" ]; then git add state/memory.json; fi
+          # What was sent, and what the memory says was sent, are kept together, and only once shown.
+          if [ "$PUBLISHED" = "true" ]; then git add state/memory.json state/reported-items.jsonl; fi
           if git diff --cached --quiet; then
             echo "The run left nothing to record."
           else

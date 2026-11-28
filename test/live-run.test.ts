@@ -129,10 +129,25 @@ describe("the memory across two live runs", () => {
     const details = read(join(first.dir, "state", "latest-details.json"));
     expect(details.started_at).toBe(first.result().run.started_at);
     expect(details.ads.map((a: { id: string }) => a.id).sort()).toEqual([CR(1), CR(2)]);
+    // What was sent is kept, as it was sent, for the pages to show as reported earlier.
+    const reported = () =>
+      readFileSync(join(first.dir, "state", "reported-items.jsonl"), "utf8")
+        .trim()
+        .split("\n")
+        .map((l) => JSON.parse(l));
+    expect(reported()).toEqual([
+      {
+        reported_at: first.result().run.started_at,
+        collected_at: first.result().run.collection.collected_at,
+        source: first.result().run.collection.source,
+        item: first.result().items[0],
+      },
+    ]);
 
     const second = await live("twice", "live-2.json", "2026-11-27T13:00:00Z");
     expect(second.code).toBe(0);
     expect(second.result().items).toEqual([]);
+    expect(reported().length).toBe(1);
     expect(second.result().run.memory).toMatchObject({
       outcome: "nothing_new",
       already_reported: 1,
@@ -198,6 +213,8 @@ describe("what a live run leaves for the pages", () => {
         "https://example.test/runs/41",
         "--available-at",
         "https://example.test/site/",
+        "--code-version",
+        "abc1234",
       ],
     });
     expect(run.code).toBe(0);
@@ -207,12 +224,15 @@ describe("what a live run leaves for the pages", () => {
       trigger: "schedule",
       run_url: "https://example.test/runs/41",
       available_at: "https://example.test/site/",
+      code_version: "abc1234",
       outcome: "new_items",
       summary: "1 new angle in this run.",
       problems: [],
       items: 1,
     });
     expect(read(join(state, "latest-result.json")).items.length).toBe(1);
+    // The recording names the code that made it, so a later replay on other code can be told apart.
+    expect(read(recordingOf(run.dir, "2026-11-26T03-00-00Z")).code_version).toBe("abc1234");
   });
 
   it("records a run as started by hand unless it is told the word 'schedule'", async () => {
@@ -254,6 +274,7 @@ describe("what a live run leaves for the pages", () => {
       trigger: "schedule",
       run_url: null,
       available_at: null,
+      code_version: null,
       outcome: "failed",
       summary: "The run stopped before it could finish (RangeError). No result was written.",
       problems: [],

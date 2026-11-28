@@ -28,8 +28,9 @@ const USAGE = `Usage:
       recordings), and keeps the memory, the latest result and the run log (default folder: state).
 
       --trigger schedule|manual says how the run was started (default: manual). --run-url and
-      --available-at record the run's own page and where its result is published. All three
-      are written to the run log as given.
+      --available-at record the run's own page and where its result is published.
+      --code-version names the code that ran (the workflow passes the commit). All four are
+      written to the run log as given; the code version also goes into the recording.
 
   run site --out <folder> [--state <folder>]
       Builds the pages from the latest result and the run log in the state folder: the result
@@ -75,6 +76,7 @@ const OPTIONS = [
   "--trigger",
   "--run-url",
   "--available-at",
+  "--code-version",
 ] as const;
 type Option = (typeof OPTIONS)[number];
 

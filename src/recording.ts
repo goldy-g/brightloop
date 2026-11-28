@@ -51,6 +51,8 @@ export interface RecordingFile extends Recording {
   format: 1;
   source: string;
   client: string;
+  /** The code that made the recording, as the run was told it. A replay runs today's code. */
+  code_version?: string | null;
   note: string;
 }
 

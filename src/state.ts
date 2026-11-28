@@ -11,12 +11,16 @@ export const RUN_LOG_FILE = "run-log.jsonl";
 export const LATEST_RESULT_FILE = "latest-result.json";
 /** Beside the latest result: what the pages need to name each left-out ad. See docs/live-run.md. */
 export const LATEST_DETAILS_FILE = "latest-details.json";
+/** Every item a live run sent, one line each, so the pages can show what was reported earlier. */
+export const REPORTED_ITEMS_FILE = "reported-items.jsonl";
 
 /** How a run was started and where its result goes, as the caller stated it. */
 export interface RunFacts {
   trigger: "schedule" | "manual";
   run_url: string | null;
   available_at: string | null;
+  /** The code that ran, as the caller named it: a commit, or null when not given. */
+  code_version: string | null;
 }
 
 /** Reads a memory file. A file that does not exist yet is an empty memory, not a problem. */
@@ -29,6 +33,15 @@ export function loadMemory(path: string): { memory: unknown; problem: string | n
   } catch {
     return { memory: [], problem: "memory: the file is not valid JSON; the run started with no memory" };
   }
+}
+
+/** The lines a run adds to the reported items: each item it sent, as it sent it, with when. */
+export function reportedLines(result: CollectedResult): string {
+  const { started_at } = result.run;
+  const { collected_at, source } = result.run.collection;
+  return result.items
+    .map((item) => `${JSON.stringify({ reported_at: started_at, collected_at, source, item })}\n`)
+    .join("");
 }
 
 /** The run log line of a run that finished. */
