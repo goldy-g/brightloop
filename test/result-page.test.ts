@@ -5,7 +5,7 @@ import { join } from "node:path";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { renderResultPage, STALE_AFTER_HOURS } from "../src/site/result-page.ts";
-import { readDetails } from "../src/site/view.ts";
+import { readDetails, readReported } from "../src/site/view.ts";
 import { REPO_ROOT } from "./helpers.ts";
 import { item, logLine, ROOT, result, textOf } from "./page-helpers.ts";
 
@@ -424,6 +424,45 @@ describe("when things are wrong, the page says so and says what he can safely do
     expect(run("2026-11-26T12:00:00Z", "replay", "2026-12-05T12:00:00Z").stale?.hidden).toBe(true);
     // A reader whose clock is behind gets no claim at all.
     expect(run("2026-11-26T12:00:00Z", "live", "2026-11-26T11:00:00Z").age?.textContent).toBe("");
+  });
+});
+
+describe("angles reported in earlier runs", () => {
+  const line = (at: string, angle: string) =>
+    JSON.stringify({
+      reported_at: at,
+      collected_at: at,
+      source: "Google Ads Transparency Center",
+      item: item({ angle }),
+    });
+  const reported = readReported(
+    [
+      line("2026-11-25T09:00:00Z", "Older angle."),
+      "{ damaged",
+      line("2026-11-26T12:34:08Z", "Sent by the run shown."),
+    ].join("\n"),
+  );
+
+  it("are shown on a day with nothing new, labeled as reported earlier with their date and collection time", () => {
+    const html = renderResultPage(result(), [], { root: "", reported });
+    const words = textOf(html);
+    expect(words).toContain("Nothing new");
+    expect(words).toContain("Reported earlier · 1 Sent to you in earlier runs, not new.");
+    expect(words).toContain("Competitor · Lovable · reported 25 Nov 2026 Older angle.");
+    expect(words).toContain("Collected Wed 25 Nov 2026, 11:00 Israel time");
+    expect(html).toContain('<section class="angles" id="reported" aria-label="Reported earlier">');
+  });
+
+  it("never repeat the run shown, never count as new, and keep each Copy target its own", () => {
+    const html = renderResultPage(result({ items: [item()] }), [], { root: "", reported });
+    expect(textOf(html)).not.toContain("Sent by the run shown.");
+    expect(textOf(html)).toContain("1 new angle");
+    expect(html).toContain('data-copy="why-1"');
+    expect(html).toContain('data-copy="why-2"');
+  });
+
+  it("read the file loosely, newest first", () => {
+    expect(reported.map((r) => r.item.angle)).toEqual(["Sent by the run shown.", "Older angle."]);
   });
 });
 

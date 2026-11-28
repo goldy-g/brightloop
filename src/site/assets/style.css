@@ -768,6 +768,13 @@ td .small {
 }
 
 /* The file page */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+  padding-left: var(--s5);
+}
 .examples .chip {
   margin-left: var(--s2);
   vertical-align: 2px;

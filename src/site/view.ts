@@ -83,6 +83,30 @@ const LogLine = z.object({
 });
 export type PageLogLine = z.infer<typeof LogLine>;
 
+/** One item a live run sent, as it sent it. */
+const Reported = z.object({
+  reported_at: ISO_TIME,
+  collected_at: ISO_TIME,
+  source: text(100).optional(),
+  item: Item,
+});
+export type PageReported = z.infer<typeof Reported>;
+
+/** Reads the items sent by earlier runs: one JSON object per line, newest first. A line that cannot be read is left out. */
+export function readReported(text: string): PageReported[] {
+  const lines: PageReported[] = [];
+  for (const raw of text.split("\n")) {
+    if (raw.trim().length === 0) continue;
+    try {
+      const line = Reported.safeParse(JSON.parse(raw));
+      if (line.success) lines.push(line.data);
+    } catch {
+      // Not JSON: left out.
+    }
+  }
+  return lines.reverse();
+}
+
 /** Reads a result file's content. Returns null when it is not a result the pages can show. */
 export function readResult(raw: unknown): PageResult | null {
   return ResultFile.safeParse(raw).data ?? null;

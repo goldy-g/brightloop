@@ -4,7 +4,7 @@
 import { DateTime } from "luxon";
 import { AD_IMAGE_HOST, TIMEZONE } from "../sources.ts";
 import { esc, hostOf, httpsLink, plural } from "./html.ts";
-import type { PageDetails, PageLogLine } from "./view.ts";
+import type { PageDetails, PageLogLine, PageReported } from "./view.ts";
 
 export interface PageContext {
   /** Path from this page to the site's root: "" or "../". */
@@ -13,6 +13,8 @@ export interface PageContext {
   example?: { title: string; shows: string; madeFrom: string };
   /** The side file of the result shown, when it matches it: names each left-out ad. */
   details?: PageDetails | null;
+  /** The items earlier live runs sent, newest first. */
+  reported?: PageReported[];
 }
 
 const NOT_RECORDED = "Not recorded";
@@ -176,11 +178,16 @@ export function renderExamplesPage(
       check(
         "A meaningful correct result",
         "Check one claim against its source, collection time and comparison basis.",
-        link(
+        `${link(
           `${ctx.root}index.html`,
           "The latest live result",
-          "Each angle shows when it was first and last seen, links to the ad at its source, and states the eight-week basis.",
-        ),
+          "Open an angle: a new one, or one under “Reported earlier”. Then check it:",
+        )}<li><ol class="steps small">
+          <li><strong>Source:</strong> “Open the ad at its source” shows the ad on Google's Ads Transparency Center, with the days it was first and last shown.</li>
+          <li><strong>Collection time:</strong> “Collected” at the top of the page, or on the card of an angle reported earlier.</li>
+          <li><strong>Comparison basis:</strong> “Why this is a case” gives the first and last day seen and the eight-week (56-day) bar.</li>
+          <li><strong>What Daniel does next:</strong> the next step, with “Copy the rationale” for his brief.</li>
+        </ol></li>`,
       ),
       check(
         "No relevant change",
@@ -254,6 +261,12 @@ ${parts.body}
 export function whenShort(iso: string): string {
   const t = DateTime.fromISO(iso, { zone: "utc" }).setZone(TIMEZONE);
   return t.isValid ? t.toFormat("ccc d LLL yyyy, HH:mm") : iso;
+}
+
+/** The day of a time, in Israel time: "27 Nov 2026". */
+export function dayOf(iso: string): string {
+  const t = DateTime.fromISO(iso, { zone: "utc" }).setZone(TIMEZONE);
+  return t.isValid ? t.toFormat("d LLL yyyy") : iso;
 }
 
 /** A time as a person reads it, in Israel time. */

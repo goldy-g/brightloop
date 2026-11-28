@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
-import { LATEST_DETAILS_FILE, LATEST_RESULT_FILE, RUN_LOG_FILE } from "../state.ts";
+import { LATEST_DETAILS_FILE, LATEST_RESULT_FILE, REPORTED_ITEMS_FILE, RUN_LOG_FILE } from "../state.ts";
 import { buildExamples } from "./examples.ts";
 import { renderExamplesPage, renderFilesPage, renderLogPage, renderTryPage } from "./pages.ts";
 import { renderResultPage } from "./result-page.ts";
@@ -15,6 +15,7 @@ import {
   type PageResult,
   readDetails,
   readLog,
+  readReported,
   readResult,
 } from "./view.ts";
 
@@ -71,7 +72,8 @@ export async function buildSite(options: { stateDir: string; outDir: string; now
     // Not JSON: the page falls back to the reasons.
   }
 
-  put("index.html", renderResultPage(result, log, { root: "", details }));
+  const reported = readReported(read(REPORTED_ITEMS_FILE, "the reported items") ?? "");
+  put("index.html", renderResultPage(result, log, { root: "", details, reported }));
   put("log.html", renderLogPage(log, { root: "" }));
   put("try.html", renderTryPage({ root: "" }));
   put("files.html", renderFilesPage(result !== null ? resultText : null, logText, { root: "" }));

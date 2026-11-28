@@ -4,10 +4,21 @@ import { LONGEVITY_STRENGTH } from "../core/decide.ts";
 import { TRUST_CAPS } from "../core/trust.ts";
 import { AD_IMAGE_HOST } from "../sources.ts";
 import { esc, hostOf, httpsLink, plural } from "./html.ts";
-import { capital, day, field, notice, type PageContext, page, plainTimes, when, whenShort } from "./pages.ts";
-import type { PageDetails, PageItem, PageLogLine, PageResult } from "./view.ts";
+import {
+  capital,
+  day,
+  dayOf,
+  field,
+  notice,
+  type PageContext,
+  page,
+  plainTimes,
+  when,
+  whenShort,
+} from "./pages.ts";
+import type { PageDetails, PageItem, PageLogLine, PageReported, PageResult } from "./view.ts";
 
-/** A live result older than this is called out of date. A run is expected once a day. */
+/** A live result older than this is called out of date: runs are due twice a day, and can start hours late. */
 export const STALE_AFTER_HOURS = 26;
 const SOURCE_PAGE = "https://adstransparency.google.com";
 const EXTERNAL = 'rel="noopener noreferrer nofollow"';
@@ -50,11 +61,12 @@ ${incomplete ? incompleteNotice(result) : ""}
 ${notice(
   "warn",
   "This result is out of date",
-  `<p>It is <span id="stale-age"></span> old. A run is expected once a day, and no newer one has finished.</p>`,
+  `<p>It is <span id="stale-age"></span> old. Runs are due twice a day, and no newer one has finished.</p>`,
   `Use the angles below as a starting point only. Open each ad and check it is still running before you write a brief. The <a href="${esc(ctx.root)}log.html">run log</a> shows what happened to later runs.`,
   ' id="stale" hidden',
 )}
 ${result.items.length > 0 ? `<section class="angles" aria-label="New angles">${result.items.map((item, i) => itemCard(item, i, source)).join("\n")}</section>` : emptyItems(result)}
+${reportedEarlier(result, ctx.reported ?? [])}
 ${moreAboutRun(result, ctx.details ?? null)}`;
 }
 
@@ -121,7 +133,35 @@ function confidenceLine(confidence: number): string {
   return `<p class="worked">${cap} <span class="small">ad library record</span> × ${LONGEVITY_STRENGTH} <span class="small">staying power is a signal, not proof</span> = ${shown}</p>`;
 }
 
-function itemCard(item: PageItem, index: number, source?: string): string {
+/**
+ * The angles earlier runs sent, so that a day with nothing new still shows the evidence behind
+ * what was sent. Labeled as reported earlier, never as new; the run shown above is left out.
+ */
+function reportedEarlier(result: PageResult, reported: PageReported[]): string {
+  const earlier = reported.filter((entry) => entry.reported_at !== result.run.started_at);
+  if (earlier.length === 0) return "";
+  const cards = earlier.map((entry, i) =>
+    itemCard(entry.item, result.items.length + i, entry.source, {
+      at: entry.reported_at,
+      collectedAt: entry.collected_at,
+    }),
+  );
+  return `
+<section class="angles" id="reported" aria-label="Reported earlier">
+  <div class="intro">
+    <h2>Reported earlier · ${esc(earlier.length)}</h2>
+    <p class="small">Sent to you in earlier runs, not new. Each shows its evidence as collected in the run that reported it.</p>
+  </div>
+  ${cards.join("\n")}
+</section>`;
+}
+
+function itemCard(
+  item: PageItem,
+  index: number,
+  source?: string,
+  reported?: { at: string; collectedAt: string },
+): string {
   const adLink = httpsLink(item.ad_url);
   const image = httpsLink(item.ad_image_url, AD_IMAGE_HOST);
   const machineRead = item.text_source === "machine_read";
@@ -138,7 +178,7 @@ function itemCard(item: PageItem, index: number, source?: string): string {
   return `
 <details class="card angle">
   <summary>
-    <span class="label">Competitor · ${esc(item.competitor)}</span>
+    <span class="label">Competitor · ${esc(item.competitor)}${reported ? ` · reported ${esc(dayOf(reported.at))}` : ""}</span>
     <span class="angle-line">${item.angle ? esc(item.angle) : "Angle not named"}</span>
     <span class="ran">${esc(plural(item.days_running, "day"))}</span>
   </summary>
@@ -150,6 +190,7 @@ function itemCard(item: PageItem, index: number, source?: string): string {
     <div><dt class="label">First seen</dt><dd>${esc(day(item.first_seen))}</dd></div>
     <div><dt class="label">Last seen</dt><dd>${esc(day(item.last_seen))}</dd></div>
     <div><dt class="label">Ads</dt><dd>${esc(item.ads_in_angle)}</dd></div>
+    ${reported ? `<div class="wide"><dt class="label">Collected</dt><dd>${esc(whenShort(reported.collectedAt))} Israel time</dd></div>` : ""}
     <div class="wide"><dt class="label">Seen on</dt><dd>${esc(source ?? capital(item.channel))}</dd></div>
   </dl>
 

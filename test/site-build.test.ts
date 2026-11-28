@@ -138,6 +138,11 @@ describe("the built site", () => {
     expect(list).toContain(
       "A meaningful correct result Check one claim against its source, collection time and comparison basis. The latest live result",
     );
+    expect(list).toContain("Source: “Open the ad at its source”");
+    expect(list).toContain("Collection time:");
+    expect(list).toContain(
+      "Comparison basis: “Why this is a case” gives the first and last day seen and the eight-week (56-day) bar.",
+    );
     expect(list).toContain("No relevant change");
     expect(list).toContain("Unavailable or uncertain evidence");
     expect(list).toContain("Examples are made from prepared input and are not real runs.");
