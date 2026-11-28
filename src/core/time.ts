@@ -121,13 +121,6 @@ export function parseWeek(raw: unknown, zone: string): WeekWindow | null {
   };
 }
 
-export function isInWeek(time: NormalizedTime, week: WeekWindow): boolean {
-  if (time.precision === "day") {
-    return time.localDate >= week.startDate && time.localDate <= week.endDate;
-  }
-  return time.epochMs >= week.startMs && time.epochMs < week.endMs;
-}
-
 export function dateRangeTouchesWeek(firstDate: string, lastDate: string, week: WeekWindow): boolean {
   return firstDate <= week.endDate && lastDate >= week.startDate;
 }

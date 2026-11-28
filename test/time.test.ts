@@ -1,12 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  daysBetween,
-  isInWeek,
-  isValidZone,
-  parseCalendarDate,
-  parseTimestamp,
-  parseWeek,
-} from "../src/core/time.ts";
+import { daysBetween, isValidZone, parseCalendarDate, parseTimestamp, parseWeek } from "../src/core/time.ts";
 
 const ZONE = "Asia/Jerusalem";
 
@@ -120,13 +113,11 @@ describe("the input week", () => {
     expect((week.endMs - week.startMs) / 3_600_000).toBe(169);
   });
 
-  it("places times near the edges by local time, not UTC", () => {
+  it("places its edges by local time, not UTC", () => {
     // Monday 00:00 local is still Sunday in UTC (+03:00).
-    expect(isInWeek(instant("2026-10-18T21:00:00Z"), week)).toBe(true);
-    expect(isInWeek(instant("2026-10-18T20:59:00Z"), week)).toBe(false);
-    // Sunday 23:59 local is +02:00 after the change.
-    expect(isInWeek(instant("2026-10-25T21:59:00Z"), week)).toBe(true);
-    expect(isInWeek(instant("2026-10-25T22:00:00Z"), week)).toBe(false);
+    expect(week.startMs).toBe(Date.parse("2026-10-18T21:00:00Z"));
+    // The next Monday 00:00 local is +02:00 after the change.
+    expect(week.endMs).toBe(Date.parse("2026-10-25T22:00:00Z"));
   });
 
   it("does not accept a week that is not a week", () => {

@@ -47,7 +47,7 @@
   },
   "overrides": [
     {
-      "includes": ["bin/run.cjs"],
+      "includes": ["bin/*.cjs"],
       "linter": {
         "rules": {
           "style": {

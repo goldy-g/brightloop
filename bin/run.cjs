@@ -2,13 +2,7 @@
 // outdated Node.js prints a clear message instead of a syntax error.
 "use strict";
 
-var parts = process.versions.node.split(".");
-var major = Number(parts[0]);
-var minor = Number(parts[1]);
-if (major < 22 || (major === 22 && minor < 18)) {
-  console.error("This needs Node.js 22.18 or newer. Found " + process.version + ".");
-  process.exit(2);
-}
+require("./check-node.cjs");
 
 var path = require("node:path");
 var url = require("node:url");

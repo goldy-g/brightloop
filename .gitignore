@@ -6,6 +6,7 @@ coverage/
 # results of local runs (the fixtures under test/ are tracked)
 /result.json
 /result*.json
+/replay*.json
 /out/
 /site/
 /tmp/
