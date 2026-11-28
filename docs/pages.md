@@ -4,7 +4,7 @@
 
 | Page | What it shows |
 |---|---|
-| Angles | One status line (new angles, when the data was collected, `built_for`; earlier counts behind "Details"). One card per angle, closed to a row: competitor, the angle line and how long it has run. Open, it shows the facts (running, first and last seen, ads, where it was seen), the ad as a thumbnail, the next step (`action`) with Copy for the rationale, and folded: why (`why`), the ad's words, how far to trust it (`confidence`, with how the number is made) and its ads (`source_ids`). Then, folded: what was left out and why (`skipped`, by reason, one row per angle naming it, its competitor, ads, days and the date that matters, its ads behind a control), what the run checked, and its notes (`run.errors`). |
+| Angles | One status line (new angles, when the data was collected, `built_for`; earlier counts behind "Details"). One card per angle, closed to a row: competitor, the angle line and how long it has run. Open, it shows the facts (running, first and last seen, ads, where it was seen), the ad as a thumbnail, the next step (`action`) with Copy for the rationale, and folded: why (`why`), the ad's words, how far to trust it (`confidence`, with how the number is made) and its ads (`source_ids`). Then, folded: what was left out and why (`skipped`, by reason, one row per angle naming it, its competitor, ads, days and the date that matters, its ads behind a control), what the run checked, and its notes (`run.errors`). Below the new angles, "Reported earlier": the angles earlier runs sent, from `state/reported-items.jsonl`, each with the day it was reported and when its data was collected, never shown as new. |
 | Run log | Every live run, newest first: when it started (`started_at`), by schedule (unattended) or by hand, the outcome and number of angles, the model cost (`cost_usd`), and where the result was made available, with the run's own record. |
 | Run a file | Runs a cases file in the browser, with the same engine as the command line, and offers the result as a file. The file is not sent anywhere. |
 | Evidence | The brief's three checks by their own titles: a meaningful correct result, no relevant change, and unavailable or uncertain evidence, each linked to the page that shows it. |
@@ -30,7 +30,7 @@ The colours follow the system setting: a dark theme (warm black, warm off-white 
 
 ## What the pages cannot do
 
-- **Nothing can be written through them.** There is no form and no request. Every page carries a policy that allows only the site's own scripts and the ad images.
+- **Nothing can be written through them.** There is no form and no request. Every page carries a policy that allows only the site's own scripts and the ad images. The policy is set in each page's meta tag, because GitHub Pages cannot send headers. A meta policy cannot forbid framing; the pages hold no form or login, so this exposes nothing to act on.
 - **Untrusted text cannot become markup.** Ad text, angle sentences and reasons are escaped everywhere. A link is written only when it is a plain https link, and an image only when it comes from the ad source's image host.
 - **The pages make no decision.** They show what the result and the run log say.
 

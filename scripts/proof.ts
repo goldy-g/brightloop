@@ -126,7 +126,7 @@ if (!readFileSync(join(OUT, "site", "index.html"), "utf8").includes("<title>"))
   fail("the result page was not built");
 lines.push(`5. Pages: ${built.trim()}`);
 
-console.log("\nPROOF PASSED. No key and no network were used.");
+console.log("\nPROOF PASSED. No key was given, and no command that uses the network was run.");
 for (const line of lines) console.log(`  ${line}`);
 console.log(
   `  Everything was written to ${join("out", "proof")}. Open out/proof/site/index.html to see the pages.`,

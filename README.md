@@ -6,7 +6,9 @@ So this tool collects competitor ads, finds the angles a competitor has kept run
 
 ## Quickstart
 
-Needs Node.js 22.18 or newer. No key, no account and no network use for anything in this section.
+**Use it as Daniel.** Open <https://goldy-g.github.io/brightloop/> and open an angle. "Why this is a case" is the rationale for the brief; "Copy the rationale" puts it on the clipboard, and "Open the ad at its source" shows the ad itself. Add the expected CPA yourself: the tool has no cost data. On a day with nothing new, the angles sent earlier are under "Reported earlier".
+
+**Run it yourself.** Needs Node.js 22.18 or newer. No key, no account and no network use for anything below.
 
 ```bash
 npm ci
@@ -22,11 +24,15 @@ Run it on a cases file. This is the brief's sample:
 Wrote result.json: 1 item(s), 7 skipped, 0 line(s) in run.errors.
 ```
 
+The result goes where `--output` says: here `result.json` in the folder you run from.
+
 Run it on real data: the recorded answers of a live run, replayed.
 
 ```bash
 ./run replay --recording recordings/google-ads-transparency-2026-11-27T09-17-13Z.json --output replay.json
 ```
+
+This is the first live run, and its result in `replay.json` has 8 items.
 
 Prove the whole thing in one command:
 
@@ -34,9 +40,9 @@ Prove the whole thing in one command:
 npm run proof
 ```
 
-It runs the checks (types, lint, tests), then the commands above as separate processes with every key variable removed from their environment, and checks what they wrote. It ends with `PROOF PASSED. No key and no network were used.` and one line per check, or with `PROOF FAILED:` and the reason.
+It runs the checks (types, lint, tests), then the commands above as separate processes with every key variable removed from their environment, and checks what they wrote. It ends with `PROOF PASSED. No key was given, and no command that uses the network was run.` and one line per check, or with `PROOF FAILED:` and the reason.
 
-Exit codes: `0` the result was written; `1` it was written, but the input, the recording or the source could not be used (see `run.errors`); `2` wrong arguments, or the result could not be written. `./run --help` lists every command.
+Exit codes: `0` the result was written; `1` it was written, but the input, the recording or the source could not be used (see `run.errors`), or a live run stopped and wrote no result (its line in the run log says why); `2` wrong arguments, or a file could not be written. `./run --help` lists every command.
 
 ## The result
 
@@ -51,7 +57,7 @@ Strict JSON. This is the sample's result, cut short: one of the seven skipped en
       "source_ids": ["ad-117"],
       "confidence": 0.48,
       "action": "Write the brief for this angle and use the reason given here as its rationale. Add the expected CPA yourself: this tool has no cost data and does not estimate one.",
-      "why": "Lovable's ad on meta has run for 78 days, more than 11 weeks: from 2 August to 19 October 2026. A case needs eight weeks (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do.",
+      "why": "Lovable's ad on Meta has run for 78 days, more than 11 weeks: from 2 August to 19 October 2026. A case needs eight weeks (56 days). Staying power this long is a useful signal that the angle is worth a brief. It is not proof that the ad converts: no performance data for it is available here. The confidence number says how far this evidence can be trusted. It says nothing about how an ad will do.",
       "competitor": "Lovable",
       "ad_text": "Build an app in a weekend. No code.",
       "days_running": 78,
@@ -88,8 +94,9 @@ Every input id ends up in exactly one place: one item's `source_ids`, or `skippe
 - **Ads only.** Pricing and launch signals are outside the chosen problem. They go to `skipped` with that reason.
 - **The unit is the angle:** the ads of one competitor that make the same promise. It runs from the first sighting of its earliest ad to the last sighting of its latest.
 - **Eight weeks.** An angle seen for 56 days or more, and still seen in the input week, becomes an item. A newer one is skipped, with how long it has run.
-- **The first time a competitor is checked**, its three longest-running angles that have run eight weeks become items. Its other angles that have run eight weeks are listed as known: skipped with that reason, remembered, and never queued.
-- **After that**, an angle becomes an item only when it reaches eight weeks after that first check. An angle that had already run eight weeks on the day of the first check is known, even when a later run is the first to see it: the source gives a different slice of a competitor's ads each time. At most three new angles per competitor in one run; any beyond three wait for the next run.
+- **Without a memory** (a file run without `--memory`), every angle that has run eight weeks is an item.
+- **With a memory** (the live app): the first time a competitor is checked, its three longest-running angles that have run eight weeks become items, and its other ones are listed as known, never queued. After that, an angle becomes an item only when it reaches eight weeks after that first check, even when a later run is the first to see it: the source gives a different slice of a competitor's ads each time. At most three new angles per competitor in one run; any beyond three wait for the next run.
+- **Dates that cannot be true are no evidence.** An ad said to be seen after the run started is left out, and no length is worked out from it.
 - **Once.** An angle that was reported, or listed as known, does not come up again. A run with nothing new says so.
 
 What the rule never does:
@@ -108,7 +115,7 @@ What the rule never does:
 
 All three call the same function, `runEngine` in `src/core/engine.ts`. Only the source of the signals differs. A replay sends nothing and labels its result as a replay; an answer the recording does not hold is reported as missing, never filled in.
 
-The live run is started every day by `.github/workflows/daily-run.yml`. It records every answer in `recordings/`, keeps its state in `state/` (the memory, the latest result and its side file for the pages, one line per run in the run log), and publishes the pages to <https://goldy-g.github.io/brightloop/>. More in [docs/live-run.md](docs/live-run.md) and [docs/pages.md](docs/pages.md).
+The live run is started twice a day by `.github/workflows/daily-run.yml` (GitHub can start a scheduled run hours late). It records every answer in `recordings/`, keeps its state in `state/` (the memory, the latest result and its side file, every item it sent, one line per run in the run log), and publishes the pages to <https://goldy-g.github.io/brightloop/>. `./run site --out <folder>` builds the same pages locally; it uses esbuild, a dev dependency that `npm ci` installs. More in [docs/live-run.md](docs/live-run.md) and [docs/pages.md](docs/pages.md).
 
 ## Where the model is, and where it is not
 

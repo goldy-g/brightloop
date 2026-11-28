@@ -28,14 +28,16 @@ A replay runs the same code on that file:
 - A model answer is found by the step, the model id, the prompt version and the exact input. Change a prompt and the old answers stop matching.
 - `--cases <file>` writes the collected signals as a cases file. A file run on it gives the same items.
 
-The recording in this repository is the live run of 27 November 2026, which started with an empty memory: 174 ads, 158 images read, 3 grouping calls, a metered cost of $0.040397. It gave 8 items and listed 19 angles as known. One of the "ads" the source gave was a picture of an error page; it is skipped with that reason.
+The first recording, `google-ads-transparency-2026-11-27T09-17-13Z.json`, is the live run of 27 November 2026, which started with an empty memory: 174 ads, 158 images read, 3 grouping calls, a metered cost of $0.040397. It gave 8 items and listed 19 angles as known. One of the "ads" the source gave was a picture of an error page; it is skipped with that reason. Every later live run adds its own recording.
+
+A replay runs today's code on recorded answers, so it reproduces a run only for the code that made it. The runs of 27 November 10:54 and 11:34 were made before the first-check fix and now replay to 0 items. From 28 November, each recording and run log line names the code that made it (`code_version`).
 
 ## The memory
 
 The engine keeps no state. It is handed the memory and hands back the updated one. The memory is one list with two kinds of entry: `reported` (an earlier run sent the angle as an item) and `known` (the angle had already run eight weeks when its competitor was first checked, and was never sent).
 
-- **A live run** reads it from `state/memory.json` and writes it back.
-- **A file run** has none, so every competitor is checked for the first time: its three longest-running angles are items and the rest are skipped as known. With `--memory <file>` it uses that file.
+- **A live run** reads it from `state/memory.json` and writes it back, last of all its files. If the memory cannot be read in full, the run stops before collecting, logs a failed line and leaves the memory as it was: otherwise it would send again what was sent before. A run that could not check everything keeps only the angles it sent, not the ones it would list as known.
+- **A file run** has none, so every angle that has run eight weeks is an item; the first-check rule and the limit per competitor are for a run that remembers. With `--memory <file>` it uses that file, and the rules of a live run apply.
 - **A replay** uses the memory as it was when the run was recorded, and changes no state.
 
 An angle is recognized again by its ads, never by the model's wording: the same competitor, and at least one ad with the same id or the same text. Only what actually left as an item is remembered as reported.
@@ -44,15 +46,23 @@ An angle is recognized again by its ads, never by the model's wording: the same 
 
 ## The daily run
 
-`.github/workflows/daily-run.yml` starts a live run on a schedule, and can be started by hand. One run:
+`.github/workflows/daily-run.yml` starts a live run twice a day (03:17 and 15:17 UTC), and can be started by hand. GitHub can start a scheduled run hours late. One run:
 
-1. Collects, has the model read and group the ads, and decides (`./run collect`). The API key comes from a repository secret. No step prints it.
-2. Commits the run's record to the repository: the answers in `recordings/`, and the state in `state/`: the memory, the latest result, its side file and the run log.
-3. Builds the pages from that state and publishes them.
+1. Runs the checks (`npm run check`), so the key is spent only on code that passes them. Then collects, has the model read and group the ads, and decides (`./run collect`). The API key comes from a repository secret. No step prints it.
+2. Builds the pages and publishes them.
+3. Commits the run's record to the repository: the answers in `recordings/`, the latest result, its side file and the run log. The memory and the list of sent items are committed only when the pages were published, so an angle is never remembered as sent when no page showed it. The run starts from the tip of `main` and rebases before it pushes.
 
 Every run adds one line to `state/run-log.jsonl`: when it started, whether the schedule or a person started it, how it ended, and the link to the run's own page on GitHub, where anyone can check what started it.
 
 A run that could not check everything, or that broke, still leaves its line and still publishes the pages, which then say so. The run is marked as failed on GitHub.
+
+Nothing alerts anyone when a scheduled run does not start: GitHub can start one hours late, and disables a schedule after 60 days without repository activity. The page shows an out-of-date notice once the result is 26 hours old; that notice is the only signal. A proper setup would add an external heartbeat check, which needs an account we did not create.
+
+The run data is committed to `main`, beside the code, so that one clone holds everything needed to replay any run. The cost is a history with a bot commit per run; a separate data branch would keep the two apart.
+
+## What was sent
+
+Every item a live run sends is appended to `state/reported-items.jsonl`, as it was sent, with when it was reported and collected. The result page shows them under "Reported earlier", so a day with nothing new still shows the evidence behind what was sent, never as new. The file was started on 28 November from the three committed results that sent items (the runs of 27 November 09:17, 10:54 and 11:34: 8, 1 and 2 items), copied as they are.
 
 ## The side file for the pages
 
