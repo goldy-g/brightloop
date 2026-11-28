@@ -269,6 +269,13 @@ describe("the result page", () => {
               placed_by_other_advertisers: 0,
             },
             {
+              competitor: "v0",
+              landing_domain: "v0.dev",
+              ads: 0,
+              source_reports_between: null,
+              placed_by_other_advertisers: 0,
+            },
+            {
               competitor: "Bolt",
               landing_domain: "bolt.new",
               ads: null,
@@ -281,9 +288,50 @@ describe("the result page", () => {
         ROOT,
       ),
     );
-    expect(page).toContain("Lovable ads to lovable.dev Collected 100 of the 1000 to 2000 the source has.");
-    expect(page).toContain("v0 ads to v0.app The source has no ads for this address.");
-    expect(page).toContain("Bolt ads to bolt.new No usable answer from the source.");
+    // One row per competitor, with its addresses, then what came back; counts are competitors.
+    expect(page).toContain("What this run checked 3 competitors");
+    expect(page).toContain(
+      "Lovable lovable.dev Collected 100 of the 1,000 to 2,000 ads the source has, in its order.",
+    );
+    expect(page).toContain(
+      "v0 v0.app, v0.dev No ads on the source lead to v0.app or v0.dev, so v0 is not covered.",
+    );
+    expect(page).toContain("Bolt bolt.new No usable answer from the source.");
+  });
+
+  it("shows the run's notes for a person: grouped, without what the rows above state, every line one click away", () => {
+    const errors = [
+      "collect: Google Ads Transparency Center, Lovable (lovable.dev): the source reports between 1000 and 2000 matching ads; only the first 100, in the source's order, were collected",
+      "collect: Google Ads Transparency Center, v0: no ads were found under its own landing domains (v0.app, v0.dev), so this run does not cover it",
+      "collect: Google Ads Transparency Center, Bolt (bolt.new): 2 entries in the answer could not be read and were left out",
+      "signal CR1: the ad's text is an error page, not an ad; skipped",
+      "signal CR2: the ad's text is an error page, not an ad; skipped",
+      "ads: 3 ad(s) had no text that could be read; each is in skipped with its reason",
+      "something without a known prefix",
+    ];
+    const asked = [
+      {
+        competitor: "Lovable",
+        landing_domain: "lovable.dev",
+        ads: 100,
+        source_reports_between: [1000, 2000] as [number, number],
+        placed_by_other_advertisers: 0,
+      },
+    ];
+    const words = textOf(renderResultPage(result({ errors, asked }), [], ROOT));
+    expect(words).toContain(
+      "Notes on this run run.errors 4 Bolt (bolt.new): 2 entries in the answer could not be read and were left out. The ad's text is an error page, not an ad. Ad ids · 2 CR1 CR2 3 ad(s) had no text that could be read; each is in skipped with its reason. Something without a known prefix. Every line as written · 7",
+    );
+    // What the rows above state is not repeated as a note, but stays in the lines as written.
+    const notes = words.slice(words.indexOf("Notes on this run"), words.indexOf("Every line as written"));
+    expect(notes).not.toContain("matching ads");
+    expect(notes).not.toContain("landing domains");
+    expect(words).toContain("only the first 100, in the source's order, were collected");
+    // Without the rows above, nothing is left out of the notes.
+    const alone = textOf(renderResultPage(result({ errors }), [], ROOT));
+    expect(alone).toContain(
+      "Notes on this run run.errors 6 Lovable (lovable.dev): the source reports between 1000 and 2000",
+    );
   });
 });
 

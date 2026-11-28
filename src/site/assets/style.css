@@ -614,6 +614,36 @@ blockquote {
   gap: var(--s2);
 }
 
+/* What the run checked: one aligned row per competitor */
+.coverage {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+}
+.coverage li {
+  display: grid;
+  grid-template-columns: 6rem 9rem minmax(0, 1fr);
+  gap: var(--s1) var(--s4);
+  align-items: baseline;
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--border);
+}
+.coverage li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.coverage .who {
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+.coverage .where,
+.raw {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 /* Notices: what went wrong, and what to do */
 .notice {
   gap: var(--s2);
@@ -727,6 +757,12 @@ td .small {
   }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .coverage li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .coverage .what {
+    grid-column: 1 / -1;
   }
   thead {
     display: none;

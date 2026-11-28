@@ -99,7 +99,7 @@ function statusLine(result: PageResult): string {
   <p class="headline">${esc(headline)}</p>
   <p class="meta">${meta}<span id="age"></span></p>
   ${result.built_for ? field(`built_for: ${result.built_for}`) : ""}
-  ${counts.length > 0 ? `<details><summary>Details</summary><ul>${counts.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></details>` : ""}
+  ${counts.length > 0 ? `<details><summary class="toggle">Details</summary><ul>${counts.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></details>` : ""}
 </section>`;
 }
 
@@ -223,7 +223,7 @@ function itemCard(
 
 /** Ad ids, closed behind a small control: they mean little to a person, but they are the record. */
 function ids(list: (string | number)[]): string {
-  return `<details class="ids-toggle"><summary>Ad ids · ${esc(list.length)}</summary><ul class="ids">${list.map((id) => `<li><code class="chip">${esc(id)}</code></li>`).join("")}</ul></details>`;
+  return `<details class="ids-toggle"><summary class="toggle">Ad ids · ${esc(list.length)}</summary><ul class="ids">${list.map((id) => `<li><code class="chip">${esc(id)}</code></li>`).join("")}</ul></details>`;
 }
 
 type AdLine = { id: string | number; words: string | null; url: string | null };
@@ -309,36 +309,43 @@ function moreAboutRun(result: PageResult, details: PageDetails | null): string {
     : `<section class="folds" aria-label="About this run">${parts.join("\n")}</section>`;
 }
 
+const count = (n: number) => n.toLocaleString("en-US");
+
+/** What the run asked the source, one row per competitor: its addresses, then what came back. */
 function coverageFold(result: PageResult): string {
   const asked = result.run.collection?.asked ?? [];
   if (asked.length === 0) return "";
-  const rows = asked
-    .map((a) => {
-      const between = a.source_reports_between;
+  const source = result.run.collection?.source ?? "the source";
+  const byCompetitor = new Map<string, typeof asked>();
+  for (const a of asked) byCompetitor.set(a.competitor, [...(byCompetitor.get(a.competitor) ?? []), a]);
+  const said = (a: (typeof asked)[number]) => {
+    const between = a.source_reports_between;
+    const other = a.placed_by_other_advertisers
+      ? ` ${count(a.placed_by_other_advertisers)} placed by another company, left out.`
+      : "";
+    if (a.ads === null) return "No usable answer from the source.";
+    if (between !== null && between[1] > a.ads) {
       const total =
-        between === null
-          ? ""
-          : between[0] === between[1]
-            ? String(between[0])
-            : `${between[0]} to ${between[1]}`;
-      const other = a.placed_by_other_advertisers
-        ? ` ${a.placed_by_other_advertisers} placed by another company, left out.`
-        : "";
-      const counts =
-        a.ads === null
-          ? "No usable answer from the source."
-          : a.ads === 0
-            ? "The source has no ads for this address."
-            : between !== null && between[1] > a.ads
-              ? `Collected ${a.ads} of the ${total} the source has.${other}`
-              : `Collected ${between !== null ? "all " : ""}${plural(a.ads, "ad")}.${other}`;
-      return `<li><p><strong>${esc(a.competitor)}</strong> <span class="small">ads to ${esc(a.landing_domain)}</span></p><p class="small">${esc(counts)}</p></li>`;
-    })
-    .join("");
+        between[0] === between[1] ? count(between[0]) : `${count(between[0])} to ${count(between[1])}`;
+      return `Collected ${count(a.ads)} of the ${total} ads the source has, in its order.${other}`;
+    }
+    return `Collected ${between !== null ? "all " : ""}${plural(a.ads, "ad").replace(/^\d+/, count(a.ads))}.${other}`;
+  };
+  const rows = [...byCompetitor.entries()].map(([competitor, list]) => {
+    const domains = list.map((a) => a.landing_domain);
+    // A competitor with no ads under any of its own addresses is not covered. Nothing is taken
+    // from a parent company in its place.
+    const text = list.every((a) => a.ads === 0)
+      ? `No ads on ${source} lead to ${domains.join(" or ")}, so ${competitor} is not covered.`
+      : list.length === 1
+        ? said(list[0] as (typeof asked)[number])
+        : list.map((a) => `${a.landing_domain}: ${said(a)}`).join(" ");
+    return `<li><span class="who">${esc(competitor)}</span><span class="where">${esc(domains.join(", "))}</span><span class="what">${esc(text)}</span></li>`;
+  });
   return fold(
     "What this run checked",
-    `<ul class="reasons">${rows}</ul>`,
-    esc(plural(asked.length, "address", "addresses")),
+    `<ul class="coverage">${rows.join("")}</ul>`,
+    esc(plural(byCompetitor.size, "competitor")),
   );
 }
 
@@ -420,7 +427,7 @@ function skippedFold(result: PageResult, details: PageDetails | null): string {
               last_seen: group?.last_seen ?? first?.last_seen ?? null,
             }),
           ].filter((part) => part);
-          return `<li><p class="row-title">${line}</p><p class="small">${esc(facts.join(" · "))}</p><details class="ids-toggle"><summary>Ads · ${esc(list.length)}</summary>${adItems(ads)}</details></li>`;
+          return `<li><p class="row-title">${line}</p><p class="small">${esc(facts.join(" · "))}</p><details class="ids-toggle"><summary class="toggle">Ads · ${esc(list.length)}</summary>${adItems(ads)}</details></li>`;
         });
       return fold(esc(label), `<ul class="reasons">${items.join("")}</ul>`, esc(count(rows)));
     })
@@ -428,12 +435,42 @@ function skippedFold(result: PageResult, details: PageDetails | null): string {
   return fold(title, body, esc(result.skipped.length));
 }
 
+// The engine writes each line of run.errors with a fixed prefix: "signal <id>: ...", "collect:
+// <source>, <competitor> ...", or a kind such as "ads:". The page reads only these prefixes.
+const SIGNAL_NOTE = /^signal (\S+): (.+?)(?:; skipped)?$/;
+const SOURCE_NOTE = /^collect: [^,]+, (.+)$/;
+const KIND_NOTE = /^(?:ads|input|memory|model|cost|accounting|output check): (.+)$/;
+// Two notes about the source that "What this run checked" states row by row.
+const SHOWN_ABOVE = [
+  /: the source reports .+ matching ads; only the first \d+/,
+  /: no ads were found under its own landing domains /,
+];
+
+/**
+ * The run's notes for a person: the same note once, with the ads it is about behind a fold, and
+ * no note that the rows above already state. Every line, as written, stays one click away.
+ */
 function notesFold(result: PageResult): string {
   const { errors } = result.run;
   if (errors.length === 0) return "";
+  const covered = (result.run.collection?.asked ?? []).length > 0;
+  const notes = new Map<string, (string | number)[]>();
+  for (const line of errors) {
+    if (covered && line.startsWith("collect: ") && SHOWN_ABOVE.some((p) => p.test(line))) continue;
+    const signal = SIGNAL_NOTE.exec(line);
+    const text = signal?.[2] ?? SOURCE_NOTE.exec(line)?.[1] ?? KIND_NOTE.exec(line)?.[1] ?? line;
+    const sentence = capital(plainTimes(text)).replace(/([^.])$/, "$1.");
+    const ids = notes.get(sentence) ?? [];
+    if (signal?.[1]) ids.push(signal[1]);
+    notes.set(sentence, ids);
+  }
+  const rows = [...notes.entries()].map(
+    ([sentence, list]) => `<li><p>${esc(sentence)}</p>${list.length > 0 ? ids(list) : ""}</li>`,
+  );
+  const raw = `<details class="ids-toggle"><summary class="toggle">Every line as written · ${esc(errors.length)}</summary><ul class="small reasons raw">${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>`;
   return fold(
     `Notes on this run ${field("run.errors")}`,
-    `<ul class="small reasons">${errors.map((e) => `<li>${esc(plainTimes(e))}</li>`).join("")}</ul>`,
-    esc(errors.length),
+    `${rows.length > 0 ? `<ul class="reasons">${rows.join("")}</ul>` : ""}${raw}`,
+    esc(rows.length),
   );
 }
