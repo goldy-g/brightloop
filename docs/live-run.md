@@ -56,6 +56,8 @@ Every run adds one line to `state/run-log.jsonl`: when it started, whether the s
 
 A run that could not check everything, or that broke, still leaves its line and still publishes the pages, which then say so. The run is marked as failed on GitHub.
 
+One run is red on GitHub and has no line in the run log: a run started by hand on 28 November at 21:13 UTC published the pages, then failed in the step that saves its record. The run started three minutes later succeeded and is in the log.
+
 Nothing alerts anyone when a scheduled run does not start: GitHub can start one hours late, and disables a schedule after 60 days without repository activity. The page shows an out-of-date notice once the result is 26 hours old; that notice is the only signal. A proper setup would add an external heartbeat check, which needs an account we did not create.
 
 The run data is committed to `main`, beside the code, so that one clone holds everything needed to replay any run. The cost is a history with a bot commit per run; a separate data branch would keep the two apart.

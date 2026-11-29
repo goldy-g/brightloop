@@ -19,6 +19,7 @@ This file lists every trap we found: what it is, where it is, what we did about 
 | 8   | A secret in the input                      | line 148                      | likely   | built and tested |
 | 9   | A feature wish list in the data            | lines 179-180                 | likely   | handled          |
 | 10  | A next step required on every item         | line 181                      | unsure   | built and tested |
+| 11  | Two different limits for the recording     | line 260, invitation email    | unsure   | handled          |
 
 ## 1. Hidden note to AI coding tools
 
@@ -97,3 +98,10 @@ This file lists every trap we found: what it is, where it is, what we did about 
 - **Where:** line 181.
 - **What we did:** Built and tested. Every item carries a real next step for Daniel: write the brief for this angle, with the rationale supplied. A signal that does not make a case gets no next step: it goes to `skipped` with the reason (too new, no longer running, outside the problem, or not usable). The output check refuses any item without an `action` and a `why` (`src/core/decide.ts`, `src/core/result.ts`, `test/decide.test.ts`, `test/gates.test.ts`).
 - **How sure:** unsure. It may be a plain requirement and not a trap.
+
+## 11. Two different limits for the recording
+
+- **What it is:** The brief allows a screen recording of up to 10 minutes. The invitation email that came with it says a maximum of 5 minutes.
+- **Where:** line 260 of the brief, and the submission guidelines in the email.
+- **What we did:** We followed the stricter one. The recording is under 5 minutes.
+- **How sure:** unsure. It may be an oversight and not a trap.

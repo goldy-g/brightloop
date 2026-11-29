@@ -5,7 +5,7 @@ Built from scratch for this assignment, with Claude Code. The app itself calls C
 ## What happened to the user?
 
 - Daniel, the paid ads manager, first asked for volume: "Give me more ad ideas; I'm always short of fresh angles."
-- Then the real episode: "Ideas aren't the bottleneck; approvals are. I have 30 ideas in a doc, and four got approved last month. Briefs come back from Maya two or three times when they lack a rationale and an expected CPA."
+- Then the real episode (simulated): "Ideas aren't the bottleneck; approvals are. I have 30 ideas in a doc, and four got approved last month. Briefs come back from Maya two or three times when they lack a rationale and an expected CPA."
 - What gets one approved: "The rationale that gets a brief approved is that a competitor has been running the angle for at least eight weeks. I treat longevity as a useful signal, not proof of conversions; a brand-new ad hasn't shown that staying power."
 - Maya, who approves his briefs: "Daniel's ad ideas are volume for volume's sake." Asked again at the end what to build, Daniel repeated his first request.
 
