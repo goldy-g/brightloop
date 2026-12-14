@@ -1,1006 +1,1046 @@
 {
   "format": 1,
-  "started_at": "2026-12-14T05:43:28Z",
+  "started_at": "2026-12-14T19:17:41Z",
   "ads": [
     {
-      "id": "CR11831079168836108289",
+      "id": "CR14300592042986700801",
       "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-app/builder | Build Your Product With AI - Describe what…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11831079168836108289?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1690076054504600251",
-      "first_seen": "2026-06-26",
-      "last_seen": "2026-12-14",
-      "group": "lovable-744645c5"
-    },
-    {
-      "id": "CR15024896427295768577",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Build anything you describe - Official…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15024896427295768577?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2837629994087837760",
-      "first_seen": "2026-08-14",
-      "last_seen": "2026-12-14",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR02921240397424361473",
-      "competitor": "Lovable",
-      "words": "www.lovable.dev/ | Internal tool builder | Describe the internal tool you need…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02921240397424361473?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5504769226422732956",
-      "first_seen": "2026-09-23",
-      "last_seen": "2026-12-14",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR14511049391860613121",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Website builder - Create a website with AI…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14511049391860613121?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5356300399298321223",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR03222521289403006977",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | AI website builder - Create a website with…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03222521289403006977?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2525920306857224846",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR12157879004140929025",
-      "competitor": "Lovable",
-      "words": "Lovable | AI game maker - Build with AI - Describe your…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12157879004140929025?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13287561848865387802",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": "lovable-a4a6711f"
-    },
-    {
-      "id": "CR05054744888948555777",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Build anything you describe - Official…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05054744888948555777?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17293778253853025347",
-      "first_seen": "2026-08-14",
-      "last_seen": "2026-12-14",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR12922052779584782337",
-      "competitor": "Lovable",
-      "words": "www.lovable.dev/ | Supabase built in - Start free | Lovable builds full…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12922052779584782337?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5591367142646247628",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": "lovable-963d3a16"
-    },
-    {
-      "id": "CR04384241910689038337",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/vibe-coding | Describe it in plain language - Describe it,…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04384241910689038337?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/878675857272348820",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR16426140949408645121",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-website/builder | Create a website with AI | Describe the…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16426140949408645121?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15142792545785437862",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR13612843499723423745",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable login - Build something Lovable | Describe…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13612843499723423745?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9823125677576609204",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2e88c9b4"
-    },
-    {
-      "id": "CR01703266699677007873",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/website/templates | Over 60 million projects - Design templates…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01703266699677007873?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7923945562229696109",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR16663774411790221313",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Official website - Official site |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16663774411790221313?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11672848785013214576",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR11893843381358428161",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Website templates - Create a website with AI…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11893843381358428161?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2714990147277345045",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR03436956293389090817",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/vibe-coding/ai | Generate code with AI - Describe it, get…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03436956293389090817?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8863006632569083275",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR08998699523052142593",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08998699523052142593?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": null
-    },
-    {
-      "id": "CR18059313499347091457",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/vibe-coding | AI - From prompt to running app |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR18059313499347091457?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1275642106260473072",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR08565814098615336961",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/website-builder | Create a website with AI - Describe it.…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08565814098615336961?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11400118260234982438",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR01584618296844484609",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/prototypes | AI prototyping tool - AI prototype generator |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01584618296844484609?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15215338975787052348",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-dc11b5aa"
-    },
-    {
-      "id": "CR16008175210565992449",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/website-builder | Supabase built in - Supabase set up for…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16008175210565992449?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3592071856517108586",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-963d3a16"
-    },
-    {
-      "id": "CR11578788666700464129",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/designers | AI design tool - AI - Start free…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11578788666700464129?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7220896067681884271",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-dc11b5aa"
-    },
-    {
-      "id": "CR01711277191641169921",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-website/builder | Redesign your existing site - Design…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01711277191641169921?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17017194740349455345",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": "lovable-e1b7e0a1"
-    },
-    {
-      "id": "CR15081602914864594945",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable pricing - Build something Lovable | Lovable…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15081602914864594945?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14428589170652058216",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR00883935064432312321",
-      "competitor": "Lovable",
-      "words": "www.lovable.dev/ai/website-builder | Best No-Code App Builder for Designers | Lovable |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00883935064432312321?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12206273239941270744",
-      "first_seen": "2026-01-21",
-      "last_seen": "2026-12-14",
-      "group": "lovable-dc11b5aa"
-    },
-    {
-      "id": "CR11774020150351626241",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ki/website | KI-Website-Builder - In Minuten online | Kostenlos…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11774020150351626241?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14058499239702373794",
-      "first_seen": "2026-09-04",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR11636848240766222337",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Build an App With AI - Build Your…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11636848240766222337?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10812818602225605334",
-      "first_seen": "2026-06-26",
-      "last_seen": "2026-12-14",
-      "group": "lovable-744645c5"
-    },
-    {
-      "id": "CR15760243344321544193",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-app/builder | Build an App With AI - Describe It,…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15760243344321544193?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2647219566492982405",
-      "first_seen": "2026-06-26",
-      "last_seen": "2026-12-14",
-      "group": "lovable-744645c5"
-    },
-    {
-      "id": "CR01387537537714618369",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Redesign your existing site - A live link…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01387537537714618369?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8110498522581568515",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-e1b7e0a1"
-    },
-    {
-      "id": "CR11773471322250674177",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11773471322250674177?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": null
-    },
-    {
-      "id": "CR17908924497923145729",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/tools | AI internal tools builder - Lovable | Start…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17908924497923145729?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17371340359689226878",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR04273635851298144257",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/website-builder | Start free - Design websites with AI -…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04273635851298144257?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5287017177536032871",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-e1b7e0a1"
-    },
-    {
-      "id": "CR15270523029973630977",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Enterprise app builder - Build with AI |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15270523029973630977?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8621092532529739300",
-      "first_seen": "2026-10-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR16873767526239043585",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/tools | AI internal tools builder - AI - Start…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16873767526239043585?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13399442472524217140",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR02523357788218851329",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/website-builder | Over 60 million projects - AI - Start…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02523357788218851329?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4742131913458472974",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR17115042296253906945",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-website/builder | Free website builder - From idea to live…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17115042296253906945?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4575412744642010907",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR11975799225746194433",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-website/builder | Lovable - Describe it. Get a website |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11975799225746194433?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6678292950656215126",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR11194774438174261249",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/founders | AI app builder for startups - Build with…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11194774438174261249?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14179058388568816667",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-744645c5"
-    },
-    {
-      "id": "CR10725777650267193345",
-      "competitor": "Lovable",
-      "words": "Sponsored | Lovable | Your site, ready to publish - Describe it.…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10725777650267193345?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2753057685498469570",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR05047255668575174657",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Design websites with AI - Lovable - Design,…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05047255668575174657?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11437132201818033577",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR04332848263305625601",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Over 60 million projects - Official…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04332848263305625601?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17703551303023051371",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR09666855593742172161",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/teams/ai | Software creation platform - Replace the spreadsheet…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09666855593742172161?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14988469911601147131",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR12528825090294415361",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/website/templates | Website templates - Over 60 million…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12528825090294415361?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1534425417226513311",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR01319654926766309377",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/enterprise | Lovable - Software creation platform - Official…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01319654926766309377?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/749293929274390453",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR17131248273013604353",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/vibe-coding | Live URL when it's done - Deploys itself…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17131248273013604353?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13589860236166408205",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR04066151547505999873",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/vibe-coding | Software creation platform - Describe it, get a…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04066151547505999873?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11992786885687673260",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR07658427559264124929",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07658427559264124929?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": null
-    },
-    {
-      "id": "CR06528780791671947265",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Describe it. Get a website - Create a…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06528780791671947265?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4209726784792741206",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR12280022651358937089",
-      "competitor": "Lovable",
-      "words": "www.lovable.dev/marketers | Landing Page vs Homepage: What's the Real Difference? |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12280022651358937089?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7261775651764302144",
-      "first_seen": "2026-10-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-904da2bc"
-    },
-    {
-      "id": "CR15132536691509690369",
-      "competitor": "Lovable",
-      "words": "www.lovable.dev/tools | 10 Trello Alternatives for Project Management in 2026 | Lovable…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15132536691509690369?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13922449235238891533",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5887492e"
-    },
-    {
-      "id": "CR16831501062316752897",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Coloque seu site no ar hoje - Plano…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16831501062316752897?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5473912999355601191",
+      "words": "Lovable | www.lovable.dev/criador/sites-ia | Criador de sites com IA grátis - Crie…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14300592042986700801?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11081720440728716956",
       "first_seen": "2026-07-30",
       "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
+      "group": "lovable-2cc9b56c"
     },
     {
-      "id": "CR08723581922573287425",
+      "id": "CR17386534154060955649",
       "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Vibe coding | Lovable writes the code, then…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08723581922573287425?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11133993546142544009",
-      "first_seen": "2026-10-09",
+      "words": "Lovable | www.lovable.dev/criador-sites/ia | Coloque seu site no ar hoje - Plano…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17386534154060955649?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/519380269891053802",
+      "first_seen": "2026-07-30",
       "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
+      "group": "lovable-281eebd2"
     },
     {
-      "id": "CR01319537038503968769",
+      "id": "CR10897667326694391809",
       "competitor": "Lovable",
-      "words": "www.lovable.dev/prototypes | 3D Model Viewers – AI-Powered Web-Based 3D Rendering |… |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01319537038503968769?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6224827614073126803",
+      "words": "Lovable | www.lovable.dev/criador-sites/ia | Lovable: criador de site c/ IA - IA…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10897667326694391809?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7508008720272270098",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR17292623766420979713",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador/sites-ia | Criador de sites com IA grátis - Vá…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17292623766420979713?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/18127553866416151526",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-2cc9b56c"
+    },
+    {
+      "id": "CR02349586022762807297",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Eigene App erstellen - Der Code gehört dir…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02349586022762807297?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2842723620624522681",
+      "first_seen": "2026-09-18",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1560597c"
+    },
+    {
+      "id": "CR15230991360707264513",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Lovable - Create websites and apps | Create…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15230991360707264513?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3443849152706187784",
       "first_seen": "2026-09-10",
       "last_seen": "2026-12-14",
-      "group": "lovable-b130f806"
+      "group": "lovable-2d0233e7"
     },
     {
-      "id": "CR03521937547099897857",
+      "id": "CR09972753025808203777",
       "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-website/builder | Website builder - Describe it. Get a…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03521937547099897857?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17845566446188336609",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR13072175046359777281",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/developers | AI app generator - Start free | Generate…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13072175046359777281?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6004910129784287066",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR03434408724947533825",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Native integrations - From idea to live site…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03434408724947533825?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5363483578131051675",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR04715277545820389377",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Official website | Over 60 million…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04715277545820389377?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2669697414802086802",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR15414090833057546241",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | 10 Automated Business Ideas You Can Build This…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15414090833057546241?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16552850704584284133",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-e72b56d9"
-    },
-    {
-      "id": "CR02093567214136328193",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/website-builder | Lovable - Create websites and apps -…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02093567214136328193?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16559707403398533645",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR16360227185828560897",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/website-builder | Create a website with AI - Start free…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16360227185828560897?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1940623564242228290",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR05144683015955283969",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/vibe-coding | Software creation platform - Deploys itself |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05144683015955283969?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6805983537989935335",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR14763857901411893249",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/vibe-coding/ai | Software creation platform - Any skill level |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14763857901411893249?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5500352176922740258",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR10348038609478615041",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/wedding/website | Collect RSVPs online - Wedding website |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10348038609478615041?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15417111678437934568",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-d3a6e15b"
-    },
-    {
-      "id": "CR07201286083684859905",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/website-builder | AI website builder - Lovable | Publish with…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07201286083684859905?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17643442311358482021",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR07166793201330683905",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/marketers | Build Campaign Pages With AI - Build with…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07166793201330683905?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9949986192183494325",
-      "first_seen": "2026-08-15",
-      "last_seen": "2026-12-14",
-      "group": "lovable-59a0d084"
-    },
-    {
-      "id": "CR15421542601316106241",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-website/builder | Web design from a prompt - Start free…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15421542601316106241?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16868363231791914232",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": "lovable-e1b7e0a1"
-    },
-    {
-      "id": "CR16104043416098177025",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16104043416098177025?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": null
-    },
-    {
-      "id": "CR12379320096219201537",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/pricing | Lovable plans and pricing - Lovable | See…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12379320096219201537?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/189466028669098105",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR01085500319175016449",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/vibe-coding | How to vibe code - Deploys itself |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01085500319175016449?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2906620614111736978",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR06302666672096411649",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/teams/ai | Software creation platform - Replace the spreadsheet…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06302666672096411649?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2549111804578881621",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR14378374347393859585",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14378374347393859585?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-14",
-      "group": null
-    },
-    {
-      "id": "CR02838104811419729921",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02838104811419729921?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": null
-    },
-    {
-      "id": "CR01315446408572043265",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Create a website with AI - Your site,…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01315446408572043265?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1901453391195172285",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR11038789060003889153",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/enterprise/business | AI for business - Build with AI |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11038789060003889153?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8459835294218203983",
-      "first_seen": "2026-10-13",
-      "last_seen": "2026-12-14",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR08861095642835976193",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/vibe-coding | Native integrations - Syncs with GitHub -…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08861095642835976193?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/18059863842709282437",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR11981705802210607105",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Build something Lovable | Create websites,…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11981705802210607105?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15797966912139577170",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR01816184894582161409",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Turn ideas into software | Create…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01816184894582161409?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13202071063182763901",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR09293281777877516289",
-      "competitor": "Lovable",
-      "words": "http://www.lovable.dev/ | AI Art Generators – Create Stunning AI-Generated Artwork |… |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09293281777877516289?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9400620782330605319",
-      "first_seen": "2026-10-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR11634341491693846529",
-      "competitor": "Lovable",
-      "words": "www.lovable.dev/tools | Dashboard Templates | Analytics & KPI Tracking | Lovable |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11634341491693846529?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2056450037649881878",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-73848846"
-    },
-    {
-      "id": "CR05965363270930923521",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/website-builder | Lovable - Free plan available | Create…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05965363270930923521?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14987247741979709865",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR01746609344964722689",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Build software that lasts | Create…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01746609344964722689?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2845218939282762616",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-744645c5"
-    },
-    {
-      "id": "CR07981889861382569985",
-      "competitor": "Lovable",
-      "words": "www.lovable.dev/designers | Graphic Design Tools – AI-Powered Online Design Platforms |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07981889861382569985?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16978951840764170928",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-c587bb01"
-    },
-    {
-      "id": "CR17433680113148362753",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable AI Website Builder - Website Builder -…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17433680113148362753?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11068696505548731676",
-      "first_seen": "2026-08-15",
-      "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR12971310247674118145",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/vibe-coding | AI - Start free | Edit every line,…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12971310247674118145?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/18025323725619838668",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR09852694602392272897",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | AI app generator - Start free | Generate…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09852694602392272897?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/170444785916087668",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-744645c5"
-    },
-    {
-      "id": "CR18394395818304995329",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Build anything you describe | Lovable…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR18394395818304995329?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13670630818646681827",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR12931402373632360449",
-      "competitor": "Lovable",
-      "words": "www.lovable.dev/founders | Lovable Cloud & AI | Build Apps Faster | Experience…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12931402373632360449?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11310987482885934414",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-1b835749"
-    },
-    {
-      "id": "CR05120880341560590337",
-      "competitor": "Lovable",
-      "words": "http://www.lovable.dev/ | Resume Builders – AI-Powered CV & Portfolio Generators | Lovable…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05120880341560590337?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2020441958071765370",
-      "first_seen": "2026-10-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR06247304715449663489",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai/vibe-coding | Lovable - Describe it in plain language -…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06247304715449663489?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16813334486669385058",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR09455894874701168641",
-      "competitor": "Lovable",
-      "words": "Lovable | AI game maker - Describe your game idea - AI…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09455894874701168641?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6940015912568292976",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-a4a6711f"
-    },
-    {
-      "id": "CR00404161963061411841",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-app/builder | Create an app with AI - Free plan…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00404161963061411841?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15663508583575145421",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR07849026525549559809",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable login - Sign in to Lovable |…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07849026525549559809?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3988594514622212255",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "group": "lovable-2e88c9b4"
-    },
-    {
-      "id": "CR17505294707079512065",
-      "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Official website | Create websites, apps,…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17505294707079512065?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10713208332148793252",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR15459936997602230273",
-      "competitor": "Lovable",
-      "words": "www.lovable.dev/ | Enterprise AI platform | Describe what your teams need in…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15459936997602230273?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17658124899933817707",
+      "words": "Lovable | www.lovable.dev/enterprise/business | AI for business - Any skill level |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09972753025808203777?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2920605935905749754",
       "first_seen": "2026-09-23",
       "last_seen": "2026-12-14",
-      "group": "lovable-4e0c1958"
+      "group": "lovable-323a9ca0"
     },
     {
-      "id": "CR06895137791169003521",
+      "id": "CR05257596366137327617",
       "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ai-game/free | Free AI game maker - Start free -…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06895137791169003521?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16580345119831256032",
-      "first_seen": "2026-10-07",
+      "words": "Lovable | www.lovable.dev/prototypes | AI prototyping tool - Start free | Validate…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05257596366137327617?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4150201324717469353",
+      "first_seen": "2026-09-11",
       "last_seen": "2026-12-14",
-      "group": "lovable-a4a6711f"
+      "group": "lovable-446c5c22"
     },
     {
-      "id": "CR03917804888930648065",
+      "id": "CR13213255960300093441",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03917804888930648065?region=anywhere",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13213255960300093441?region=anywhere",
       "image_url": null,
-      "first_seen": "2026-10-09",
+      "first_seen": "2026-10-12",
       "last_seen": "2026-12-14",
       "group": null
     },
     {
-      "id": "CR15464969187444654081",
+      "id": "CR13702899549352230913",
       "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | How to vibe code - Describe it, get…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15464969187444654081?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13670579335427835522",
+      "words": "http://www.lovable.dev/ | Trivia & Puzzle Games – AI-Powered Quiz & Brain Teasers…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13702899549352230913?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5485038080777892620",
+      "first_seen": "2026-10-08",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR08748825060279582721",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/de/loslegen | Lovable - Native Integrationen | Apps, Websites…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08748825060279582721?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11948209146454932612",
+      "first_seen": "2026-09-18",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1560597c"
+    },
+    {
+      "id": "CR06963177391761915905",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Kostenlos starten - Vom Design zum fertigen Code…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06963177391761915905?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11599748817057234656",
+      "first_seen": "2026-09-04",
+      "last_seen": "2026-12-14",
+      "group": "lovable-05e6018c"
+    },
+    {
+      "id": "CR15522607682916712449",
+      "competitor": "Lovable",
+      "words": "www.lovable.dev/ | Crie um app com IA - Crie seu app hoje…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15522607682916712449?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8716023639723626316",
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR00353225849954107393",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Lovable for enterprise - From idea to working…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00353225849954107393?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11919466760978737669",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR13901733204894679041",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/supabase | Lovable com Supabase integrado - Domínios…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13901733204894679041?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5780978191520202254",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-a4735508"
+    },
+    {
+      "id": "CR00524472208999841793",
+      "competitor": "Lovable",
+      "words": "Lovable: AI Landing Pages - Launch Landing Pages Fast - Custom domains…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00524472208999841793?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13874897191185579130",
+      "first_seen": "2026-07-29",
+      "last_seen": "2026-12-14",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR04765674485913223169",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/vibe-coding | Plano gratuito disponível - Crie apps com vibe…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04765674485913223169?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12795235306486607619",
+      "first_seen": "2026-07-31",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR16082560642518614017",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador/sites-ia | Lovable: criador de site c/ IA - Domínios…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16082560642518614017?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10939902404933286069",
+      "first_seen": "2026-07-31",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3b971c5e"
+    },
+    {
+      "id": "CR07648161694073487361",
+      "competitor": "Lovable",
+      "words": "Lovable - Describe it in plain language | Describe what you want…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07648161694073487361?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7773336958095704574",
+      "first_seen": "2026-09-12",
+      "last_seen": "2026-12-14",
+      "group": "lovable-89b70d3c"
+    },
+    {
+      "id": "CR12336879497142861825",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ai/landing-pages | AI landing page generator - Lovable - Start…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12336879497142861825?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1008435364760980123",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR12940332126036819969",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ai/website-builder | Design templates - Design & Code With AI…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12940332126036819969?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/813640356555353",
+      "first_seen": "2026-01-21",
+      "last_seen": "2026-12-14",
+      "group": "lovable-2d0233e7"
+    },
+    {
+      "id": "CR15440979115036901377",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/criador-sites | Criador de sites com IA - Crie sem…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15440979115036901377?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14481500338575418338",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR00471353530951663617",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/enterprise/alternative | Outgrown your low code tool? - Lovable…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00471353530951663617?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/884828081333706742",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-775a154c"
+    },
+    {
+      "id": "CR09826569106604687361",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/teams/ai | Prototype to production - From idea to working…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09826569106604687361?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1075132901610865459",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR10079545841435017217",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/enterprise/business | AI for business - Over 60 million projects…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10079545841435017217?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1336042493793596122",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-323a9ca0"
+    },
+    {
+      "id": "CR09701563602418270209",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Criador de sites com IA grátis - Crie…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09701563602418270209?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17881863054601802266",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3b971c5e"
+    },
+    {
+      "id": "CR13222298309567184897",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Describe it, Build it - Design templates |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13222298309567184897?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9860072268030813971",
+      "first_seen": "2026-01-21",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR09787657390097694721",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ai-website/builder | AI website builder - Lovable - AI |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09787657390097694721?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/996329955321736764",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR05894262698685759489",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Lovable - Build software that lasts | Describe…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05894262698685759489?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10316874834287294138",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR00988739894316630017",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Lovable - Site oficial - IA | Com…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00988739894316630017?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8946505529270105956",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR07762535779812769793",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Free AI app builder - AI | Login,…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07762535779812769793?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1225132070216135841",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-89b70d3c"
+    },
+    {
+      "id": "CR07341388226118025217",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador/sites-ia | Criador de sites com IA grátis - Plano…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07341388226118025217?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2645890811221685458",
+      "first_seen": "2026-07-31",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3b971c5e"
+    },
+    {
+      "id": "CR01280598658840002561",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador-sites/ia | Criador de sites com IA - Plano gratuito…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01280598658840002561?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2182953702976728546",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR17013382275783458817",
+      "competitor": "Lovable",
+      "words": "www.lovable.dev/ | Lovable for enterprise | Describe the tool your team needs…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17013382275783458817?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/323978677546593823",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR13126138080618610689",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Criador de sites com IA - Plano gratuito…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13126138080618610689?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/38665419306108194",
+      "first_seen": "2026-07-31",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR11357394303866372097",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ai/website-builder | Design, build, and publish - Redesign your…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11357394303866372097?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/72036284121282287",
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7b0a92b4"
+    },
+    {
+      "id": "CR12961280330806853633",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/teams/ai | Internal tools, built in-house - Software creation…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12961280330806853633?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13380452031107762263",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR14486519012567023617",
+      "competitor": "Lovable",
+      "words": "www.lovable.dev/ | Crie landing pages com IA | Descreva sua ideia e…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14486519012567023617?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17276213287973766672",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR10217828017246306305",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/vibe-coding | Da intenção ao app - Codificação ultrarrápida -…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10217828017246306305?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13162573657498175341",
+      "first_seen": "2026-08-02",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR00821416043002986497",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ai/vibe-coding | Design templates - Deploys itself | Describe…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00821416043002986497?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7596088361506680466",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-89b70d3c"
+    },
+    {
+      "id": "CR15877302712333762561",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/vibe-coding/ia | Uma descrição gera o código - A ideia…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15877302712333762561?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17694910600752061425",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-2e4635aa"
+    },
+    {
+      "id": "CR17000911614901223425",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/vibe-coding/ia | Vibe coding - Protótipos do seu jeito |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17000911614901223425?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3204907230625839749",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-693f3a4f"
+    },
+    {
+      "id": "CR14029730652018966529",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/criador-sites | Lovable: crie sites com IA - Um site…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14029730652018966529?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13589100223785387389",
+      "first_seen": "2026-08-02",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR09905907563562532865",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador/sites-ia | Lovable: criador de site c/ IA - Vá…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09905907563562532865?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15732912008384522032",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-2cc9b56c"
+    },
+    {
+      "id": "CR04133874488750112769",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Website erstellen mit KI - In Minuten online…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04133874488750112769?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5150167501138593628",
+      "first_seen": "2026-09-04",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1560597c"
+    },
+    {
+      "id": "CR08353066604459720705",
+      "competitor": "Lovable",
+      "words": "www.lovable.dev/marketers | Buy a domain through Lovable - Lovable Documentation | Buy…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08353066604459720705?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12348074092340803275",
+      "first_seen": "2026-07-06",
+      "last_seen": "2026-12-14",
+      "group": "lovable-4fe7c3f5"
+    },
+    {
+      "id": "CR06721482573945503745",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ai/landing-pages | Launch landing pages yourself - Free plan… |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06721482573945503745?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/888659029857588794",
       "first_seen": "2026-10-07",
       "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
+      "group": "lovable-e9662170"
     },
     {
-      "id": "CR00291215043414982657",
+      "id": "CR06454707139985276929",
       "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/designers | AI design tool - AI for product designers…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00291215043414982657?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/497032030594808336",
+      "words": "Lovable | www.lovable.dev/ | Free AI website builder - Your site, ready…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06454707139985276929?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7615590350829694610",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR06357065834514350081",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/vibe-coding | Lovable - Plano gratuito disponível - Sua ideia…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06357065834514350081?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2225149027301656738",
+      "first_seen": "2026-08-01",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR10496679009457274881",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Website builder - Design templates | Describe the…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10496679009457274881?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9120840421753159811",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR16620935789504626689",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/teams/ai | From idea to working tool - Roles and…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16620935789504626689?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14867703036602546174",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR03212888364952846337",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ki/app-erstellen | App erstellen mit KI | Von der Idee…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03212888364952846337?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4578421059749110155",
+      "first_seen": "2026-09-04",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR01169033790949949441",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01169033790949949441?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": null
+    },
+    {
+      "id": "CR11510049123877257217",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/prof-marketing | Crie com IA - Campanhas personalizadas | Lance…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11510049123877257217?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1564949904877361765",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR12384235634749865985",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/modelos/sites | Modelos de sites com IA - Crie sites…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12384235634749865985?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13747152994898263364",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR14977182673531830273",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/teams/ai | Lovable for enterprise - Built on your own…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14977182673531830273?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6954286768333808413",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR10710609440685424641",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | You can now chat with Lovable for free…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10710609440685424641?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9007176596166491753",
+      "first_seen": "2026-10-08",
+      "last_seen": "2026-12-14",
+      "group": "lovable-efd4fb8b"
+    },
+    {
+      "id": "CR00275707703215521793",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador/apps-ia | Gerador de apps com IA - Mesmo sem…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00275707703215521793?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14504842696218914732",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR07483591363473178625",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Crie sem programar - Vibe coding | Crie…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07483591363473178625?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16437422891555821236",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR02053052856352636929",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/web-designer | Lovable - Criação ágil de páginas com IA…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02053052856352636929?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9993504943208798013",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7b0a92b4"
+    },
+    {
+      "id": "CR05298545924367187969",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Vibe coding para tudo - Plano gratuito disponível…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05298545924367187969?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4662753467346301729",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-2e4635aa"
+    },
+    {
+      "id": "CR10779828267499126785",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador-sites/ia | Modelos de design - Lovable | Mais agilidade…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10779828267499126785?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5864354423953012433",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR08445837760614367233",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador/apps-ia | Plano gratuito disponível - Apps e códigos…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08445837760614367233?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1674514758259172137",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR13951662027911987201",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/vibe-coding/ia | Gerador de código com IA - A ideia…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13951662027911987201?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6443724749020453467",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-2e4635aa"
+    },
+    {
+      "id": "CR04701301378641821697",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/criador-sites | Crie sem precisar de devs - Mesmo sem…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04701301378641821697?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4113752198074496886",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR12581016158485872641",
+      "competitor": "Lovable",
+      "words": "Lovable | Launch landing pages yourself - Free plan available | Describe…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12581016158485872641?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14554735531179628606",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR07476284009194979329",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/criador-sites | Criador de sites com IA - Crie sem…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07476284009194979329?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16154725133669462245",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR17188034097218322433",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | You can now chat with Lovable for free…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17188034097218322433?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9096778988840957761",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-efd4fb8b"
+    },
+    {
+      "id": "CR06435489600877101057",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Gerador de apps com IA - Coloque sua…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06435489600877101057?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5949797000915117173",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR03897818962993348609",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador-sites/ia | Comece a criar com IA - Crie sem…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03897818962993348609?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12793152175551211609",
+      "first_seen": "2026-08-02",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR17021150600311603201",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/teams/ai | Free plan available - Lovable for enterprise |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17021150600311603201?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13879080552681172485",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-0a122f35"
+    },
+    {
+      "id": "CR00222425747690618881",
+      "competitor": "Lovable",
+      "words": "http://www.lovable.dev/ | App & Website Builder | Build Software in Minutes |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00222425747690618881?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5082280110843178066",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR01579763403252039681",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador-sites/ia | Crie um site em minutos - Crie sem…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01579763403252039681?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11653989456035148085",
+      "first_seen": "2026-08-02",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR05111507451610398721",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ki/erstellen | Echter Code, der dir gehört - Apps ohne…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05111507451610398721?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5478022429292904669",
+      "first_seen": "2026-09-04",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1560597c"
+    },
+    {
+      "id": "CR08064201672659828737",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/criador-sites | Plano gratuito disponível - IA que gera…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08064201672659828737?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16758984852907394541",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR17261708797982801921",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Comece a criar com IA - Design e…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17261708797982801921?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4424509763610184992",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR17389486170982842369",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/enterprise/alternative | Outgrown your low code tool? - Build…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17389486170982842369?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8947822403036003444",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-775a154c"
+    },
+    {
+      "id": "CR12501927634264915969",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | KI-Website-Builder - Echter Code, der dir gehört |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12501927634264915969?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11265786806754327473",
+      "first_seen": "2026-09-05",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1560597c"
+    },
+    {
+      "id": "CR08690899111236337665",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador/sites-ia | Criador de sites com IA grátis - Você…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08690899111236337665?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11959905996299082170",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-2cc9b56c"
+    },
+    {
+      "id": "CR11980682431763054593",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Free plan available - Every Campaign, Custom Built…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11980682431763054593?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13349569087184606275",
+      "first_seen": "2026-07-29",
+      "last_seen": "2026-12-14",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR04387767116766380033",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Crie com IA - Crie sem precisar de…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04387767116766380033?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3487930347667324514",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR10093779191255269377",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Plano gratuito disponível - Da ideia à criação…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10093779191255269377?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13245405590202941227",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR17015005154946056193",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ia/vibe-coding | Sua ideia criada na hora - Crie sem…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17015005154946056193?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11171879386352614260",
+      "first_seen": "2026-08-18",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR17997389004470747137",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ai/website-builder | Start free - Describe it. Get a website…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17997389004470747137?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10809637311514607579",
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR13352594045231169537",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | AI web design - AI - Design websites…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13352594045231169537?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14465549304019947907",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7b0a92b4"
+    },
+    {
+      "id": "CR17007448108449136641",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador/sites-ia | Criador de sites com IA grátis - Crie…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17007448108449136641?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2395732959071635050",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3b971c5e"
+    },
+    {
+      "id": "CR13242748882246434817",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ai-website/builder | AI website builder - Describe it. Get a…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13242748882246434817?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17345249483356497936",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR00184369451230035969",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/vibe-coding/ai | Generate code with AI - Deploys itself |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00184369451230035969?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14292049661995398699",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-89b70d3c"
+    },
+    {
+      "id": "CR13743614636727468033",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Lovable - Build software that lasts | Describe…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13743614636727468033?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14117189866576742546",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR16480988575131762689",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Lovable - Official website | Describe what you…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16480988575131762689?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3878422200789911751",
       "first_seen": "2026-10-07",
       "last_seen": "2026-12-14",
-      "group": "lovable-dc11b5aa"
+      "group": "lovable-1803f188"
     },
     {
-      "id": "CR05890587306192011265",
+      "id": "CR01453459753790341121",
       "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Create a website with AI - Start free…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05890587306192011265?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4096132387827093390",
-      "first_seen": "2026-09-10",
+      "words": "www.lovable.dev/prototypes | Best Wireframe Apps for Product Builders in 2026 | Lovable…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01453459753790341121?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3956417679957662974",
+      "first_seen": "2026-09-11",
       "last_seen": "2026-12-14",
-      "group": "lovable-5a203b8b"
+      "group": "lovable-e8632b4b"
     },
     {
-      "id": "CR07782310255920152577",
+      "id": "CR15638708792185585665",
       "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - Build something Lovable - Official site…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07782310255920152577?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10270701689027783577",
-      "first_seen": "2026-09-10",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15638708792185585665?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-09-14",
       "last_seen": "2026-12-14",
-      "group": "lovable-56027419"
+      "group": null
     },
     {
-      "id": "CR13465488050880512001",
+      "id": "CR02111341919110955009",
       "competitor": "Lovable",
-      "words": "Lovable | www.lovable.dev/ | Lovable - AI | Edit every line, sync…",
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13465488050880512001?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10154999860833682116",
+      "words": "Lovable | www.lovable.dev/ai/website-builder | Lovable - Official website | Describe what…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02111341919110955009?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12194534398524167334",
+      "first_seen": "2026-10-07",
+      "last_seen": "2026-12-14",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR07585572269540245505",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | AI web designer - Lovable | Paste a…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07585572269540245505?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1581985641844915859",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-7b0a92b4"
+    },
+    {
+      "id": "CR13655997956724097025",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/vibe-coding/ia | Vibe coding com IA - A ideia vira…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13655997956724097025?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14320415486604500303",
+      "first_seen": "2026-08-02",
+      "last_seen": "2026-12-14",
+      "group": "lovable-2e4635aa"
+    },
+    {
+      "id": "CR16464944398380040193",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/criador-sites/ia | Criador de sites com IA - Construa sites…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16464944398380040193?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13801129065577238078",
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR14732348646938902529",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Enterprise AI that builds apps - Run your…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14732348646938902529?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14097689965950107751",
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "group": "lovable-0a122f35"
+    },
+    {
+      "id": "CR09980018495565332481",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Your Lovable app now works inside ChatGPT and…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09980018495565332481?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2747846751617430791",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "group": "lovable-aa483569"
+    },
+    {
+      "id": "CR10548033452379209729",
+      "competitor": "Lovable",
+      "words": "Lovable | www.lovable.dev/ | Lovable - Over 60 million projects - Official…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10548033452379209729?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1363882300776375223",
       "first_seen": "2026-09-10",
       "last_seen": "2026-12-14",
-      "group": "lovable-2ba670aa"
+      "group": "lovable-2d0233e7"
+    },
+    {
+      "id": "CR14608198940756017153",
+      "competitor": "Lovable",
+      "words": "www.lovable.dev/prototypes | Best Mobile App Mockup Tools for Designers in 2026 |…",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14608198940756017153?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/997796063561923957",
+      "first_seen": "2026-10-10",
+      "last_seen": "2026-12-14",
+      "group": "lovable-e8632b4b"
+    },
+    {
+      "id": "CR18379922946748579841",
+      "competitor": "Replit",
+      "words": "Replit | www.replit.com/ | Replit - AI Software Creation | Join the…",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR18379922946748579841?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2501870258342130802",
+      "first_seen": "2026-10-02",
+      "last_seen": "2026-12-14",
+      "group": "replit-84ba6df8"
+    },
+    {
+      "id": "CR18099332527142469633",
+      "competitor": "Replit",
+      "words": "Replit | www.replit.com/ | Create A Website With AI - Try Replit…",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR18099332527142469633?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8994088871277529069",
+      "first_seen": "2026-10-02",
+      "last_seen": "2026-12-14",
+      "group": "replit-3de5f870"
+    },
+    {
+      "id": "CR04442988542083203073",
+      "competitor": "Replit",
+      "words": "Replit | www.replit.com/ | Replit - Create With Replit | Turn a…",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR04442988542083203073?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8777668035057565900",
+      "first_seen": "2026-10-02",
+      "last_seen": "2026-12-14",
+      "group": "replit-97c65bdd"
+    },
+    {
+      "id": "CR12670517504498466817",
+      "competitor": "Replit",
+      "words": "Replit | www.replit.com/ | AI Website Generator - Replit Designs It for…",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR12670517504498466817?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14283137140450447751",
+      "first_seen": "2026-10-02",
+      "last_seen": "2026-12-14",
+      "group": "replit-c8290742"
     },
     {
       "id": "CR16001868961624883201",
@@ -1070,7 +1110,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/2664740282883881911",
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
-      "group": "replit-aafe5e4c"
+      "group": "replit-43a23146"
     },
     {
       "id": "CR17082644911263580161",
@@ -1080,7 +1120,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/14372065714659445945",
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
-      "group": "replit-65ec4a28"
+      "group": "replit-84ba6df8"
     },
     {
       "id": "CR17294938616354570241",
@@ -1090,7 +1130,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/13346311313203633446",
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
-      "group": "replit-7b48b3d0"
+      "group": "replit-3470b73e"
     },
     {
       "id": "CR11234782367774146561",
@@ -1100,7 +1140,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/12928719207840151221",
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
-      "group": "replit-65ec4a28"
+      "group": "replit-0ff05836"
     },
     {
       "id": "CR03282508994547023873",
@@ -1140,7 +1180,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/11189569860706201134",
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-13",
-      "group": "replit-e27e1acf"
+      "group": "replit-43a23146"
     },
     {
       "id": "CR16278752377777946625",
@@ -1150,7 +1190,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/12753454399523365329",
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-13",
-      "group": "replit-d63f558d"
+      "group": "replit-c8290742"
     },
     {
       "id": "CR14645071612949299201",
@@ -1160,7 +1200,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/14589246428890640631",
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-13",
-      "group": "replit-65ec4a28"
+      "group": "replit-84ba6df8"
     },
     {
       "id": "CR18038595504824123393",
@@ -1170,47 +1210,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/4136988946481835900",
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-13",
-      "group": "replit-11c7b0ce"
-    },
-    {
-      "id": "CR18379922946748579841",
-      "competitor": "Replit",
-      "words": "Replit | www.replit.com/ | Replit - AI Software Creation | Join the…",
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR18379922946748579841?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2501870258342130802",
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-13",
-      "group": "replit-65ec4a28"
-    },
-    {
-      "id": "CR18099332527142469633",
-      "competitor": "Replit",
-      "words": "Replit | www.replit.com/ | Create A Website With AI - Try Replit…",
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR18099332527142469633?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8994088871277529069",
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-13",
-      "group": "replit-d63f558d"
-    },
-    {
-      "id": "CR04442988542083203073",
-      "competitor": "Replit",
-      "words": "Replit | www.replit.com/ | Replit - Create With Replit | Turn a…",
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR04442988542083203073?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8777668035057565900",
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-13",
-      "group": "replit-97c65bdd"
-    },
-    {
-      "id": "CR12670517504498466817",
-      "competitor": "Replit",
-      "words": "Replit | www.replit.com/ | AI Website Generator - Replit Designs It for…",
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR12670517504498466817?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14283137140450447751",
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-13",
-      "group": "replit-d63f558d"
+      "group": "replit-3470b73e"
     },
     {
       "id": "CR07951244823049011201",
@@ -1220,7 +1220,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/8304290640365244515",
       "first_seen": "2026-10-02",
       "last_seen": "2026-10-21",
-      "group": "replit-e27e1acf"
+      "group": "replit-43a23146"
     },
     {
       "id": "CR09125910269606756353",
@@ -1230,7 +1230,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/12892249437339943061",
       "first_seen": "2026-10-02",
       "last_seen": "2026-10-21",
-      "group": "replit-d63f558d"
+      "group": "replit-5f1ea738"
     },
     {
       "id": "CR07230098785890729985",
@@ -1250,7 +1250,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/10518255183487804848",
       "first_seen": "2026-10-02",
       "last_seen": "2026-10-21",
-      "group": "replit-d63f558d"
+      "group": "replit-5f1ea738"
     },
     {
       "id": "CR09914384901291900929",
@@ -1260,7 +1260,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/18285057397150722960",
       "first_seen": "2026-10-02",
       "last_seen": "2026-10-21",
-      "group": "replit-d63f558d"
+      "group": "replit-3de5f870"
     },
     {
       "id": "CR01941746923450925057",
@@ -1270,7 +1270,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/3059450196351817706",
       "first_seen": "2026-10-02",
       "last_seen": "2026-10-21",
-      "group": "replit-65ec4a28"
+      "group": "replit-7b48b3d0"
     },
     {
       "id": "CR04472746824288960513",
@@ -1300,7 +1300,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/7689744114950011352",
       "first_seen": "2026-10-16",
       "last_seen": "2026-10-20",
-      "group": "replit-9cb9bf18"
+      "group": "replit-17cfb573"
     },
     {
       "id": "CR12010083750646906881",
@@ -1310,7 +1310,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/4164283990691852977",
       "first_seen": "2026-10-16",
       "last_seen": "2026-10-19",
-      "group": "replit-11c7b0ce"
+      "group": "replit-59f1db28"
     },
     {
       "id": "CR08033546017167114241",
@@ -1320,7 +1320,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/8443831609418201914",
       "first_seen": "2026-10-16",
       "last_seen": "2026-10-19",
-      "group": "replit-11c7b0ce"
+      "group": "replit-59f1db28"
     },
     {
       "id": "CR06711317314068807681",
@@ -1350,7 +1350,87 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/4752038037637641870",
       "first_seen": "2026-10-16",
       "last_seen": "2026-10-19",
-      "group": "replit-9cb9bf18"
+      "group": "replit-17cfb573"
+    },
+    {
+      "id": "CR02628674543845113857",
+      "competitor": "Bolt",
+      "words": "bolt.new | www.bolt.new/ | Bolt.new - Chat, Build, Deploy - Build Apps,…",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR02628674543845113857?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11204217536053415550",
+      "first_seen": "2026-06-01",
+      "last_seen": "2026-12-14",
+      "group": "bolt-ca1d9efa"
+    },
+    {
+      "id": "CR13471328141251182593",
+      "competitor": "Bolt",
+      "words": "Bolt.new | www.bolt.new/ | Bolt.new - Build Apps With AI - Build…",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR13471328141251182593?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/216026316347532909",
+      "first_seen": "2026-05-31",
+      "last_seen": "2026-12-14",
+      "group": "bolt-aa3525be"
+    },
+    {
+      "id": "CR16526231554469396481",
+      "competitor": "Bolt",
+      "words": "bolt.new | www.bolt.new/ | Bolt.new #1 AI Website Creator - AI Website…",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR16526231554469396481?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2148818535383915914",
+      "first_seen": "2026-08-26",
+      "last_seen": "2026-12-14",
+      "group": "bolt-41869d6b"
+    },
+    {
+      "id": "CR10383703502508523521",
+      "competitor": "Bolt",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR10383703502508523521?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-05-18",
+      "last_seen": "2026-12-14",
+      "group": null
+    },
+    {
+      "id": "CR09953970652786458625",
+      "competitor": "Bolt",
+      "words": "bolt.new | www.bolt.new/ | Bolt.new - Chat, Build, Deploy - Build Apps,…",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR09953970652786458625?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8673216122795046321",
+      "first_seen": "2026-06-03",
+      "last_seen": "2026-12-14",
+      "group": "bolt-ca1d9efa"
+    },
+    {
+      "id": "CR10188168278770188289",
+      "competitor": "Bolt",
+      "words": "bolt.new | www.bolt.new/ | Bolt.new - Chat, Build, Deploy - Build Apps,…",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR10188168278770188289?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11247575953330067680",
+      "first_seen": "2026-05-18",
+      "last_seen": "2026-12-14",
+      "group": "bolt-ca1d9efa"
+    },
+    {
+      "id": "CR03099386741690204161",
+      "competitor": "Bolt",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR03099386741690204161?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-06-01",
+      "last_seen": "2026-12-14",
+      "group": null
+    },
+    {
+      "id": "CR17050809685952692225",
+      "competitor": "Bolt",
+      "words": "bolt.new | www.bolt.new/ | Bolt.new - Chat, Build, Deploy - Build Apps,…",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR17050809685952692225?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5233101794873264081",
+      "first_seen": "2026-05-18",
+      "last_seen": "2026-12-14",
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR14182912790934585345",
@@ -1360,7 +1440,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/3043114425208974530",
       "first_seen": "2026-08-26",
       "last_seen": "2026-12-14",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR09203991022701379585",
@@ -1370,7 +1450,17 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/11355236850681729578",
       "first_seen": "2026-05-18",
       "last_seen": "2026-12-14",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
+    },
+    {
+      "id": "CR08436283142007947265",
+      "competitor": "Bolt",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR08436283142007947265?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-05-18",
+      "last_seen": "2026-12-14",
+      "group": null
     },
     {
       "id": "CR17974912512897843201",
@@ -1380,7 +1470,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/7998260135168204855",
       "first_seen": "2026-05-31",
       "last_seen": "2026-12-13",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR01255541166800109569",
@@ -1390,7 +1480,17 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/3877814081260337856",
       "first_seen": "2026-05-18",
       "last_seen": "2026-12-13",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
+    },
+    {
+      "id": "CR16466709939176341505",
+      "competitor": "Bolt",
+      "words": "bolt.new | www.bolt.new/ | Bolt.new - AI Development - Build Apps, Websites,…",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR16466709939176341505?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12452333936872774792",
+      "first_seen": "2026-05-19",
+      "last_seen": "2026-12-13",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR02976515217774608385",
@@ -1413,56 +1513,6 @@
       "group": null
     },
     {
-      "id": "CR13471328141251182593",
-      "competitor": "Bolt",
-      "words": "Bolt.new | www.bolt.new/ | Bolt.new - Build Apps With AI - Build…",
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR13471328141251182593?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/216026316347532909",
-      "first_seen": "2026-05-31",
-      "last_seen": "2026-12-13",
-      "group": "bolt-3b80aba9"
-    },
-    {
-      "id": "CR02628674543845113857",
-      "competitor": "Bolt",
-      "words": "bolt.new | www.bolt.new/ | Bolt.new - Chat, Build, Deploy - Build Apps,…",
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR02628674543845113857?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11204217536053415550",
-      "first_seen": "2026-06-01",
-      "last_seen": "2026-12-13",
-      "group": "bolt-71896287"
-    },
-    {
-      "id": "CR10383703502508523521",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR10383703502508523521?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-05-18",
-      "last_seen": "2026-12-13",
-      "group": null
-    },
-    {
-      "id": "CR16526231554469396481",
-      "competitor": "Bolt",
-      "words": "bolt.new | www.bolt.new/ | Bolt.new #1 AI Website Creator - AI Website…",
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR16526231554469396481?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2148818535383915914",
-      "first_seen": "2026-08-26",
-      "last_seen": "2026-12-13",
-      "group": "bolt-9fd16f15"
-    },
-    {
-      "id": "CR09953970652786458625",
-      "competitor": "Bolt",
-      "words": "bolt.new | www.bolt.new/ | Bolt.new - Chat, Build, Deploy - Build Apps,…",
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR09953970652786458625?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8673216122795046321",
-      "first_seen": "2026-06-03",
-      "last_seen": "2026-12-13",
-      "group": "bolt-71896287"
-    },
-    {
       "id": "CR02386661726650105857",
       "competitor": "Bolt",
       "words": "bolt.new | www.bolt.new/ | Bolt.new - Chat, Build, Deploy - Build Apps,…",
@@ -1470,57 +1520,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/3598274479045344701",
       "first_seen": "2026-06-10",
       "last_seen": "2026-12-13",
-      "group": "bolt-3b80aba9"
-    },
-    {
-      "id": "CR10188168278770188289",
-      "competitor": "Bolt",
-      "words": "bolt.new | www.bolt.new/ | Bolt.new - Chat, Build, Deploy - Build Apps,…",
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR10188168278770188289?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11247575953330067680",
-      "first_seen": "2026-05-18",
-      "last_seen": "2026-12-13",
-      "group": "bolt-71896287"
-    },
-    {
-      "id": "CR16466709939176341505",
-      "competitor": "Bolt",
-      "words": "bolt.new | www.bolt.new/ | Bolt.new - AI Development - Build Apps, Websites,…",
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR16466709939176341505?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12452333936872774792",
-      "first_seen": "2026-05-19",
-      "last_seen": "2026-12-13",
-      "group": "bolt-3b80aba9"
-    },
-    {
-      "id": "CR17050809685952692225",
-      "competitor": "Bolt",
-      "words": "bolt.new | www.bolt.new/ | Bolt.new - Chat, Build, Deploy - Build Apps,…",
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR17050809685952692225?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5233101794873264081",
-      "first_seen": "2026-05-18",
-      "last_seen": "2026-12-13",
-      "group": "bolt-71896287"
-    },
-    {
-      "id": "CR03099386741690204161",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR03099386741690204161?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-06-01",
-      "last_seen": "2026-12-13",
-      "group": null
-    },
-    {
-      "id": "CR08436283142007947265",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR08436283142007947265?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-05-18",
-      "last_seen": "2026-12-12",
-      "group": null
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR02709914984120320001",
@@ -1530,7 +1530,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/4939782423699556109",
       "first_seen": "2026-06-01",
       "last_seen": "2026-11-17",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR15342727305734651905",
@@ -1550,7 +1550,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/13603642116706354041",
       "first_seen": "2026-08-26",
       "last_seen": "2026-11-11",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR17448245618559418369",
@@ -1560,7 +1560,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/14200089088700121236",
       "first_seen": "2026-09-09",
       "last_seen": "2026-11-11",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR02734443576707514369",
@@ -1570,7 +1570,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/16241358979268491516",
       "first_seen": "2026-09-09",
       "last_seen": "2026-11-11",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR11590394286809546753",
@@ -1580,7 +1580,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/958019574375642485",
       "first_seen": "2026-07-16",
       "last_seen": "2026-11-11",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR05302044158049910785",
@@ -1590,7 +1590,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/13494328652244248082",
       "first_seen": "2026-05-18",
       "last_seen": "2026-11-11",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR14243326453755150337",
@@ -1600,7 +1600,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/594906820615619355",
       "first_seen": "2026-05-18",
       "last_seen": "2026-11-11",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR10434282411775754241",
@@ -1610,7 +1610,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/18289870601030225894",
       "first_seen": "2026-05-18",
       "last_seen": "2026-11-11",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR07722729232639459329",
@@ -1620,7 +1620,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/3757207109061926347",
       "first_seen": "2026-05-18",
       "last_seen": "2026-11-11",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR05805274652804644865",
@@ -1630,7 +1630,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/18314374727651045388",
       "first_seen": "2026-06-10",
       "last_seen": "2026-11-11",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR03734459710091296769",
@@ -1650,7 +1650,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/5892447967449935455",
       "first_seen": "2026-05-18",
       "last_seen": "2026-11-11",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR15120026860525715457",
@@ -1660,7 +1660,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/4767908796919970099",
       "first_seen": "2026-05-31",
       "last_seen": "2026-11-11",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR05614466126474903553",
@@ -1670,7 +1670,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/9358362617247447502",
       "first_seen": "2026-07-16",
       "last_seen": "2026-11-11",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR05028652206711111681",
@@ -1710,7 +1710,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/85350012264623122",
       "first_seen": "2026-08-26",
       "last_seen": "2026-11-09",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR12646927379445317633",
@@ -1720,7 +1720,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/1889747850206092689",
       "first_seen": "2026-08-26",
       "last_seen": "2026-11-09",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR13640170658640953345",
@@ -1730,7 +1730,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/15432234653759189655",
       "first_seen": "2026-09-09",
       "last_seen": "2026-11-09",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR08956130178036137985",
@@ -1740,7 +1740,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/4629437957109262848",
       "first_seen": "2026-08-26",
       "last_seen": "2026-11-09",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR18002751322679410689",
@@ -1750,7 +1750,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/3179679852719822642",
       "first_seen": "2026-09-09",
       "last_seen": "2026-11-09",
-      "group": "bolt-3b80aba9"
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR18052486631650230273",
@@ -1760,7 +1760,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/14148796462467777583",
       "first_seen": "2026-08-26",
       "last_seen": "2026-11-09",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR09123163689560571905",
@@ -1830,7 +1830,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/3232979611934177900",
       "first_seen": "2026-10-07",
       "last_seen": "2026-10-21",
-      "group": "bolt-66f6b168"
+      "group": "bolt-31ef7cc6"
     },
     {
       "id": "CR11636277284993761281",
@@ -1850,7 +1850,7 @@
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/3749064598484828093",
       "first_seen": "2026-10-07",
       "last_seen": "2026-10-21",
-      "group": "bolt-04f255c4"
+      "group": "bolt-31ef7cc6"
     },
     {
       "id": "CR06106419892536213505",
@@ -1865,12 +1865,12 @@
     {
       "id": "CR09311856927317164033",
       "competitor": "Bolt",
-      "words": "Collapsed ad on mobile | Collapsed ad on desktop | Expanded ad",
+      "words": null,
       "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR09311856927317164033?region=anywhere",
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/5825652622533554413",
       "first_seen": "2026-10-07",
       "last_seen": "2026-10-21",
-      "group": "bolt-6d38642f"
+      "group": null
     },
     {
       "id": "CR15793381216033439745",
@@ -1925,90 +1925,14 @@
   ],
   "groups": [
     {
-      "group": "lovable-744645c5",
+      "group": "lovable-2cc9b56c",
       "competitor": "Lovable",
-      "angle": "Turn an idea into a working app quickly, owning the code.",
+      "angle": "Free AI website creation with editable own code, launchable whenever the user chooses.",
       "ids": [
-        "CR11831079168836108289",
-        "CR11636848240766222337",
-        "CR15760243344321544193",
-        "CR11194774438174261249",
-        "CR01746609344964722689",
-        "CR09852694602392272897"
-      ],
-      "first_seen": "2026-06-26",
-      "last_seen": "2026-12-14",
-      "days": 171,
-      "outcome": "already_reported",
-      "on": "2026-11-27"
-    },
-    {
-      "group": "lovable-075d377b",
-      "competitor": "Lovable",
-      "angle": "Software creation platform for building anything described, turning ideas into running products.",
-      "ids": [
-        "CR15024896427295768577",
-        "CR05054744888948555777",
-        "CR15081602914864594945",
-        "CR04332848263305625601",
-        "CR04715277545820389377",
-        "CR12379320096219201537",
-        "CR18394395818304995329",
-        "CR05120880341560590337"
-      ],
-      "first_seen": "2026-08-14",
-      "last_seen": "2026-12-14",
-      "days": 122,
-      "outcome": "already_reported",
-      "on": "2026-11-27"
-    },
-    {
-      "group": "lovable-4e0c1958",
-      "competitor": "Lovable",
-      "angle": "Teams and businesses build internal tools and business apps from a description.",
-      "ids": [
-        "CR02921240397424361473",
-        "CR17908924497923145729",
-        "CR15270523029973630977",
-        "CR16873767526239043585",
-        "CR09666855593742172161",
-        "CR06302666672096411649",
-        "CR11038789060003889153",
-        "CR15459936997602230273"
-      ],
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "days": 95,
-      "outcome": "already_reported",
-      "on": "2026-11-27"
-    },
-    {
-      "group": "lovable-5a203b8b",
-      "competitor": "Lovable",
-      "angle": "Describe a website in plain language and get it designed, built and published.",
-      "ids": [
-        "CR14511049391860613121",
-        "CR03222521289403006977",
-        "CR16426140949408645121",
-        "CR01703266699677007873",
-        "CR11893843381358428161",
-        "CR08565814098615336961",
-        "CR11774020150351626241",
-        "CR02523357788218851329",
-        "CR17115042296253906945",
-        "CR11975799225746194433",
-        "CR10725777650267193345",
-        "CR05047255668575174657",
-        "CR12528825090294415361",
-        "CR06528780791671947265",
-        "CR16831501062316752897",
-        "CR03521937547099897857",
-        "CR03434408724947533825",
-        "CR16360227185828560897",
-        "CR07201286083684859905",
-        "CR01315446408572043265",
-        "CR17433680113148362753",
-        "CR05890587306192011265"
+        "CR14300592042986700801",
+        "CR17292623766420979713",
+        "CR09905907563562532865",
+        "CR08690899111236337665"
       ],
       "first_seen": "2026-07-30",
       "last_seen": "2026-12-14",
@@ -2017,250 +1941,436 @@
       "on": "2026-11-27"
     },
     {
-      "group": "lovable-a4a6711f",
+      "group": "lovable-281eebd2",
       "competitor": "Lovable",
-      "angle": "AI game maker where users describe a game and iterate on changes.",
+      "angle": "Website built in minutes from commands or ideas, without templates or manual setup.",
       "ids": [
-        "CR12157879004140929025",
-        "CR09455894874701168641",
-        "CR06895137791169003521"
-      ],
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "days": 68,
-      "outcome": "already_reported",
-      "on": "2026-12-05"
-    },
-    {
-      "group": "lovable-963d3a16",
-      "competitor": "Lovable",
-      "angle": "Full app building with Supabase backend, auth and APIs preconfigured.",
-      "ids": [
-        "CR12922052779584782337",
-        "CR16008175210565992449"
-      ],
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-14",
-      "days": 68,
-      "outcome": "already_reported",
-      "on": "2026-11-27"
-    },
-    {
-      "group": "lovable-2ba670aa",
-      "competitor": "Lovable",
-      "angle": "Describe an app in plain words and get working code, hosting and deployment.",
-      "ids": [
-        "CR04384241910689038337",
-        "CR03436956293389090817",
-        "CR18059313499347091457",
-        "CR17131248273013604353",
-        "CR04066151547505999873",
-        "CR08723581922573287425",
-        "CR13072175046359777281",
-        "CR05144683015955283969",
-        "CR14763857901411893249",
-        "CR01085500319175016449",
-        "CR08861095642835976193",
-        "CR12971310247674118145",
-        "CR06247304715449663489",
-        "CR00404161963061411841",
-        "CR15464969187444654081",
-        "CR13465488050880512001"
-      ],
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "days": 95,
-      "outcome": "already_reported",
-      "on": "2026-11-27"
-    },
-    {
-      "group": "lovable-2e88c9b4",
-      "competitor": "Lovable",
-      "angle": "Sign in to Lovable to continue building from plain-language descriptions.",
-      "ids": [
-        "CR13612843499723423745",
-        "CR07849026525549559809"
-      ],
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "days": 95,
-      "outcome": "already_reported",
-      "on": "2026-11-27"
-    },
-    {
-      "group": "lovable-56027419",
-      "competitor": "Lovable",
-      "angle": "Build websites, apps and internal tools that Lovable hosts and backs end to end.",
-      "ids": [
-        "CR16663774411790221313",
-        "CR01319654926766309377",
-        "CR02093567214136328193",
-        "CR11981705802210607105",
-        "CR01816184894582161409",
-        "CR09293281777877516289",
-        "CR05965363270930923521",
-        "CR17505294707079512065",
-        "CR07782310255920152577"
-      ],
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-14",
-      "days": 95,
-      "outcome": "already_reported",
-      "on": "2026-11-27"
-    },
-    {
-      "group": "lovable-dc11b5aa",
-      "competitor": "Lovable",
-      "angle": "AI design tools that turn mockups, tickets or wireframes into working prototypes.",
-      "ids": [
-        "CR01584618296844484609",
-        "CR11578788666700464129",
-        "CR00883935064432312321",
-        "CR00291215043414982657"
+        "CR17386534154060955649",
+        "CR13222298309567184897",
+        "CR13126138080618610689",
+        "CR14029730652018966529",
+        "CR12384235634749865985",
+        "CR10779828267499126785",
+        "CR04701301378641821697",
+        "CR07476284009194979329",
+        "CR01579763403252039681",
+        "CR08064201672659828737",
+        "CR04387767116766380033",
+        "CR10093779191255269377"
       ],
       "first_seen": "2026-01-21",
       "last_seen": "2026-12-14",
       "days": 327,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-3f44e8df",
+      "competitor": "Lovable",
+      "angle": "Describing an idea lets AI build an authentic website with code, design and logic.",
+      "ids": [
+        "CR10897667326694391809",
+        "CR15440979115036901377",
+        "CR01280598658840002561",
+        "CR14486519012567023617",
+        "CR03897818962993348609",
+        "CR17261708797982801921",
+        "CR17015005154946056193",
+        "CR16464944398380040193"
+      ],
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "days": 137,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-1560597c",
+      "competitor": "Lovable",
+      "angle": "Describing an app or website yields code the user owns, built by Lovable.",
+      "ids": [
+        "CR02349586022762807297",
+        "CR08748825060279582721",
+        "CR04133874488750112769",
+        "CR05111507451610398721",
+        "CR12501927634264915969"
+      ],
+      "first_seen": "2026-09-04",
+      "last_seen": "2026-12-14",
+      "days": 101,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-2d0233e7",
+      "competitor": "Lovable",
+      "angle": "Create websites, apps and internal tools, with hosting and backend handled by Lovable.",
+      "ids": [
+        "CR15230991360707264513",
+        "CR12940332126036819969",
+        "CR10548033452379209729"
+      ],
+      "first_seen": "2026-01-21",
+      "last_seen": "2026-12-14",
+      "days": 327,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-323a9ca0",
+      "competitor": "Lovable",
+      "angle": "Business dashboards, portals and internal workflows built with AI for enterprises.",
+      "ids": [
+        "CR09972753025808203777",
+        "CR10079545841435017217"
+      ],
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "days": 82,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-446c5c22",
+      "competitor": "Lovable",
+      "angle": "Validate risky product parts early and go from concept to clickable prototype.",
+      "ids": [
+        "CR05257596366137327617"
+      ],
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "days": 94,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-1803f188",
+      "competitor": "Lovable",
+      "angle": "Describe a website or app in plain language and Lovable builds it with you.",
+      "ids": [
+        "CR13702899549352230913",
+        "CR09787657390097694721",
+        "CR05894262698685759489",
+        "CR06454707139985276929",
+        "CR10496679009457274881",
+        "CR00222425747690618881",
+        "CR17997389004470747137",
+        "CR13242748882246434817",
+        "CR13743614636727468033",
+        "CR16480988575131762689",
+        "CR02111341919110955009"
+      ],
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "days": 137,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-05e6018c",
+      "competitor": "Lovable",
+      "angle": "Design files, screenshots or ideas become a publishable website, starting free.",
+      "ids": [
+        "CR06963177391761915905"
+      ],
+      "first_seen": "2026-09-04",
+      "last_seen": "2026-12-14",
+      "days": 101,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-7d26375c",
+      "competitor": "Lovable",
+      "angle": "Build functional apps or MVPs from an idea quickly, keeping control of the code.",
+      "ids": [
+        "CR15522607682916712449",
+        "CR04765674485913223169",
+        "CR00988739894316630017",
+        "CR10217828017246306305",
+        "CR06357065834514350081",
+        "CR03212888364952846337",
+        "CR00275707703215521793",
+        "CR07483591363473178625",
+        "CR08445837760614367233",
+        "CR06435489600877101057"
+      ],
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "days": 137,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-70a14fdd",
+      "competitor": "Lovable",
+      "angle": "Enterprise tools built with database, auth, hosting and connectors, from prototype to production.",
+      "ids": [
+        "CR00353225849954107393",
+        "CR09826569106604687361",
+        "CR17013382275783458817",
+        "CR12961280330806853633",
+        "CR16620935789504626689",
+        "CR14977182673531830273"
+      ],
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "days": 82,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-a4735508",
+      "competitor": "Lovable",
+      "angle": "Supabase integration for developers wanting speed without losing control.",
+      "ids": [
+        "CR13901733204894679041"
+      ],
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "days": 137,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-e9662170",
+      "competitor": "Lovable",
+      "angle": "Build, edit and publish landing pages and campaign pages with AI.",
+      "ids": [
+        "CR00524472208999841793",
+        "CR12336879497142861825",
+        "CR06721482573945503745",
+        "CR11510049123877257217",
+        "CR12581016158485872641",
+        "CR11980682431763054593"
+      ],
+      "first_seen": "2026-07-29",
+      "last_seen": "2026-12-14",
+      "days": 138,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-3b971c5e",
+      "competitor": "Lovable",
+      "angle": "Free AI website builder producing responsive sites from prompts, no coding needed.",
+      "ids": [
+        "CR16082560642518614017",
+        "CR09701563602418270209",
+        "CR07341388226118025217",
+        "CR17007448108449136641"
+      ],
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "days": 137,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-89b70d3c",
+      "competitor": "Lovable",
+      "angle": "Describing an app yields a running app with frontend, backend, database and auth.",
+      "ids": [
+        "CR07648161694073487361",
+        "CR07762535779812769793",
+        "CR00821416043002986497",
+        "CR00184369451230035969"
+      ],
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-12-14",
+      "days": 94,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-775a154c",
+      "competitor": "Lovable",
+      "angle": "Positions Lovable as a low-code alternative with real database and dashboards on data.",
+      "ids": [
+        "CR00471353530951663617",
+        "CR17389486170982842369"
+      ],
+      "first_seen": "2026-09-23",
+      "last_seen": "2026-12-14",
+      "days": 82,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-7b0a92b4",
+      "competitor": "Lovable",
+      "angle": "Redesign or rebuild a site from a pasted URL and description of changes.",
+      "ids": [
+        "CR11357394303866372097",
+        "CR02053052856352636929",
+        "CR13352594045231169537",
+        "CR07585572269540245505"
+      ],
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "days": 137,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-2e4635aa",
+      "competitor": "Lovable",
+      "angle": "Vibe coding turns plain-language commands into ready-to-run code within minutes.",
+      "ids": [
+        "CR15877302712333762561",
+        "CR05298545924367187969",
+        "CR13951662027911987201",
+        "CR13655997956724097025"
+      ],
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "days": 137,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-693f3a4f",
+      "competitor": "Lovable",
+      "angle": "Vibe coding keeps the workflow flowing while AI handles structure and implementation.",
+      "ids": [
+        "CR17000911614901223425"
+      ],
+      "first_seen": "2026-07-30",
+      "last_seen": "2026-12-14",
+      "days": 137,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "lovable-4fe7c3f5",
+      "competitor": "Lovable",
+      "angle": "Buy a domain through Lovable and connect it to a project.",
+      "ids": [
+        "CR08353066604459720705"
+      ],
+      "first_seen": "2026-07-06",
+      "last_seen": "2026-12-14",
+      "days": 161,
       "outcome": "known",
       "on": "2026-11-27"
     },
     {
-      "group": "lovable-e1b7e0a1",
+      "group": "lovable-efd4fb8b",
       "competitor": "Lovable",
-      "angle": "Redesign an existing website by pasting a URL and describing changes.",
+      "angle": "Free chat access to describe and build websites or apps in plain language.",
       "ids": [
-        "CR01711277191641169921",
-        "CR01387537537714618369",
-        "CR04273635851298144257",
-        "CR15421542601316106241"
+        "CR10710609440685424641",
+        "CR17188034097218322433"
       ],
-      "first_seen": "2026-09-10",
+      "first_seen": "2026-09-11",
       "last_seen": "2026-12-14",
-      "days": 95,
+      "days": 94,
       "outcome": "already_reported",
       "on": "2026-11-27"
     },
     {
-      "group": "lovable-904da2bc",
+      "group": "lovable-0a122f35",
       "competitor": "Lovable",
-      "angle": "Claims landing pages convert better than homepages for paid traffic, with guidance.",
+      "angle": "Enterprise platform that builds, hosts and governs team software from plain language.",
       "ids": [
-        "CR12280022651358937089"
+        "CR17021150600311603201",
+        "CR14732348646938902529"
       ],
-      "first_seen": "2026-10-10",
+      "first_seen": "2026-09-23",
       "last_seen": "2026-12-14",
-      "days": 65,
+      "days": 82,
       "outcome": "already_reported",
-      "on": "2026-12-06"
+      "on": "2026-11-27"
     },
     {
-      "group": "lovable-5887492e",
+      "group": "lovable-e8632b4b",
       "competitor": "Lovable",
-      "angle": "Comparison of 10 Trello alternatives for project management.",
+      "angle": "Comparison articles on wireframe and mockup tools for designers and product builders.",
       "ids": [
-        "CR15132536691509690369"
+        "CR01453459753790341121",
+        "CR14608198940756017153"
       ],
-      "first_seen": "2026-09-10",
+      "first_seen": "2026-09-11",
       "last_seen": "2026-12-14",
-      "days": 95,
+      "days": 94,
       "outcome": "known",
       "on": "2026-11-27"
     },
     {
-      "group": "lovable-b130f806",
+      "group": "lovable-aa483569",
       "competitor": "Lovable",
-      "angle": "Browse and build 3D model viewers with AI for visualization and AR/VR.",
+      "angle": "Lovable apps work inside ChatGPT and Claude.",
       "ids": [
-        "CR01319537038503968769"
+        "CR09980018495565332481"
       ],
-      "first_seen": "2026-09-10",
+      "first_seen": "2026-09-11",
       "last_seen": "2026-12-14",
-      "days": 95,
+      "days": 94,
       "outcome": "already_reported",
       "on": "2026-11-27"
     },
     {
-      "group": "lovable-e72b56d9",
-      "competitor": "Lovable",
-      "angle": "Lists 10 automated business ideas buildable with AI and no coding.",
+      "group": "replit-84ba6df8",
+      "competitor": "Replit",
+      "angle": "Custom apps or software built with AI, with logins, payments and a database included.",
       "ids": [
-        "CR15414090833057546241"
+        "CR18379922946748579841",
+        "CR17082644911263580161",
+        "CR14645071612949299201"
       ],
-      "first_seen": "2026-09-10",
+      "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
-      "days": 95,
-      "outcome": "known",
-      "on": "2026-11-27"
-    },
-    {
-      "group": "lovable-d3a6e15b",
-      "competitor": "Lovable",
-      "angle": "Wedding website for collecting RSVPs and sharing event details.",
-      "ids": [
-        "CR10348038609478615041"
-      ],
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-14",
-      "days": 66,
-      "outcome": "already_reported",
-      "on": "2026-12-13"
-    },
-    {
-      "group": "lovable-59a0d084",
-      "competitor": "Lovable",
-      "angle": "Build on-brand campaign landing pages and quizzes with AI in hours.",
-      "ids": [
-        "CR07166793201330683905"
-      ],
-      "first_seen": "2026-08-15",
-      "last_seen": "2026-12-14",
-      "days": 121,
+      "days": 73,
       "outcome": "already_reported",
       "on": "2026-11-27"
     },
     {
-      "group": "lovable-73848846",
-      "competitor": "Lovable",
-      "angle": "Ready-made AI-built dashboard templates that can be branded and launched without code.",
+      "group": "replit-3de5f870",
+      "competitor": "Replit",
+      "angle": "Describe a website or business site and Replit's AI builds and launches it.",
       "ids": [
-        "CR11634341491693846529"
+        "CR18099332527142469633",
+        "CR09914384901291900929"
       ],
-      "first_seen": "2026-09-10",
+      "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
-      "days": 95,
+      "days": 73,
       "outcome": "already_reported",
       "on": "2026-11-27"
     },
     {
-      "group": "lovable-c587bb01",
-      "competitor": "Lovable",
-      "angle": "AI-powered graphic design tools for social media graphics, banners and posters.",
+      "group": "replit-97c65bdd",
+      "competitor": "Replit",
+      "angle": "Turn spreadsheets, forms and workflows into team software with logins and a database.",
       "ids": [
-        "CR07981889861382569985"
+        "CR04442988542083203073",
+        "CR04472746824288960513",
+        "CR03052987041760411649"
       ],
-      "first_seen": "2026-10-09",
+      "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
-      "days": 66,
+      "days": 73,
       "outcome": "already_reported",
-      "on": "2026-12-06"
+      "on": "2026-11-27"
     },
     {
-      "group": "lovable-1b835749",
-      "competitor": "Lovable",
-      "angle": "Lovable Cloud and AI for building, deploying and scaling apps faster.",
+      "group": "replit-c8290742",
+      "competitor": "Replit",
+      "angle": "AI designs a website and edits it on request in plain English, with team collaboration.",
       "ids": [
-        "CR12931402373632360449"
+        "CR12670517504498466817",
+        "CR16278752377777946625"
       ],
-      "first_seen": "2026-09-10",
+      "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
-      "days": 95,
+      "days": 73,
       "outcome": "already_reported",
       "on": "2026-11-27"
     },
     {
       "group": "replit-b8031085",
       "competitor": "Replit",
-      "angle": "Users describe a game in plain English and Replit builds a playable game.",
+      "angle": "Describe a game in plain English and Replit builds a playable game.",
       "ids": [
         "CR16001868961624883201",
         "CR07230098785890729985"
@@ -2274,9 +2384,12 @@
     {
       "group": "replit-43a23146",
       "competitor": "Replit",
-      "angle": "Users make a game with AI, try it before publishing, and go from idea to app fast.",
+      "angle": "AI game creation and publishing, with player accounts, saves, payments and leaderboards.",
       "ids": [
-        "CR03451956930526838785"
+        "CR03451956930526838785",
+        "CR16399146152240349185",
+        "CR01860847606658236417",
+        "CR07951244823049011201"
       ],
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
@@ -2287,9 +2400,11 @@
     {
       "group": "replit-17cfb573",
       "competitor": "Replit",
-      "angle": "Users build a fast app from an idea, with 450+ connectors for reports and analytics.",
+      "angle": "Custom reports, dashboards and analytics tailored to a business, with connectors for growth.",
       "ids": [
-        "CR00165943285615951873"
+        "CR00165943285615951873",
+        "CR14682697450607607809",
+        "CR13510349774561214465"
       ],
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
@@ -2300,11 +2415,10 @@
     {
       "group": "replit-aafe5e4c",
       "competitor": "Replit",
-      "angle": "Replit's AI creates, designs, edits and launches custom software, apps or games, starting free.",
+      "angle": "Replit's AI creates, designs, edits and launches a custom app or software, with a free start.",
       "ids": [
         "CR16656132805977178113",
         "CR07450571208224931841",
-        "CR16399146152240349185",
         "CR08356445644210044929"
       ],
       "first_seen": "2026-10-02",
@@ -2316,10 +2430,10 @@
     {
       "group": "replit-7b48b3d0",
       "competitor": "Replit",
-      "angle": "Users turn an idea into a working app with AI, with a free start.",
+      "angle": "Turn an idea into an app with AI, starting free, with logins, payments and a database.",
       "ids": [
         "CR04007217449379299329",
-        "CR17294938616354570241"
+        "CR01941746923450925057"
       ],
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
@@ -2328,15 +2442,25 @@
       "on": "2026-11-27"
     },
     {
-      "group": "replit-65ec4a28",
+      "group": "replit-3470b73e",
       "competitor": "Replit",
-      "angle": "AI builds custom apps or software with built-in logins, database, and payments.",
+      "angle": "Describe an app or website and get a working, published version within minutes.",
       "ids": [
-        "CR17082644911263580161",
-        "CR11234782367774146561",
-        "CR14645071612949299201",
-        "CR18379922946748579841",
-        "CR01941746923450925057"
+        "CR17294938616354570241",
+        "CR18038595504824123393"
+      ],
+      "first_seen": "2026-10-02",
+      "last_seen": "2026-12-14",
+      "days": 73,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "replit-0ff05836",
+      "competitor": "Replit",
+      "angle": "Authentication, database, hosting and monitoring are built in with zero setup.",
+      "ids": [
+        "CR11234782367774146561"
       ],
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-14",
@@ -2347,7 +2471,7 @@
     {
       "group": "replit-5e5de834",
       "competitor": "Replit",
-      "angle": "Teams can build and share AI-made apps and dashboards together.",
+      "angle": "AI app builder for team dashboards, portals and shared access, with team collaboration.",
       "ids": [
         "CR03282508994547023873",
         "CR00852859326778310657"
@@ -2359,85 +2483,37 @@
       "on": "2026-11-27"
     },
     {
-      "group": "replit-e27e1acf",
+      "group": "replit-5f1ea738",
       "competitor": "Replit",
-      "angle": "Replit offers a game-making platform with built-in player accounts, saves and payments.",
+      "angle": "Replit's AI creates, designs, edits and launches a custom website, with a free start.",
       "ids": [
-        "CR01860847606658236417",
-        "CR07951244823049011201"
-      ],
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-13",
-      "days": 72,
-      "outcome": "not_running",
-      "on": null
-    },
-    {
-      "group": "replit-d63f558d",
-      "competitor": "Replit",
-      "angle": "Replit's AI designs and edits a custom website from a plain-English description.",
-      "ids": [
-        "CR16278752377777946625",
-        "CR18099332527142469633",
-        "CR12670517504498466817",
         "CR09125910269606756353",
-        "CR08072271916209012737",
-        "CR09914384901291900929"
+        "CR08072271916209012737"
       ],
       "first_seen": "2026-10-02",
-      "last_seen": "2026-12-13",
-      "days": 72,
+      "last_seen": "2026-10-21",
+      "days": 19,
       "outcome": "not_running",
       "on": null
     },
     {
-      "group": "replit-11c7b0ce",
+      "group": "replit-59f1db28",
       "competitor": "Replit",
-      "angle": "Users build no-code apps with AI without coding, plus enterprise security controls.",
+      "angle": "No-code apps built without coding experience, tailored to a team's processes and data.",
       "ids": [
-        "CR18038595504824123393",
         "CR12010083750646906881",
         "CR08033546017167114241"
       ],
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-13",
-      "days": 72,
-      "outcome": "not_running",
-      "on": null
-    },
-    {
-      "group": "replit-97c65bdd",
-      "competitor": "Replit",
-      "angle": "Teams turn spreadsheets and email chains into custom apps built around their process.",
-      "ids": [
-        "CR04442988542083203073",
-        "CR04472746824288960513",
-        "CR03052987041760411649"
-      ],
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-13",
-      "days": 72,
-      "outcome": "not_running",
-      "on": null
-    },
-    {
-      "group": "replit-9cb9bf18",
-      "competitor": "Replit",
-      "angle": "Users build custom reporting tools and business intelligence dashboards around team metrics.",
-      "ids": [
-        "CR14682697450607607809",
-        "CR13510349774561214465"
-      ],
       "first_seen": "2026-10-16",
-      "last_seen": "2026-10-20",
-      "days": 4,
+      "last_seen": "2026-10-19",
+      "days": 3,
       "outcome": "not_running",
       "on": null
     },
     {
       "group": "replit-2c2cd383",
       "competitor": "Replit",
-      "angle": "Teams build workflow automation apps for repeated steps and approvals.",
+      "angle": "Workflow automation apps for a team's repeated steps and approvals.",
       "ids": [
         "CR06711317314068807681",
         "CR12880967328589676545"
@@ -2449,35 +2525,16 @@
       "on": null
     },
     {
-      "group": "bolt-9fd16f15",
+      "group": "bolt-ca1d9efa",
       "competitor": "Bolt",
-      "angle": "Bolt.new is a top AI website builder that lets users skip coding and build sites quickly.",
+      "angle": "Promises users can turn ideas into working apps quickly with AI and no coding.",
       "ids": [
-        "CR14182912790934585345",
-        "CR16526231554469396481",
-        "CR17448245618559418369",
-        "CR07722729232639459329",
-        "CR13640170658640953345",
-        "CR08956130178036137985",
-        "CR18052486631650230273"
-      ],
-      "first_seen": "2026-05-18",
-      "last_seen": "2026-12-14",
-      "days": 210,
-      "outcome": "known",
-      "on": "2026-12-04"
-    },
-    {
-      "group": "bolt-71896287",
-      "competitor": "Bolt",
-      "angle": "Users can turn their ideas into working apps quickly using AI, with no coding needed.",
-      "ids": [
-        "CR09203991022701379585",
-        "CR17974912512897843201",
         "CR02628674543845113857",
         "CR09953970652786458625",
         "CR10188168278770188289",
         "CR17050809685952692225",
+        "CR09203991022701379585",
+        "CR17974912512897843201",
         "CR05302044158049910785",
         "CR10434282411775754241",
         "CR15120026860525715457"
@@ -2489,14 +2546,14 @@
       "on": "2026-11-27"
     },
     {
-      "group": "bolt-3b80aba9",
+      "group": "bolt-aa3525be",
       "competitor": "Bolt",
-      "angle": "Users can create production-ready apps with AI doing the heavy lifting, with free trial or signup offered.",
+      "angle": "Promises users can build production-ready apps quickly, with AI doing the heavy lifting.",
       "ids": [
-        "CR01255541166800109569",
         "CR13471328141251182593",
-        "CR02386661726650105857",
+        "CR01255541166800109569",
         "CR16466709939176341505",
+        "CR02386661726650105857",
         "CR02709914984120320001",
         "CR10588632816155623425",
         "CR02734443576707514369",
@@ -2510,19 +2567,37 @@
         "CR18002751322679410689"
       ],
       "first_seen": "2026-05-18",
-      "last_seen": "2026-12-13",
-      "days": 209,
-      "outcome": "not_running",
-      "on": null
+      "last_seen": "2026-12-14",
+      "days": 210,
+      "outcome": "already_reported",
+      "on": "2026-11-27"
+    },
+    {
+      "group": "bolt-41869d6b",
+      "competitor": "Bolt",
+      "angle": "Promises users can build websites quickly by skipping traditional coding.",
+      "ids": [
+        "CR16526231554469396481",
+        "CR14182912790934585345",
+        "CR17448245618559418369",
+        "CR07722729232639459329",
+        "CR13640170658640953345",
+        "CR08956130178036137985",
+        "CR18052486631650230273"
+      ],
+      "first_seen": "2026-05-18",
+      "last_seen": "2026-12-14",
+      "days": 210,
+      "outcome": "known",
+      "on": "2026-12-04"
     },
     {
       "group": "bolt-66f6b168",
       "competitor": "Bolt",
-      "angle": "Describe what a business needs and Bolt builds custom software or tools that can be edited.",
+      "angle": "Promises users can describe a business need and get a working, editable app or tool.",
       "ids": [
         "CR00977664341891350529",
-        "CR02773756168282046465",
-        "CR17689678134133129217"
+        "CR02773756168282046465"
       ],
       "first_seen": "2026-10-07",
       "last_seen": "2026-11-09",
@@ -2533,11 +2608,10 @@
     {
       "group": "bolt-6d38642f",
       "competitor": "Bolt",
-      "angle": "Image shows ad format labels only and makes no product promise.",
+      "angle": "Image shows ad-state labels and a menu icon, with no product claim.",
       "ids": [
         "CR10920767894195273729",
-        "CR07698160885834973185",
-        "CR09311856927317164033"
+        "CR07698160885834973185"
       ],
       "first_seen": "2026-10-07",
       "last_seen": "2026-11-09",
@@ -2546,10 +2620,11 @@
       "on": null
     },
     {
-      "group": "bolt-04f255c4",
+      "group": "bolt-31ef7cc6",
       "competitor": "Bolt",
-      "angle": "Users can build custom software without renting it, starting free with no credit card required.",
+      "angle": "Promises users can build custom software for their business instead of renting or buying it.",
       "ids": [
+        "CR17689678134133129217",
         "CR00088766365439098881"
       ],
       "first_seen": "2026-10-07",
@@ -2561,7 +2636,7 @@
     {
       "group": "bolt-a64fcea1",
       "competitor": "Bolt",
-      "angle": "Users can describe a business website, which Bolt builds for less cost, then publish it live.",
+      "angle": "Promises users can describe a website and have it built and published at a fraction of the cost.",
       "ids": [
         "CR15793381216033439745"
       ],
@@ -2574,504 +2649,524 @@
   ],
   "skipped": [
     {
-      "id": "CR11831079168836108289",
+      "id": "CR14300592042986700801",
       "code": "already_reported",
-      "group": "lovable-744645c5"
+      "group": "lovable-2cc9b56c"
     },
     {
-      "id": "CR15024896427295768577",
+      "id": "CR17386534154060955649",
       "code": "already_reported",
-      "group": "lovable-075d377b"
+      "group": "lovable-281eebd2"
     },
     {
-      "id": "CR02921240397424361473",
+      "id": "CR10897667326694391809",
       "code": "already_reported",
-      "group": "lovable-4e0c1958"
+      "group": "lovable-3f44e8df"
     },
     {
-      "id": "CR14511049391860613121",
+      "id": "CR17292623766420979713",
       "code": "already_reported",
-      "group": "lovable-5a203b8b"
+      "group": "lovable-2cc9b56c"
     },
     {
-      "id": "CR03222521289403006977",
+      "id": "CR02349586022762807297",
       "code": "already_reported",
-      "group": "lovable-5a203b8b"
+      "group": "lovable-1560597c"
     },
     {
-      "id": "CR12157879004140929025",
+      "id": "CR15230991360707264513",
       "code": "already_reported",
-      "group": "lovable-a4a6711f"
+      "group": "lovable-2d0233e7"
     },
     {
-      "id": "CR05054744888948555777",
+      "id": "CR09972753025808203777",
       "code": "already_reported",
-      "group": "lovable-075d377b"
+      "group": "lovable-323a9ca0"
     },
     {
-      "id": "CR12922052779584782337",
+      "id": "CR05257596366137327617",
       "code": "already_reported",
-      "group": "lovable-963d3a16"
+      "group": "lovable-446c5c22"
     },
     {
-      "id": "CR04384241910689038337",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR16426140949408645121",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR13612843499723423745",
-      "code": "already_reported",
-      "group": "lovable-2e88c9b4"
-    },
-    {
-      "id": "CR01703266699677007873",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR16663774411790221313",
-      "code": "already_reported",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR11893843381358428161",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR03436956293389090817",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR08998699523052142593",
+      "id": "CR13213255960300093441",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR18059313499347091457",
+      "id": "CR13702899549352230913",
       "code": "already_reported",
-      "group": "lovable-2ba670aa"
+      "group": "lovable-1803f188"
     },
     {
-      "id": "CR08565814098615336961",
+      "id": "CR08748825060279582721",
       "code": "already_reported",
-      "group": "lovable-5a203b8b"
+      "group": "lovable-1560597c"
     },
     {
-      "id": "CR01584618296844484609",
+      "id": "CR06963177391761915905",
+      "code": "already_reported",
+      "group": "lovable-05e6018c"
+    },
+    {
+      "id": "CR15522607682916712449",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR00353225849954107393",
+      "code": "already_reported",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR13901733204894679041",
+      "code": "already_reported",
+      "group": "lovable-a4735508"
+    },
+    {
+      "id": "CR00524472208999841793",
+      "code": "already_reported",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR04765674485913223169",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR16082560642518614017",
+      "code": "already_reported",
+      "group": "lovable-3b971c5e"
+    },
+    {
+      "id": "CR07648161694073487361",
+      "code": "already_reported",
+      "group": "lovable-89b70d3c"
+    },
+    {
+      "id": "CR12336879497142861825",
+      "code": "already_reported",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR12940332126036819969",
+      "code": "already_reported",
+      "group": "lovable-2d0233e7"
+    },
+    {
+      "id": "CR15440979115036901377",
+      "code": "already_reported",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR00471353530951663617",
+      "code": "already_reported",
+      "group": "lovable-775a154c"
+    },
+    {
+      "id": "CR09826569106604687361",
+      "code": "already_reported",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR10079545841435017217",
+      "code": "already_reported",
+      "group": "lovable-323a9ca0"
+    },
+    {
+      "id": "CR09701563602418270209",
+      "code": "already_reported",
+      "group": "lovable-3b971c5e"
+    },
+    {
+      "id": "CR13222298309567184897",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR09787657390097694721",
+      "code": "already_reported",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR05894262698685759489",
+      "code": "already_reported",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR00988739894316630017",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR07762535779812769793",
+      "code": "already_reported",
+      "group": "lovable-89b70d3c"
+    },
+    {
+      "id": "CR07341388226118025217",
+      "code": "already_reported",
+      "group": "lovable-3b971c5e"
+    },
+    {
+      "id": "CR01280598658840002561",
+      "code": "already_reported",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR17013382275783458817",
+      "code": "already_reported",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR13126138080618610689",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR11357394303866372097",
+      "code": "already_reported",
+      "group": "lovable-7b0a92b4"
+    },
+    {
+      "id": "CR12961280330806853633",
+      "code": "already_reported",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR14486519012567023617",
+      "code": "already_reported",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR10217828017246306305",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR00821416043002986497",
+      "code": "already_reported",
+      "group": "lovable-89b70d3c"
+    },
+    {
+      "id": "CR15877302712333762561",
+      "code": "already_reported",
+      "group": "lovable-2e4635aa"
+    },
+    {
+      "id": "CR17000911614901223425",
+      "code": "already_reported",
+      "group": "lovable-693f3a4f"
+    },
+    {
+      "id": "CR14029730652018966529",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR09905907563562532865",
+      "code": "already_reported",
+      "group": "lovable-2cc9b56c"
+    },
+    {
+      "id": "CR04133874488750112769",
+      "code": "already_reported",
+      "group": "lovable-1560597c"
+    },
+    {
+      "id": "CR08353066604459720705",
       "code": "known",
-      "group": "lovable-dc11b5aa"
+      "group": "lovable-4fe7c3f5"
     },
     {
-      "id": "CR16008175210565992449",
+      "id": "CR06721482573945503745",
       "code": "already_reported",
-      "group": "lovable-963d3a16"
+      "group": "lovable-e9662170"
     },
     {
-      "id": "CR11578788666700464129",
+      "id": "CR06454707139985276929",
+      "code": "already_reported",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR06357065834514350081",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR10496679009457274881",
+      "code": "already_reported",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR16620935789504626689",
+      "code": "already_reported",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR03212888364952846337",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR01169033790949949441",
+      "code": "no_image",
+      "group": null
+    },
+    {
+      "id": "CR11510049123877257217",
+      "code": "already_reported",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR12384235634749865985",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR14977182673531830273",
+      "code": "already_reported",
+      "group": "lovable-70a14fdd"
+    },
+    {
+      "id": "CR10710609440685424641",
+      "code": "already_reported",
+      "group": "lovable-efd4fb8b"
+    },
+    {
+      "id": "CR00275707703215521793",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR07483591363473178625",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR02053052856352636929",
+      "code": "already_reported",
+      "group": "lovable-7b0a92b4"
+    },
+    {
+      "id": "CR05298545924367187969",
+      "code": "already_reported",
+      "group": "lovable-2e4635aa"
+    },
+    {
+      "id": "CR10779828267499126785",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR08445837760614367233",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR13951662027911987201",
+      "code": "already_reported",
+      "group": "lovable-2e4635aa"
+    },
+    {
+      "id": "CR04701301378641821697",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR12581016158485872641",
+      "code": "already_reported",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR07476284009194979329",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR17188034097218322433",
+      "code": "already_reported",
+      "group": "lovable-efd4fb8b"
+    },
+    {
+      "id": "CR06435489600877101057",
+      "code": "already_reported",
+      "group": "lovable-7d26375c"
+    },
+    {
+      "id": "CR03897818962993348609",
+      "code": "already_reported",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR17021150600311603201",
+      "code": "already_reported",
+      "group": "lovable-0a122f35"
+    },
+    {
+      "id": "CR00222425747690618881",
+      "code": "already_reported",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR01579763403252039681",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR05111507451610398721",
+      "code": "already_reported",
+      "group": "lovable-1560597c"
+    },
+    {
+      "id": "CR08064201672659828737",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR17261708797982801921",
+      "code": "already_reported",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR17389486170982842369",
+      "code": "already_reported",
+      "group": "lovable-775a154c"
+    },
+    {
+      "id": "CR12501927634264915969",
+      "code": "already_reported",
+      "group": "lovable-1560597c"
+    },
+    {
+      "id": "CR08690899111236337665",
+      "code": "already_reported",
+      "group": "lovable-2cc9b56c"
+    },
+    {
+      "id": "CR11980682431763054593",
+      "code": "already_reported",
+      "group": "lovable-e9662170"
+    },
+    {
+      "id": "CR04387767116766380033",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR10093779191255269377",
+      "code": "already_reported",
+      "group": "lovable-281eebd2"
+    },
+    {
+      "id": "CR17015005154946056193",
+      "code": "already_reported",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR17997389004470747137",
+      "code": "already_reported",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR13352594045231169537",
+      "code": "already_reported",
+      "group": "lovable-7b0a92b4"
+    },
+    {
+      "id": "CR17007448108449136641",
+      "code": "already_reported",
+      "group": "lovable-3b971c5e"
+    },
+    {
+      "id": "CR13242748882246434817",
+      "code": "already_reported",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR00184369451230035969",
+      "code": "already_reported",
+      "group": "lovable-89b70d3c"
+    },
+    {
+      "id": "CR13743614636727468033",
+      "code": "already_reported",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR16480988575131762689",
+      "code": "already_reported",
+      "group": "lovable-1803f188"
+    },
+    {
+      "id": "CR01453459753790341121",
       "code": "known",
-      "group": "lovable-dc11b5aa"
+      "group": "lovable-e8632b4b"
     },
     {
-      "id": "CR01711277191641169921",
+      "id": "CR15638708792185585665",
+      "code": "no_image",
+      "group": null
+    },
+    {
+      "id": "CR02111341919110955009",
       "code": "already_reported",
-      "group": "lovable-e1b7e0a1"
+      "group": "lovable-1803f188"
     },
     {
-      "id": "CR15081602914864594945",
+      "id": "CR07585572269540245505",
       "code": "already_reported",
-      "group": "lovable-075d377b"
+      "group": "lovable-7b0a92b4"
     },
     {
-      "id": "CR00883935064432312321",
+      "id": "CR13655997956724097025",
+      "code": "already_reported",
+      "group": "lovable-2e4635aa"
+    },
+    {
+      "id": "CR16464944398380040193",
+      "code": "already_reported",
+      "group": "lovable-3f44e8df"
+    },
+    {
+      "id": "CR14732348646938902529",
+      "code": "already_reported",
+      "group": "lovable-0a122f35"
+    },
+    {
+      "id": "CR09980018495565332481",
+      "code": "already_reported",
+      "group": "lovable-aa483569"
+    },
+    {
+      "id": "CR10548033452379209729",
+      "code": "already_reported",
+      "group": "lovable-2d0233e7"
+    },
+    {
+      "id": "CR14608198940756017153",
       "code": "known",
-      "group": "lovable-dc11b5aa"
+      "group": "lovable-e8632b4b"
     },
     {
-      "id": "CR11774020150351626241",
+      "id": "CR18379922946748579841",
       "code": "already_reported",
-      "group": "lovable-5a203b8b"
+      "group": "replit-84ba6df8"
     },
     {
-      "id": "CR11636848240766222337",
+      "id": "CR18099332527142469633",
       "code": "already_reported",
-      "group": "lovable-744645c5"
+      "group": "replit-3de5f870"
     },
     {
-      "id": "CR15760243344321544193",
+      "id": "CR04442988542083203073",
       "code": "already_reported",
-      "group": "lovable-744645c5"
+      "group": "replit-97c65bdd"
     },
     {
-      "id": "CR01387537537714618369",
+      "id": "CR12670517504498466817",
       "code": "already_reported",
-      "group": "lovable-e1b7e0a1"
-    },
-    {
-      "id": "CR11773471322250674177",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR17908924497923145729",
-      "code": "already_reported",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR04273635851298144257",
-      "code": "already_reported",
-      "group": "lovable-e1b7e0a1"
-    },
-    {
-      "id": "CR15270523029973630977",
-      "code": "already_reported",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR16873767526239043585",
-      "code": "already_reported",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR02523357788218851329",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR17115042296253906945",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR11975799225746194433",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR11194774438174261249",
-      "code": "already_reported",
-      "group": "lovable-744645c5"
-    },
-    {
-      "id": "CR10725777650267193345",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR05047255668575174657",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR04332848263305625601",
-      "code": "already_reported",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR09666855593742172161",
-      "code": "already_reported",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR12528825090294415361",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR01319654926766309377",
-      "code": "already_reported",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR17131248273013604353",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR04066151547505999873",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR07658427559264124929",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR06528780791671947265",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR12280022651358937089",
-      "code": "already_reported",
-      "group": "lovable-904da2bc"
-    },
-    {
-      "id": "CR15132536691509690369",
-      "code": "known",
-      "group": "lovable-5887492e"
-    },
-    {
-      "id": "CR16831501062316752897",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR08723581922573287425",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR01319537038503968769",
-      "code": "already_reported",
-      "group": "lovable-b130f806"
-    },
-    {
-      "id": "CR03521937547099897857",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR13072175046359777281",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR03434408724947533825",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR04715277545820389377",
-      "code": "already_reported",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR15414090833057546241",
-      "code": "known",
-      "group": "lovable-e72b56d9"
-    },
-    {
-      "id": "CR02093567214136328193",
-      "code": "already_reported",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR16360227185828560897",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR05144683015955283969",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR14763857901411893249",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR10348038609478615041",
-      "code": "already_reported",
-      "group": "lovable-d3a6e15b"
-    },
-    {
-      "id": "CR07201286083684859905",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR07166793201330683905",
-      "code": "already_reported",
-      "group": "lovable-59a0d084"
-    },
-    {
-      "id": "CR15421542601316106241",
-      "code": "already_reported",
-      "group": "lovable-e1b7e0a1"
-    },
-    {
-      "id": "CR16104043416098177025",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR12379320096219201537",
-      "code": "already_reported",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR01085500319175016449",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR06302666672096411649",
-      "code": "already_reported",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR14378374347393859585",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR02838104811419729921",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR01315446408572043265",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR11038789060003889153",
-      "code": "already_reported",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR08861095642835976193",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR11981705802210607105",
-      "code": "already_reported",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR01816184894582161409",
-      "code": "already_reported",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR09293281777877516289",
-      "code": "already_reported",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR11634341491693846529",
-      "code": "already_reported",
-      "group": "lovable-73848846"
-    },
-    {
-      "id": "CR05965363270930923521",
-      "code": "already_reported",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR01746609344964722689",
-      "code": "already_reported",
-      "group": "lovable-744645c5"
-    },
-    {
-      "id": "CR07981889861382569985",
-      "code": "already_reported",
-      "group": "lovable-c587bb01"
-    },
-    {
-      "id": "CR17433680113148362753",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR12971310247674118145",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR09852694602392272897",
-      "code": "already_reported",
-      "group": "lovable-744645c5"
-    },
-    {
-      "id": "CR18394395818304995329",
-      "code": "already_reported",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR12931402373632360449",
-      "code": "already_reported",
-      "group": "lovable-1b835749"
-    },
-    {
-      "id": "CR05120880341560590337",
-      "code": "already_reported",
-      "group": "lovable-075d377b"
-    },
-    {
-      "id": "CR06247304715449663489",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR09455894874701168641",
-      "code": "already_reported",
-      "group": "lovable-a4a6711f"
-    },
-    {
-      "id": "CR00404161963061411841",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR07849026525549559809",
-      "code": "already_reported",
-      "group": "lovable-2e88c9b4"
-    },
-    {
-      "id": "CR17505294707079512065",
-      "code": "already_reported",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR15459936997602230273",
-      "code": "already_reported",
-      "group": "lovable-4e0c1958"
-    },
-    {
-      "id": "CR06895137791169003521",
-      "code": "already_reported",
-      "group": "lovable-a4a6711f"
-    },
-    {
-      "id": "CR03917804888930648065",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR15464969187444654081",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
-    },
-    {
-      "id": "CR00291215043414982657",
-      "code": "known",
-      "group": "lovable-dc11b5aa"
-    },
-    {
-      "id": "CR05890587306192011265",
-      "code": "already_reported",
-      "group": "lovable-5a203b8b"
-    },
-    {
-      "id": "CR07782310255920152577",
-      "code": "already_reported",
-      "group": "lovable-56027419"
-    },
-    {
-      "id": "CR13465488050880512001",
-      "code": "already_reported",
-      "group": "lovable-2ba670aa"
+      "group": "replit-c8290742"
     },
     {
       "id": "CR16001868961624883201",
@@ -3106,22 +3201,22 @@
     {
       "id": "CR16399146152240349185",
       "code": "already_reported",
-      "group": "replit-aafe5e4c"
+      "group": "replit-43a23146"
     },
     {
       "id": "CR17082644911263580161",
       "code": "already_reported",
-      "group": "replit-65ec4a28"
+      "group": "replit-84ba6df8"
     },
     {
       "id": "CR17294938616354570241",
       "code": "already_reported",
-      "group": "replit-7b48b3d0"
+      "group": "replit-3470b73e"
     },
     {
       "id": "CR11234782367774146561",
       "code": "already_reported",
-      "group": "replit-65ec4a28"
+      "group": "replit-0ff05836"
     },
     {
       "id": "CR03282508994547023873",
@@ -3140,53 +3235,33 @@
     },
     {
       "id": "CR01860847606658236417",
-      "code": "not_running",
-      "group": "replit-e27e1acf"
+      "code": "already_reported",
+      "group": "replit-43a23146"
     },
     {
       "id": "CR16278752377777946625",
-      "code": "not_running",
-      "group": "replit-d63f558d"
+      "code": "already_reported",
+      "group": "replit-c8290742"
     },
     {
       "id": "CR14645071612949299201",
       "code": "already_reported",
-      "group": "replit-65ec4a28"
+      "group": "replit-84ba6df8"
     },
     {
       "id": "CR18038595504824123393",
-      "code": "not_running",
-      "group": "replit-11c7b0ce"
-    },
-    {
-      "id": "CR18379922946748579841",
       "code": "already_reported",
-      "group": "replit-65ec4a28"
-    },
-    {
-      "id": "CR18099332527142469633",
-      "code": "not_running",
-      "group": "replit-d63f558d"
-    },
-    {
-      "id": "CR04442988542083203073",
-      "code": "not_running",
-      "group": "replit-97c65bdd"
-    },
-    {
-      "id": "CR12670517504498466817",
-      "code": "not_running",
-      "group": "replit-d63f558d"
+      "group": "replit-3470b73e"
     },
     {
       "id": "CR07951244823049011201",
-      "code": "not_running",
-      "group": "replit-e27e1acf"
+      "code": "already_reported",
+      "group": "replit-43a23146"
     },
     {
       "id": "CR09125910269606756353",
       "code": "not_running",
-      "group": "replit-d63f558d"
+      "group": "replit-5f1ea738"
     },
     {
       "id": "CR07230098785890729985",
@@ -3196,42 +3271,42 @@
     {
       "id": "CR08072271916209012737",
       "code": "not_running",
-      "group": "replit-d63f558d"
+      "group": "replit-5f1ea738"
     },
     {
       "id": "CR09914384901291900929",
-      "code": "not_running",
-      "group": "replit-d63f558d"
+      "code": "already_reported",
+      "group": "replit-3de5f870"
     },
     {
       "id": "CR01941746923450925057",
       "code": "already_reported",
-      "group": "replit-65ec4a28"
+      "group": "replit-7b48b3d0"
     },
     {
       "id": "CR04472746824288960513",
-      "code": "not_running",
+      "code": "already_reported",
       "group": "replit-97c65bdd"
     },
     {
       "id": "CR03052987041760411649",
-      "code": "not_running",
+      "code": "already_reported",
       "group": "replit-97c65bdd"
     },
     {
       "id": "CR14682697450607607809",
-      "code": "not_running",
-      "group": "replit-9cb9bf18"
+      "code": "already_reported",
+      "group": "replit-17cfb573"
     },
     {
       "id": "CR12010083750646906881",
       "code": "not_running",
-      "group": "replit-11c7b0ce"
+      "group": "replit-59f1db28"
     },
     {
       "id": "CR08033546017167114241",
       "code": "not_running",
-      "group": "replit-11c7b0ce"
+      "group": "replit-59f1db28"
     },
     {
       "id": "CR06711317314068807681",
@@ -3245,28 +3320,78 @@
     },
     {
       "id": "CR13510349774561214465",
-      "code": "not_running",
-      "group": "replit-9cb9bf18"
+      "code": "already_reported",
+      "group": "replit-17cfb573"
+    },
+    {
+      "id": "CR02628674543845113857",
+      "code": "already_reported",
+      "group": "bolt-ca1d9efa"
+    },
+    {
+      "id": "CR13471328141251182593",
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
+    },
+    {
+      "id": "CR16526231554469396481",
+      "code": "known",
+      "group": "bolt-41869d6b"
+    },
+    {
+      "id": "CR10383703502508523521",
+      "code": "no_image",
+      "group": null
+    },
+    {
+      "id": "CR09953970652786458625",
+      "code": "already_reported",
+      "group": "bolt-ca1d9efa"
+    },
+    {
+      "id": "CR10188168278770188289",
+      "code": "already_reported",
+      "group": "bolt-ca1d9efa"
+    },
+    {
+      "id": "CR03099386741690204161",
+      "code": "no_image",
+      "group": null
+    },
+    {
+      "id": "CR17050809685952692225",
+      "code": "already_reported",
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR14182912790934585345",
       "code": "known",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR09203991022701379585",
       "code": "already_reported",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
+    },
+    {
+      "id": "CR08436283142007947265",
+      "code": "no_image",
+      "group": null
     },
     {
       "id": "CR17974912512897843201",
       "code": "already_reported",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR01255541166800109569",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
+    },
+    {
+      "id": "CR16466709939176341505",
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR02976515217774608385",
@@ -3279,64 +3404,14 @@
       "group": null
     },
     {
-      "id": "CR13471328141251182593",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
-    },
-    {
-      "id": "CR02628674543845113857",
-      "code": "already_reported",
-      "group": "bolt-71896287"
-    },
-    {
-      "id": "CR10383703502508523521",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR16526231554469396481",
-      "code": "known",
-      "group": "bolt-9fd16f15"
-    },
-    {
-      "id": "CR09953970652786458625",
-      "code": "already_reported",
-      "group": "bolt-71896287"
-    },
-    {
       "id": "CR02386661726650105857",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
-    },
-    {
-      "id": "CR10188168278770188289",
       "code": "already_reported",
-      "group": "bolt-71896287"
-    },
-    {
-      "id": "CR16466709939176341505",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
-    },
-    {
-      "id": "CR17050809685952692225",
-      "code": "already_reported",
-      "group": "bolt-71896287"
-    },
-    {
-      "id": "CR03099386741690204161",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR08436283142007947265",
-      "code": "no_image",
-      "group": null
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR02709914984120320001",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR15342727305734651905",
@@ -3345,48 +3420,48 @@
     },
     {
       "id": "CR10588632816155623425",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR17448245618559418369",
       "code": "known",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR02734443576707514369",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR11590394286809546753",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR05302044158049910785",
       "code": "already_reported",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR14243326453755150337",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR10434282411775754241",
       "code": "already_reported",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR07722729232639459329",
       "code": "known",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR05805274652804644865",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR03734459710091296769",
@@ -3395,18 +3470,18 @@
     },
     {
       "id": "CR11682316619987550209",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR15120026860525715457",
       "code": "already_reported",
-      "group": "bolt-71896287"
+      "group": "bolt-ca1d9efa"
     },
     {
       "id": "CR05614466126474903553",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR05028652206711111681",
@@ -3425,33 +3500,33 @@
     },
     {
       "id": "CR09695794190029422593",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR12646927379445317633",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR13640170658640953345",
       "code": "known",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR08956130178036137985",
       "code": "known",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR18002751322679410689",
-      "code": "not_running",
-      "group": "bolt-3b80aba9"
+      "code": "already_reported",
+      "group": "bolt-aa3525be"
     },
     {
       "id": "CR18052486631650230273",
       "code": "known",
-      "group": "bolt-9fd16f15"
+      "group": "bolt-41869d6b"
     },
     {
       "id": "CR09123163689560571905",
@@ -3486,7 +3561,7 @@
     {
       "id": "CR17689678134133129217",
       "code": "not_running",
-      "group": "bolt-66f6b168"
+      "group": "bolt-31ef7cc6"
     },
     {
       "id": "CR11636277284993761281",
@@ -3496,7 +3571,7 @@
     {
       "id": "CR00088766365439098881",
       "code": "not_running",
-      "group": "bolt-04f255c4"
+      "group": "bolt-31ef7cc6"
     },
     {
       "id": "CR06106419892536213505",
@@ -3505,8 +3580,8 @@
     },
     {
       "id": "CR09311856927317164033",
-      "code": "not_running",
-      "group": "bolt-6d38642f"
+      "code": "not_readable",
+      "group": null
     },
     {
       "id": "CR15793381216033439745",
