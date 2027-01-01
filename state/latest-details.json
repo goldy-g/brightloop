@@ -1,1004 +1,1084 @@
 {
   "format": 1,
-  "started_at": "2026-12-31T21:26:45Z",
+  "started_at": "2027-01-01T11:06:16Z",
   "ads": [
     {
-      "id": "CR00194035532827721729",
+      "id": "CR13702899549352230913",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00194035532827721729?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10196071342636105938",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13702899549352230913?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5485038080777892620",
+      "first_seen": "2026-10-08",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR12157879004140929025",
+      "id": "CR04133874488750112769",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12157879004140929025?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1908978715378218401",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR07859496899902963713",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07859496899902963713?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR11578788666700464129",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11578788666700464129?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7220896067681884271",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR06608944260307746817",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06608944260307746817?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6073583184198114792",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR03222521289403006977",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03222521289403006977?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4564584262715234138",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR08368991896516689921",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08368991896516689921?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-06",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR12750221102395949057",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12750221102395949057?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10967938001312097627",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR10459682470407176193",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10459682470407176193?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR04760073676760547329",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04760073676760547329?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR04676322776561221633",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04676322776561221633?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR01584618296844484609",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01584618296844484609?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4601990294298125549",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR18354492617187655681",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR18354492617187655681?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR13086537794954723329",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13086537794954723329?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR03436956293389090817",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03436956293389090817?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3336994286261053738",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR17023275956288094209",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17023275956288094209?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6398473068816502545",
-      "first_seen": "2026-10-30",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR09966257935745024001",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09966257935745024001?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR13557947907805544449",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13557947907805544449?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR04008356268547768321",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04008356268547768321?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR16098269468223864833",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16098269468223864833?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR15525236993175846913",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15525236993175846913?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR17277095191903207425",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17277095191903207425?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15906657054088980038",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR08052200606321868801",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08052200606321868801?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2182441524676915655",
-      "first_seen": "2026-10-30",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR10735634600211513345",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10735634600211513345?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR16663774411790221313",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16663774411790221313?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15571419632506596865",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR03898542269845733377",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03898542269845733377?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5754417143847414321",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR16853828982380953601",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16853828982380953601?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9152544654522784714",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR08237274801555636225",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08237274801555636225?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15987816601303575470",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR16426140949408645121",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16426140949408645121?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15142792545785437862",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR11893843381358428161",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11893843381358428161?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2714990147277345045",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR05047255668575174657",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05047255668575174657?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17682898172915976793",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR16873767526239043585",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16873767526239043585?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13399442472524217140",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR03738618750262312961",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03738618750262312961?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15932904724564449848",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR16478054940669902849",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16478054940669902849?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5007144251475978528",
-      "first_seen": "2026-10-30",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR10131878884065411073",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10131878884065411073?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR01970809489674207233",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01970809489674207233?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR07003311593400303617",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07003311593400303617?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5104587751137915758",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR03036993992299380737",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03036993992299380737?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10418919480009481298",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR11500023879934410753",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11500023879934410753?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR11864049261945552897",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11864049261945552897?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15967401276101000889",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR11105487393849868289",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11105487393849868289?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15914392498919088619",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR02175876104835825665",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02175876104835825665?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR05965363270930923521",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05965363270930923521?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14987247741979709865",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR07474048702055710721",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07474048702055710721?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10410156460961768784",
-      "first_seen": "2026-08-14",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR10723968781840809985",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10723968781840809985?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR10725777650267193345",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10725777650267193345?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11262226043378911644",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR01507967183743877121",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01507967183743877121?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR08591514358280880129",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08591514358280880129?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR03244248188923674625",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03244248188923674625?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11003470336970015945",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR03526533780581908481",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03526533780581908481?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR15447674144417644545",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15447674144417644545?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR04971456986223738881",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04971456986223738881?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR11831079168836108289",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11831079168836108289?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17928197073675857707",
-      "first_seen": "2026-06-26",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR01711277191641169921",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01711277191641169921?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7979201273522375784",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR02072739027932413953",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02072739027932413953?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-06",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR14468711871999377409",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14468711871999377409?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR11636848240766222337",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11636848240766222337?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10812818602225605334",
-      "first_seen": "2026-06-26",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR12922052779584782337",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12922052779584782337?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1598221401190944222",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR10242964502324707329",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10242964502324707329?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15186663610642881688",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR01387537537714618369",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01387537537714618369?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12680478459904755525",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR12893814469125210113",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12893814469125210113?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14405004813614692608",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR15247421191162429441",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15247421191162429441?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR15414090833057546241",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15414090833057546241?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16552850704584284133",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR03162462253442138113",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03162462253442138113?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7456007111350352333",
-      "first_seen": "2026-10-30",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR16758189750145253377",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16758189750145253377?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR07890791199852724225",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07890791199852724225?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR01287962191290433537",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01287962191290433537?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR12280022651358937089",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12280022651358937089?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7261775651764302144",
-      "first_seen": "2026-10-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR04715277545820389377",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04715277545820389377?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17961083793107154238",
-      "first_seen": "2026-09-10",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR00537806089589096449",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00537806089589096449?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR15873341275018100737",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15873341275018100737?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-06",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR05271899638025158657",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05271899638025158657?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR11774020150351626241",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11774020150351626241?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14058499239702373794",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04133874488750112769?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5150167501138593628",
       "first_seen": "2026-09-04",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR06607038806656811009",
+      "id": "CR03937017652035190785",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06607038806656811009?region=anywhere",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03937017652035190785?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4294128328809459649",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR14521007943551287297",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14521007943551287297?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-11-05",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10496679009457274881",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10496679009457274881?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17058220850051193276",
+      "first_seen": "2026-09-11",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10779828267499126785",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10779828267499126785?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9802492802488883340",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR11980682431763054593",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11980682431763054593?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8750337253799898152",
+      "first_seen": "2026-07-29",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR17007448108449136641",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17007448108449136641?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13199682533267970849",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR12940332126036819969",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12940332126036819969?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6692980096183392023",
+      "first_seen": "2026-01-21",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13057233061295423489",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13057233061295423489?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-10-22",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13851548470546006017",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13851548470546006017?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16655748746221805263",
+      "first_seen": "2026-09-10",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13151698324350304257",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13151698324350304257?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8774225746904978255",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR07476284009194979329",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07476284009194979329?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17878992445972302446",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10708465118133354497",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10708465118133354497?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-10-22",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR08445837760614367233",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08445837760614367233?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1674514758259172137",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR18242373767235895297",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR18242373767235895297?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-10-24",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR15183281180356116481",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15183281180356116481?region=anywhere",
       "image_url": null,
       "first_seen": "2026-11-06",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR07106682179085664257",
+      "id": "CR02535493922688335873",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07106682179085664257?region=anywhere",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02535493922688335873?region=anywhere",
       "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
+      "first_seen": "2026-10-22",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR04260324751215427585",
+      "id": "CR00489583880416788481",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04260324751215427585?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15337691260483077315",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00489583880416788481?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3636013506382542677",
+      "first_seen": "2026-09-10",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13901733204894679041",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13901733204894679041?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3550028647831476234",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR15440979115036901377",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15440979115036901377?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9311997143013139609",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR02349586022762807297",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02349586022762807297?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7573237082082584190",
+      "first_seen": "2026-09-18",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10596895336800714753",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10596895336800714753?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-11-06",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13465488050880512001",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13465488050880512001?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16740450883077210426",
+      "first_seen": "2026-09-10",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10079545841435017217",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10079545841435017217?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14065052461245360574",
+      "first_seen": "2026-09-23",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR15877302712333762561",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15877302712333762561?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4156510125830423187",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR15963567748949213185",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15963567748949213185?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5743172452955692453",
       "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR04632275241240887297",
+      "id": "CR06755363887316467713",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04632275241240887297?region=anywhere",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06755363887316467713?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17526827264170708416",
+      "first_seen": "2026-10-31",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13951662027911987201",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13951662027911987201?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6443724749020453467",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR05615639958216769537",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05615639958216769537?region=anywhere",
       "image_url": null,
       "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR15760243344321544193",
+      "id": "CR13860269521899618305",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15760243344321544193?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2707247593451782844",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13860269521899618305?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16000432788843436187",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR12501927634264915969",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12501927634264915969?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8156504208577980416",
+      "first_seen": "2026-09-05",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR03897818962993348609",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03897818962993348609?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8262388952632037237",
+      "first_seen": "2026-08-02",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR16410282555762278401",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16410282555762278401?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16217266662690338219",
+      "first_seen": "2026-09-10",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR17997389004470747137",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17997389004470747137?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14980220820327465260",
+      "first_seen": "2026-09-10",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR06721482573945503745",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06721482573945503745?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/888659029857588794",
+      "first_seen": "2026-10-07",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR09701568378421903361",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09701568378421903361?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8151817118188043439",
+      "first_seen": "2026-09-10",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR17261708797982801921",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17261708797982801921?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4424509763610184992",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR12591186641042800641",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12591186641042800641?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9162215570149755847",
+      "first_seen": "2026-10-09",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR00954852945948573697",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00954852945948573697?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2214956139709785678",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR08642664360759525377",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08642664360759525377?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10594715716869401276",
+      "first_seen": "2026-08-14",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13126138080618610689",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13126138080618610689?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8348758426729735418",
+      "first_seen": "2026-07-31",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR17353361888250953729",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17353361888250953729?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7006311876155749867",
+      "first_seen": "2026-07-31",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR04387767116766380033",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04387767116766380033?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3487930347667324514",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR07524629913425412097",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07524629913425412097?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10947971304454103500",
+      "first_seen": "2026-09-23",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR05111507451610398721",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR05111507451610398721?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5478022429292904669",
+      "first_seen": "2026-09-04",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR01453459753790341121",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01453459753790341121?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7020716989253397327",
+      "first_seen": "2026-09-11",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10093779191255269377",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10093779191255269377?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10901920909411066579",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR06357065834514350081",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06357065834514350081?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13871913650880508739",
+      "first_seen": "2026-08-01",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR06454707139985276929",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06454707139985276929?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7615590350829694610",
+      "first_seen": "2026-09-11",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13242748882246434817",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13242748882246434817?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13600770847704106325",
+      "first_seen": "2026-09-11",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR09905907563562532865",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09905907563562532865?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5860924700241589084",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10710609440685424641",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10710609440685424641?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11122847061214567486",
+      "first_seen": "2026-10-08",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR00524472208999841793",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00524472208999841793?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1161021520133623833",
+      "first_seen": "2026-07-29",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13222298309567184897",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13222298309567184897?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16221784314011810813",
+      "first_seen": "2026-01-21",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10951810131104366593",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10951810131104366593?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4466781663417191978",
+      "first_seen": "2026-10-23",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR00275707703215521793",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00275707703215521793?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7854519149809795544",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR17188034097218322433",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17188034097218322433?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2224889407465388225",
+      "first_seen": "2026-09-11",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR08748825060279582721",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08748825060279582721?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/4226984069595280461",
+      "first_seen": "2026-09-18",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR04839278646134833153",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04839278646134833153?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-10-22",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR14029730652018966529",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14029730652018966529?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13589100223785387389",
+      "first_seen": "2026-08-02",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR07483591363473178625",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07483591363473178625?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/9501278411407057876",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR08643666565608243201",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08643666565608243201?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13631007233674627834",
+      "first_seen": "2026-09-04",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR13261614130957123585",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13261614130957123585?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8919620642215197594",
+      "first_seen": "2026-10-23",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR14608198940756017153",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14608198940756017153?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11054691359202785646",
+      "first_seen": "2026-10-10",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR04765674485913223169",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04765674485913223169?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10370833567674047223",
+      "first_seen": "2026-07-31",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR08690899111236337665",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08690899111236337665?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11959905996299082170",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR16464944398380040193",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16464944398380040193?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13801129065577238078",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR01878085749958508545",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01878085749958508545?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-08-18",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10420666197216329729",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10420666197216329729?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14888087200858902620",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR00904872548963975169",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00904872548963975169?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14411995694660074242",
+      "first_seen": "2026-08-14",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR00184369451230035969",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00184369451230035969?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10893165348948129871",
+      "first_seen": "2026-09-11",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR04701301378641821697",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04701301378641821697?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13045341043758559011",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR07648161694073487361",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07648161694073487361?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11692253891373720612",
+      "first_seen": "2026-09-12",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR02053052856352636929",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02053052856352636929?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2647725168738051715",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR09787657390097694721",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09787657390097694721?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8966013019903206142",
+      "first_seen": "2026-09-11",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR09522741333379252225",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09522741333379252225?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17977071274424444180",
+      "first_seen": "2026-10-23",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR16013453038178009089",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16013453038178009089?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3087309985624522995",
+      "first_seen": "2026-07-31",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR09980018495565332481",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09980018495565332481?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2747846751617430791",
+      "first_seen": "2026-09-11",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR08353066604459720705",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08353066604459720705?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6826366842770784888",
+      "first_seen": "2026-07-06",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR16480988575131762689",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16480988575131762689?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12928002178132813749",
+      "first_seen": "2026-10-07",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR11406089852794437633",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11406089852794437633?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-10-22",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR12591159015813152769",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR12591159015813152769?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10606969818143470002",
+      "first_seen": "2026-10-31",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR00222425747690618881",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00222425747690618881?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5082280110843178066",
+      "first_seen": "2026-09-11",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR02692381484509036545",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02692381484509036545?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/1646670710464013488",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10862706808301027329",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10862706808301027329?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15439275269913233103",
+      "first_seen": "2026-10-09",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR02520636222062198785",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR02520636222062198785?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-10-22",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR10737948007036092417",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10737948007036092417?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/16174878631355351785",
       "first_seen": "2026-06-26",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR16008175210565992449",
+      "id": "CR17707168340474068993",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16008175210565992449?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/18007875313702475310",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17707168340474068993?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-11-06",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR16882835610950172673",
+      "id": "CR01280598658840002561",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR16882835610950172673?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10800795164894512200",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01280598658840002561?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/15657417027349952849",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR08465031213545947137",
+      "id": "CR13743614636727468033",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08465031213545947137?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13742631103534916223",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13743614636727468033?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/14117189866576742546",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR08064201672659828737",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08064201672659828737?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11086638938922568353",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR11357394303866372097",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11357394303866372097?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/72036284121282287",
+      "first_seen": "2026-09-10",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR17015005154946056193",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17015005154946056193?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3714235340228928073",
+      "first_seen": "2026-08-18",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR17292623766420979713",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17292623766420979713?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/945663897967355566",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR06963177391761915905",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR06963177391761915905?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/6165354552483619373",
+      "first_seen": "2026-09-04",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR17389486170982842369",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17389486170982842369?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8947822403036003444",
+      "first_seen": "2026-09-23",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR15280627713631584257",
+      "competitor": "Lovable",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR15280627713631584257?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10982717052538364277",
       "first_seen": "2026-09-11",
-      "last_seen": "2026-12-31",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR17908924497923145729",
+      "id": "CR11510049123877257217",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17908924497923145729?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/10442638369463596701",
-      "first_seen": "2026-09-11",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11510049123877257217?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3857892871464007094",
+      "first_seen": "2026-07-30",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR03513322461179412481",
+      "id": "CR08840666716791898113",
       "competitor": "Lovable",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03513322461179412481?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR08840666716791898113?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/190257713688075102",
+      "first_seen": "2026-09-10",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR14998789726285070337",
-      "competitor": "Lovable",
+      "id": "CR11234782367774146561",
+      "competitor": "Replit",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14998789726285070337?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR11234782367774146561?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8003438590536608592",
+      "first_seen": "2026-10-02",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR07850972386252816385",
-      "competitor": "Lovable",
+      "id": "CR17865813609070723073",
+      "competitor": "Replit",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07850972386252816385?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR17865813609070723073?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13541503035043424176",
+      "first_seen": "2026-06-26",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR11657489338194722817",
-      "competitor": "Lovable",
+      "id": "CR18379922946748579841",
+      "competitor": "Replit",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR11657489338194722817?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR18379922946748579841?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/7229089009278096710",
+      "first_seen": "2026-10-02",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR14047774840421613569",
-      "competitor": "Lovable",
+      "id": "CR18099332527142469633",
+      "competitor": "Replit",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14047774840421613569?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR18099332527142469633?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3442873643163435511",
+      "first_seen": "2026-10-02",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR14413481203912933377",
-      "competitor": "Lovable",
+      "id": "CR04442988542083203073",
+      "competitor": "Replit",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR14413481203912933377?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12037462108486462743",
-      "first_seen": "2026-10-30",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR04442988542083203073?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13227708914914470727",
+      "first_seen": "2026-10-02",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR17095008644640014337",
-      "competitor": "Lovable",
+      "id": "CR02036772937435971585",
+      "competitor": "Replit",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17095008644640014337?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR02036772937435971585?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2851254913768930388",
+      "first_seen": "2026-07-18",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR17505294707079512065",
-      "competitor": "Lovable",
+      "id": "CR12670517504498466817",
+      "competitor": "Replit",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17505294707079512065?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13050328258319502634",
-      "first_seen": "2026-10-09",
-      "last_seen": "2026-12-31",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR12670517504498466817?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12251939896594059527",
+      "first_seen": "2026-10-02",
+      "last_seen": "2027-01-01",
       "group": null
     },
     {
-      "id": "CR03098689616958455809",
-      "competitor": "Lovable",
+      "id": "CR03011544558723923969",
+      "competitor": "Replit",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR03098689616958455809?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR04926489159670956033",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR04926489159670956033?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR00972463651891970049",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR00972463651891970049?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12730136896220887",
-      "first_seen": "2026-10-07",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR01343236839841988609",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR01343236839841988609?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR07183568828192784385",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR07183568828192784385?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR17057116175411970049",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17057116175411970049?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR13714176415484608513",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR13714176415484608513?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR10082306990010269697",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR10082306990010269697?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR09469153335664705537",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR09469153335664705537?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-04",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR17814814926879850497",
-      "competitor": "Lovable",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR00393402838056697857/creative/CR17814814926879850497?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-11-05",
+      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR03011544558723923969?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17855505469564132998",
+      "first_seen": "2026-07-11",
       "last_seen": "2026-12-31",
       "group": null
     },
@@ -1007,7 +1087,7 @@
       "competitor": "Replit",
       "words": null,
       "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR16001868961624883201?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13141749385621655783",
+      "image_url": null,
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-31",
       "group": null
@@ -1067,7 +1147,7 @@
       "competitor": "Replit",
       "words": null,
       "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR17294938616354570241?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13346311313203633446",
+      "image_url": null,
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-31",
       "group": null
@@ -1107,7 +1187,7 @@
       "competitor": "Replit",
       "words": null,
       "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR01860847606658236417?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11189569860706201134",
+      "image_url": null,
       "first_seen": "2026-10-02",
       "last_seen": "2026-12-31",
       "group": null
@@ -1173,83 +1253,73 @@
       "group": null
     },
     {
-      "id": "CR11234782367774146561",
-      "competitor": "Replit",
+      "id": "CR02628674543845113857",
+      "competitor": "Bolt",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR11234782367774146561?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8003438590536608592",
-      "first_seen": "2026-10-02",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR02628674543845113857?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11204217536053415550",
+      "first_seen": "2026-06-01",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR09953970652786458625",
+      "competitor": "Bolt",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR09953970652786458625?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8673216122795046321",
+      "first_seen": "2026-06-03",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR16526231554469396481",
+      "competitor": "Bolt",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR16526231554469396481?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2148818535383915914",
+      "first_seen": "2026-08-26",
+      "last_seen": "2027-01-01",
+      "group": null
+    },
+    {
+      "id": "CR17050809685952692225",
+      "competitor": "Bolt",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR17050809685952692225?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5233101794873264081",
+      "first_seen": "2026-05-18",
       "last_seen": "2026-12-31",
       "group": null
     },
     {
-      "id": "CR17865813609070723073",
-      "competitor": "Replit",
+      "id": "CR10188168278770188289",
+      "competitor": "Bolt",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR17865813609070723073?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13541503035043424176",
-      "first_seen": "2026-06-26",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR10188168278770188289?region=anywhere",
+      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11247575953330067680",
+      "first_seen": "2026-05-18",
       "last_seen": "2026-12-31",
       "group": null
     },
     {
-      "id": "CR18379922946748579841",
-      "competitor": "Replit",
+      "id": "CR02976515217774608385",
+      "competitor": "Bolt",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR18379922946748579841?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2501870258342130802",
-      "first_seen": "2026-10-02",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR02976515217774608385?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-06-01",
       "last_seen": "2026-12-31",
       "group": null
     },
     {
-      "id": "CR18099332527142469633",
-      "competitor": "Replit",
+      "id": "CR10383703502508523521",
+      "competitor": "Bolt",
       "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR18099332527142469633?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/3442873643163435511",
-      "first_seen": "2026-10-02",
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR10383703502508523521?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-05-18",
       "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR04442988542083203073",
-      "competitor": "Replit",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR04442988542083203073?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/13227708914914470727",
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR02036772937435971585",
-      "competitor": "Replit",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR02036772937435971585?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/2851254913768930388",
-      "first_seen": "2026-07-18",
-      "last_seen": "2026-12-30",
-      "group": null
-    },
-    {
-      "id": "CR12670517504498466817",
-      "competitor": "Replit",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR12670517504498466817?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/12251939896594059527",
-      "first_seen": "2026-10-02",
-      "last_seen": "2026-12-30",
-      "group": null
-    },
-    {
-      "id": "CR03011544558723923969",
-      "competitor": "Replit",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR15350349850482835457/creative/CR03011544558723923969?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/17855505469564132998",
-      "first_seen": "2026-07-11",
-      "last_seen": "2026-12-30",
       "group": null
     },
     {
@@ -1273,6 +1343,16 @@
       "group": null
     },
     {
+      "id": "CR03099386741690204161",
+      "competitor": "Bolt",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR03099386741690204161?region=anywhere",
+      "image_url": null,
+      "first_seen": "2026-06-01",
+      "last_seen": "2026-12-31",
+      "group": null
+    },
+    {
       "id": "CR14182912790934585345",
       "competitor": "Bolt",
       "words": null,
@@ -1288,6 +1368,16 @@
       "words": null,
       "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR09203991022701379585?region=anywhere",
       "image_url": "https://tpc.googlesyndication.com/archive/simgad/11355236850681729578",
+      "first_seen": "2026-05-18",
+      "last_seen": "2026-12-31",
+      "group": null
+    },
+    {
+      "id": "CR08436283142007947265",
+      "competitor": "Bolt",
+      "words": null,
+      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR08436283142007947265?region=anywhere",
+      "image_url": null,
       "first_seen": "2026-05-18",
       "last_seen": "2026-12-31",
       "group": null
@@ -1340,86 +1430,6 @@
       "image_url": null,
       "first_seen": "2026-06-10",
       "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR02628674543845113857",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR02628674543845113857?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11204217536053415550",
-      "first_seen": "2026-06-01",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR09953970652786458625",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR09953970652786458625?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/8673216122795046321",
-      "first_seen": "2026-06-03",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR08436283142007947265",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR08436283142007947265?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-05-18",
-      "last_seen": "2026-12-31",
-      "group": null
-    },
-    {
-      "id": "CR10188168278770188289",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR10188168278770188289?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/11247575953330067680",
-      "first_seen": "2026-05-18",
-      "last_seen": "2026-12-30",
-      "group": null
-    },
-    {
-      "id": "CR03099386741690204161",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR03099386741690204161?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-06-01",
-      "last_seen": "2026-12-30",
-      "group": null
-    },
-    {
-      "id": "CR17050809685952692225",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR17050809685952692225?region=anywhere",
-      "image_url": "https://tpc.googlesyndication.com/archive/simgad/5233101794873264081",
-      "first_seen": "2026-05-18",
-      "last_seen": "2026-12-30",
-      "group": null
-    },
-    {
-      "id": "CR10383703502508523521",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR10383703502508523521?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-05-18",
-      "last_seen": "2026-12-30",
-      "group": null
-    },
-    {
-      "id": "CR02976515217774608385",
-      "competitor": "Bolt",
-      "words": null,
-      "url": "https://adstransparency.google.com/advertiser/AR09874530044326445057/creative/CR02976515217774608385?region=anywhere",
-      "image_url": null,
-      "first_seen": "2026-06-01",
-      "last_seen": "2026-12-30",
       "group": null
     },
     {
@@ -2116,587 +2126,502 @@
   "groups": [],
   "skipped": [
     {
-      "id": "CR00194035532827721729",
+      "id": "CR13702899549352230913",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR12157879004140929025",
+      "id": "CR04133874488750112769",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR07859496899902963713",
+      "id": "CR03937017652035190785",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR14521007943551287297",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR11578788666700464129",
+      "id": "CR10496679009457274881",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR06608944260307746817",
+      "id": "CR10779828267499126785",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR03222521289403006977",
+      "id": "CR11980682431763054593",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR08368991896516689921",
+      "id": "CR17007448108449136641",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR12940332126036819969",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR13057233061295423489",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR12750221102395949057",
+      "id": "CR13851548470546006017",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR10459682470407176193",
+      "id": "CR13151698324350304257",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR07476284009194979329",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR10708465118133354497",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR04760073676760547329",
+      "id": "CR08445837760614367233",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR18242373767235895297",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR04676322776561221633",
+      "id": "CR15183281180356116481",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR01584618296844484609",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR18354492617187655681",
+      "id": "CR02535493922688335873",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR13086537794954723329",
+      "id": "CR00489583880416788481",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR13901733204894679041",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR15440979115036901377",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR02349586022762807297",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR10596895336800714753",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR03436956293389090817",
+      "id": "CR13465488050880512001",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR17023275956288094209",
+      "id": "CR10079545841435017217",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR09966257935745024001",
+      "id": "CR15877302712333762561",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR15963567748949213185",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR06755363887316467713",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR13951662027911987201",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR05615639958216769537",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR13557947907805544449",
+      "id": "CR13860269521899618305",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR12501927634264915969",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR03897818962993348609",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR16410282555762278401",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR17997389004470747137",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR06721482573945503745",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR09701568378421903361",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR17261708797982801921",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR12591186641042800641",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR00954852945948573697",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR08642664360759525377",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR13126138080618610689",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR17353361888250953729",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR04387767116766380033",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR07524629913425412097",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR05111507451610398721",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR01453459753790341121",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR10093779191255269377",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR06357065834514350081",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR06454707139985276929",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR13242748882246434817",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR09905907563562532865",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR10710609440685424641",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR00524472208999841793",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR13222298309567184897",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR10951810131104366593",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR00275707703215521793",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR17188034097218322433",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR08748825060279582721",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR04839278646134833153",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR04008356268547768321",
+      "id": "CR14029730652018966529",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR07483591363473178625",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR08643666565608243201",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR13261614130957123585",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR14608198940756017153",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR04765674485913223169",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR08690899111236337665",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR16464944398380040193",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR01878085749958508545",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR16098269468223864833",
+      "id": "CR10420666197216329729",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR00904872548963975169",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR00184369451230035969",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR04701301378641821697",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR07648161694073487361",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR02053052856352636929",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR09787657390097694721",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR09522741333379252225",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR16013453038178009089",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR09980018495565332481",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR08353066604459720705",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR16480988575131762689",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR11406089852794437633",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR15525236993175846913",
+      "id": "CR12591159015813152769",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR00222425747690618881",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR02692381484509036545",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR10862706808301027329",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR02520636222062198785",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR17277095191903207425",
+      "id": "CR10737948007036092417",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR08052200606321868801",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR10735634600211513345",
+      "id": "CR17707168340474068993",
       "code": "no_image",
       "group": null
     },
     {
-      "id": "CR16663774411790221313",
+      "id": "CR01280598658840002561",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR03898542269845733377",
+      "id": "CR13743614636727468033",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR16853828982380953601",
+      "id": "CR08064201672659828737",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR08237274801555636225",
+      "id": "CR11357394303866372097",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR16426140949408645121",
+      "id": "CR17015005154946056193",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR11893843381358428161",
+      "id": "CR17292623766420979713",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR05047255668575174657",
+      "id": "CR06963177391761915905",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR16873767526239043585",
+      "id": "CR17389486170982842369",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR03738618750262312961",
+      "id": "CR15280627713631584257",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR16478054940669902849",
+      "id": "CR11510049123877257217",
       "code": "model_unavailable",
       "group": null
     },
     {
-      "id": "CR10131878884065411073",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR01970809489674207233",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR07003311593400303617",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR03036993992299380737",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR11500023879934410753",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR11864049261945552897",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR11105487393849868289",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR02175876104835825665",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR05965363270930923521",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR07474048702055710721",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR10723968781840809985",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR10725777650267193345",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR01507967183743877121",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR08591514358280880129",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR03244248188923674625",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR03526533780581908481",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR15447674144417644545",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR04971456986223738881",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR11831079168836108289",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR01711277191641169921",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR02072739027932413953",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR14468711871999377409",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR11636848240766222337",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR12922052779584782337",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR10242964502324707329",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR01387537537714618369",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR12893814469125210113",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR15247421191162429441",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR15414090833057546241",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR03162462253442138113",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR16758189750145253377",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR07890791199852724225",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR01287962191290433537",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR12280022651358937089",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR04715277545820389377",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR00537806089589096449",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR15873341275018100737",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR05271899638025158657",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR11774020150351626241",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR06607038806656811009",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR07106682179085664257",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR04260324751215427585",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR04632275241240887297",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR15760243344321544193",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR16008175210565992449",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR16882835610950172673",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR08465031213545947137",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR17908924497923145729",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR03513322461179412481",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR14998789726285070337",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR07850972386252816385",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR11657489338194722817",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR14047774840421613569",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR14413481203912933377",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR17095008644640014337",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR17505294707079512065",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR03098689616958455809",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR04926489159670956033",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR00972463651891970049",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR01343236839841988609",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR07183568828192784385",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR17057116175411970049",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR13714176415484608513",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR10082306990010269697",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR09469153335664705537",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR17814814926879850497",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR16001868961624883201",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR03451956930526838785",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR10986455776855326721",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR00165943285615951873",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR04007217449379299329",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR16399146152240349185",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR17294938616354570241",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR07450571208224931841",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR17082644911263580161",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR03282508994547023873",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR01860847606658236417",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR00852859326778310657",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR16278752377777946625",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR08356445644210044929",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR16656132805977178113",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR14645071612949299201",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR18038595504824123393",
+      "id": "CR08840666716791898113",
       "code": "model_unavailable",
       "group": null
     },
@@ -2741,6 +2666,126 @@
       "group": null
     },
     {
+      "id": "CR16001868961624883201",
+      "code": "no_image",
+      "group": null
+    },
+    {
+      "id": "CR03451956930526838785",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR10986455776855326721",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR00165943285615951873",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR04007217449379299329",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR16399146152240349185",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR17294938616354570241",
+      "code": "no_image",
+      "group": null
+    },
+    {
+      "id": "CR07450571208224931841",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR17082644911263580161",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR03282508994547023873",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR01860847606658236417",
+      "code": "no_image",
+      "group": null
+    },
+    {
+      "id": "CR00852859326778310657",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR16278752377777946625",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR08356445644210044929",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR16656132805977178113",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR14645071612949299201",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR18038595504824123393",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR02628674543845113857",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR09953970652786458625",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR16526231554469396481",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR17050809685952692225",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR10188168278770188289",
+      "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR02976515217774608385",
+      "code": "no_image",
+      "group": null
+    },
+    {
+      "id": "CR10383703502508523521",
+      "code": "no_image",
+      "group": null
+    },
+    {
       "id": "CR03796671555459612673",
       "code": "model_unavailable",
       "group": null
@@ -2751,6 +2796,11 @@
       "group": null
     },
     {
+      "id": "CR03099386741690204161",
+      "code": "no_image",
+      "group": null
+    },
+    {
       "id": "CR14182912790934585345",
       "code": "model_unavailable",
       "group": null
@@ -2758,6 +2808,11 @@
     {
       "id": "CR09203991022701379585",
       "code": "model_unavailable",
+      "group": null
+    },
+    {
+      "id": "CR08436283142007947265",
+      "code": "no_image",
       "group": null
     },
     {
@@ -2782,46 +2837,6 @@
     },
     {
       "id": "CR15791509984681918465",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR02628674543845113857",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR09953970652786458625",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR08436283142007947265",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR10188168278770188289",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR03099386741690204161",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR17050809685952692225",
-      "code": "model_unavailable",
-      "group": null
-    },
-    {
-      "id": "CR10383703502508523521",
-      "code": "no_image",
-      "group": null
-    },
-    {
-      "id": "CR02976515217774608385",
       "code": "no_image",
       "group": null
     },
